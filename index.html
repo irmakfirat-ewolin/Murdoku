@@ -126,6 +126,11 @@ html{touch-action:manipulation}
 .iList{text-align:left;margin:6px 0 10px;padding-left:18px;font-size:14px;line-height:1.4}.iList li{margin:4px 0}
 .rk2{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 12px;margin:7px 0;text-align:left;color:#2a2230}
 .rk2.top{background:#fff8e6;border-color:#e8c45a}.rk2.me{border-color:#8a63ff;box-shadow:0 0 0 2px #b69cff88}
+.rk2.t1{background:linear-gradient(135deg,#fff6cc 0%,#f8dc72 50%,#e9b93c 100%);border-color:#cf9a18;box-shadow:0 0 20px 5px #ffd54aa8,0 0 6px 1px #fff0a0}
+.rk2.t2{background:linear-gradient(135deg,#fbfcfe 0%,#dde1e8 50%,#b9c0cb 100%);border-color:#98a1af;box-shadow:0 0 12px 2px #e6ecf6a0}
+.rk2.t3{background:linear-gradient(135deg,#fbe6d4 0%,#e8b386 50%,#c98a54 100%);border-color:#a5683a;box-shadow:0 0 6px 1px #f0b07a70}
+.rk2.me.t1{box-shadow:0 0 0 2px #b69cff,0 0 20px 5px #ffd54aa8}.rk2.me.t2{box-shadow:0 0 0 2px #b69cff,0 0 12px 2px #e6ecf6a0}.rk2.me.t3{box-shadow:0 0 0 2px #b69cff,0 0 6px 1px #f0b07a70}
+.rk2.t1 .rk2bar,.rk2.t2 .rk2bar,.rk2.t3 .rk2bar{background:#ffffff99}
 .rk2p{font:800 22px "Baloo 2",sans-serif;min-width:34px;text-align:center;color:#2a2230}
 .rk2m{flex:1;min-width:0}.rk2n{font:800 16px "Baloo 2",sans-serif;color:#2a2230;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk2n small{font-weight:600;color:#7a6f86}
 .rk2bar{height:7px;background:#ece6f2;border-radius:6px;overflow:hidden;margin:3px 0 2px}.rk2bar i{display:block;height:100%;background:linear-gradient(90deg,#5bbf6a,#3d9a4f);border-radius:6px}
@@ -424,7 +429,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 29.11.2026 · 13:25</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 29.11.2026 · 18:45</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -22020,11 +22025,14 @@ function infoDiagram(rows){
   }
   return `<svg width="${C*cs+pad*2}" height="${R*cs+pad*2}" viewBox="0 0 ${C*cs+pad*2} ${R*cs+pad*2}">${o}</svg>`;
 }
+// Seitenverhältnis eines Info-Symbols: wie das Objekt auf dem Plan (z. B. Auto über 2 Felder = doppelt so breit)
+function icoAR(k){const o=(L.objects||[]).find(o=>o.t===k&&!o.cells&&((o.w||1)!==(o.h||1)));if(o)return Math.min(2.6,Math.max(.5,(o.w||1)/(o.h||1)));
+  const m=(SVG[k]||"").match(/viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"/);return m?Math.min(2.6,Math.max(.5,(+m[1])/(+m[2]))):1;}
 function renderInfos(){
   const box=$("infos");box.innerHTML="";
   (L.info||[]).forEach(i=>{const d=document.createElement("div");d.className="info";
     if(i.stamp){d.className="info stinfo";const nC=i.sqC||(i.sq||["r"]).length,stp=nC>4?32:60;d.innerHTML=`<div class="stamp big"><div class="stin" style="width:${i.tall?124:104+(nC-1)*stp}px;height:${i.tall?210:104+(i.sqC?40:0)}px"><div${i.sqC?` style="flex-wrap:wrap;width:${nC*14+2}px"`:""}>${(i.sq||["r"]).map(c=>`<i style="background:${c==="g"?"#3a9a4a":c==="y"?"#e8c040":c==="x"?"transparent":"#d83a2a"}"></i>`).join("")}</div>${(i.svg||SVG[i.stamp]).replace("<svg",`<svg style="width:${i.sh||(i.tall?96:nC>4?(nC*31):nC>1?(nC*48):62)}px;height:${i.sh||(i.tall?156:i.sqC?96:nC>4?40:58)}px;display:block;margin:${i.tall?"-30px auto 0":"0 auto"}"`)}<em style="font-size:${Math.min(16,(92+(nC-1)*stp)/(loc(i.title||OBJ[i.stamp]).length*.5)).toFixed(1)}px;white-space:nowrap">${loc(i.title||OBJ[i.stamp])}</em></div></div>${i.note?`<span style="display:block;max-width:190px;margin:-4px auto 0;text-align:center;font-weight:700;background:#c4c4f0;color:#1e1e2a;border-radius:0 0 16px 16px;padding:8px 12px">${loc(i.note)}</span>`:""}`;box.appendChild(d);return;}
-    const pic=i.icons?`<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${i.icons.map(k=>`<div><div style="font-weight:700;font-size:16px">${loc(OBJ[k])}</div><div style="width:58px;height:58px;margin:0 auto">${SVG[k].replace("<svg",'<svg style="width:100%;height:100%"')}</div></div>`).join("")}</div>`:i.icon?(i.icon==="door"||i.icon==="window"?`<div style="width:72px;height:24px;margin:10px auto">${(i.icon==="door"?(L.iceDoor?DOOR_SVG(true).replace(/#7a4a24/g,L.iceDoor===2?"#a87896":"#5a8aa8").replace(/#a8683a/g,L.iceDoor===2?"#f0d0e2":"#c4e8f6").replace(/#e8c44a/g,"#ffffff"):DOOR_SVG(true)):WINDOW_SVG(true)).replace("<svg",'<svg preserveAspectRatio="none" style="width:100%;height:100%;display:block"')}</div>`:`<div style="width:64px;height:64px;margin:0 auto">${SVG[i.icon].replace("<svg",'<svg style="width:100%;height:100%"')}</div>`):i.tg?tg(i.tg[0],i.tg[1],Object.assign({cs:24},i.tg[2]||{})):i.pic?`<div style="width:${i.w||130}px;margin:0 auto">${SVG[i.pic].replace("<svg",'<svg style="width:100%;height:auto;display:block"')}</div>`:i.grid?infoDiagram(i.grid):"";
+    const pic=i.icons?`<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${i.icons.map(k=>`<div><div style="font-weight:700;font-size:16px">${loc(OBJ[k])}</div><div style="width:${Math.round(58*icoAR(k))}px;height:58px;margin:0 auto">${SVG[k].replace("<svg",'<svg preserveAspectRatio="none" style="width:100%;height:100%"')}</div></div>`).join("")}</div>`:i.icon?(i.icon==="door"||i.icon==="window"?`<div style="width:72px;height:24px;margin:10px auto">${(i.icon==="door"?(L.iceDoor?DOOR_SVG(true).replace(/#7a4a24/g,L.iceDoor===2?"#a87896":"#5a8aa8").replace(/#a8683a/g,L.iceDoor===2?"#f0d0e2":"#c4e8f6").replace(/#e8c44a/g,"#ffffff"):DOOR_SVG(true)):WINDOW_SVG(true)).replace("<svg",'<svg preserveAspectRatio="none" style="width:100%;height:100%;display:block"')}</div>`:`<div style="width:${Math.round(64*icoAR(i.icon))}px;height:64px;margin:0 auto">${SVG[i.icon].replace("<svg",'<svg preserveAspectRatio="none" style="width:100%;height:100%"')}</div>`):i.tg?tg(i.tg[0],i.tg[1],Object.assign({cs:24},i.tg[2]||{})):i.pic?`<div style="width:${i.w||130}px;margin:0 auto">${SVG[i.pic].replace("<svg",'<svg style="width:100%;height:auto;display:block"')}</div>`:i.grid?infoDiagram(i.grid):"";
     d.innerHTML=`${i.title?`<b>${loc(i.title)}</b>`:""}${(i.icon||i.icons||i.pic)?pic+`<span>${loc(i.text)}</span>`:(loc(i.text)?`<span>${loc(i.text)}</span>`:"")+pic}`;box.appendChild(d);});
   if(L.protos){const d=document.createElement("div");d.className="info";d.id="protoCard";box.appendChild(d);fillProtoCard();}
 }
@@ -22656,7 +22664,7 @@ async function showRank(){const D=await loadAll();const ok=Object.entries(D.user
   const med=i=>["🥇","🥈","🥉"][i]||(i+1)+".";
   modal(`<h2>🏆 ${A("Rangliste","Sıralama")}</h2><div class="atab"><button data-rk="stars" class="${rankSort==="stars"?"on":""}">⭐ ${A("Sterne","Yıldız")}</button><button data-rk="n" class="${rankSort==="n"?"on":""}">✅ ${A("Gelöst","Çözülen")}</button><button data-rk="g" class="${rankSort==="g"?"on":""}">🟢 ${A("Ohne Hilfe","Yardımsız")}</button></div>
    <div class="rank">${rows.map((r,i)=>{const big={stars:["⭐",r.s.stAll,A("Sterne","yıldız")],n:["✅",r.s.solvedAll,A("gelöst","çözülen")],g:["🟢",r.s.g,A("ohne Hilfe","yardımsız")]}[rankSort];const w=r.s.N?Math.min(100,r.s.solvedAll/r.s.N*100):0;
-     return `<div class="rk2${curUser&&r.k===curUser.key?" me":""}${i<3?" top":""}"><div class="rk2p">${med(i)}</div><div class="rk2m"><div class="rk2n">${r.name}${curUser&&r.k===curUser.key?` <small>(${A("du","sen")})</small>`:""}</div>
+     return `<div class="rk2${curUser&&r.k===curUser.key?" me":""}${i<3?" top t"+(i+1):""}"><div class="rk2p">${med(i)}</div><div class="rk2m"><div class="rk2n">${r.name}${curUser&&r.k===curUser.key?` <small>(${A("du","sen")})</small>`:""}</div>
       <div class="rk2bar"><i style="width:${w}%"></i></div><div class="rk2s">${r.s.solvedAll} ${A("von","/")} ${r.s.N} ${A("gelöst","çözüldü")} · ${r.s.pct} %</div>
       <div class="rk2c"><span class="cg2">🟢 ${r.s.g}</span><span class="cy2">🟡 ${r.s.y}</span><span class="cr2">🔴 ${r.s.r}</span></div></div>
       <div class="rk2v"><b>${big[1]}</b><span>${big[0]} ${big[2]}</span></div></div>`;}).join("")||`<p>–</p>`}</div>
