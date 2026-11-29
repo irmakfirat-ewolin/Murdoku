@@ -424,7 +424,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 28.11.2026 · 22:50</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 29.11.2026 · 08:55</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -20492,7 +20492,8 @@ function hlCollect(terms){if(!L)return [];const NR=L.rooms.length,NC=L.rooms[0].
     if(/\b(war|waren)\s+leer\b|\bleeren\s+(zeile|spalte)/.test(tx)&&!/\b(er|sie)\s+(war|sass|stand)\b/.test(tx))return;
     if(seaLand&&/\b(auf see|an land)\b/.test(tx))return;
     if(/\bgleichen\s+(objekten|dingen)\b/.test(tx))return;
-    let b=hlCells(g.t.join(" "));if(!b.length&&g.t.length>1){const S=new Set(),a=[];g.t.forEach(t=>hlCells(t).forEach(x=>{if(!S.has(x+"")){S.add(x+"");a.push(x);}}));b=a;b.kind="mix";b.R=new Set();b.O=new Set();}
+    const ctx=/\becke/.test(hlNorm(g.t.join(" ")))&&/\b(raster|gitter)\w*/.test(tx)&&!/raster|gitter/.test(hlNorm(g.t.join(" ")))?" raster":"";
+    let b=hlCells(g.t.join(" ")+ctx);if(!b.length&&g.t.length>1){const S=new Set(),a=[];g.t.forEach(t=>hlCells(t).forEach(x=>{if(!S.has(x+"")){S.add(x+"");a.push(x);}}));b=a;b.kind="mix";b.R=new Set();b.O=new Set();}
     const Rs=b.R||new Set(),Os=b.O||new Set();let refs=Os.size?Os:Rs;let out=null;
     const rev=/\b(von|vom)\s+(ihm|ihr)\b|\b(uber|unter)\s+(ihm|ihr)\b/.test(tx);
     const RNW=Object.values(L.roomNames||{}).map(rn=>hlWords(rn.de));const ownTxt=hlNorm(g.it.filter(t=>!t.o).map(t=>t.t).join(" "));
@@ -20587,8 +20588,12 @@ function hlCells(w){if(!L)return [];const out=new Set();const add=(r,c)=>out.add
   // 4) Ecken
   const tn=hlNorm(w).replace(/\breihe\b/g,"zeile"),NR=L.rooms.length,NC=L.rooms[0].length,rm=(r,c)=>r<0||c<0||r>=NR||c>=NC?".":L.rooms[r][c];
   if(/\becke|\bkose/.test(tn)){const up=/\bob(en|eren)|\bust/.test(tn),dn=/\bunt(en|eren)|\balt/.test(tn),lf=/\blink|\bsol/.test(tn),rt=/\brecht|\bsag/.test(tn);
-    if(/raster|izgara|grid/.test(tn)){const cs=[];for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)if(rm(r,c)!==".")cs.push([r,c]);if(cs.length){const r0=Math.min(...cs.map(x=>x[0])),r1=Math.max(...cs.map(x=>x[0])),c0=Math.min(...cs.map(x=>x[1])),c1=Math.max(...cs.map(x=>x[1]));
-        [[r0,c0,1,1],[r0,c1,1,0],[r1,c0,0,1],[r1,c1,0,0]].forEach(([r,c,t,l])=>{if((up&&!t)||(dn&&t)||(lf&&!l)||(rt&&l))return;add(r,c);});}}
+    if(/raster|gitter|izgara|grid/.test(tn)){ // Ecke des Rasters/Gitters = Ecken des ganzen Spielfelds (bei mehreren Teil-Rastern: jedes Teil-Raster)
+      const seen=new Set(),comps=[];for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){if(rm(r,c)==="."||seen.has(r+","+c))continue;const cs=[],st=[[r,c]];seen.add(r+","+c);
+        while(st.length){const [a,b2]=st.pop();cs.push([a,b2]);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([x,y])=>{const k=(a+x)+","+(b2+y);if(rm(a+x,b2+y)!=="."&&!seen.has(k)){seen.add(k);st.push([a+x,b2+y]);}});}comps.push(cs);}
+      let use=comps.filter(cs=>!RK.length||cs.some(([r,c])=>RK.includes(rm(r,c))));{const hm=tn.match(/\bhaus\s+([a-d])\b/);if(!RK.length&&hm&&comps.length>1){const ix="abcd".indexOf(hm[1]);if(comps[ix])use=[comps[ix]];}}
+      (use.length?use:comps).forEach(cs=>{const r0=Math.min(...cs.map(x=>x[0])),r1=Math.max(...cs.map(x=>x[0])),c0=Math.min(...cs.map(x=>x[1])),c1=Math.max(...cs.map(x=>x[1]));
+        [[r0,c0,1,1],[r0,c1,1,0],[r1,c0,0,1],[r1,c1,0,0]].forEach(([r,c,t,l])=>{if((up&&!t)||(dn&&t)||(lf&&!l)||(rt&&l))return;if(rm(r,c)!==".")add(r,c);});});}
     else for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const k=rm(r,c);if(k===".")continue;if(RK.length&&!RK.includes(k))continue;const T0=rm(r-1,c)!==k,B=rm(r+1,c)!==k,Lf=rm(r,c-1)!==k,R=rm(r,c+1)!==k;
       const cand=[[T0&&Lf,1,1],[T0&&R,1,0],[B&&Lf,0,1],[B&&R,0,0]].filter(([ok,t,l])=>ok&&!((up&&!t)||(dn&&t)||(lf&&!l)||(rt&&l)));if(cand.length)add(r,c);}}
   // 5) bestimmte Zeile/Spalte
