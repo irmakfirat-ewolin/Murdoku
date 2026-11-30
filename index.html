@@ -439,7 +439,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 30.11.2026 · 22:05</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 30.11.2026 · 22:10</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -21452,6 +21452,7 @@ function hlCells(w){if(!L)return [];const out=new Set();const add=(r,c)=>out.add
       N.forEach(x=>{if(x===noun)return;if(/^([0-9]+|[a-z])$/.test(x)){const tn=T.filter(t=>/^([0-9]+|[a-z])$/.test(t));if(tn.length&&!tn.includes(x))bad=true;else if(tn.includes(x)){sc++;}return;}
         const xi=T.findIndex((tw,ix)=>tFree(ix)&&hlWordHit(tw,x));if(xi>=0){sc++;idx.push(xi);}});
       if(!bad&&OBJN.some(on=>T[ni].startsWith(on)&&T[ni].length-on.length<=2)&&(!T[ni].startsWith(noun.slice(0,Math.max(3,noun.length-2)))||new RegExp("\\b(neben|vor|auf)\\s+((dem|der|den|einem|einer)\\s+)?"+T[ni]+"\\b").test(hlNorm(w))))bad=true;
+      if(!bad&&sc===1&&/^(ecke|kose)/.test(noun))bad=true;
       if(!bad&&(!best||sc>best.sc))best={sc,noun,idx,ni,ex:T[ni].startsWith(noun.slice(0,Math.max(3,noun.length-2)))};}
     if(best)cand.push({k,...best});});
   for(let i=cand.length-1;i>=0;i--){const c=cand[i];if(!c.ex&&T[c.ni].length>c.noun.length&&cand.some(d=>d!==c&&d.ex&&d.ni===c.ni))cand.splice(i,1);}
