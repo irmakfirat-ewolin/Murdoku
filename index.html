@@ -440,7 +440,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 01.12.2026 · 20:30</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 01.12.2026 · 20:35</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -23948,7 +23948,7 @@ const STEPS=[
    S("Schau genau: Nur **ein Feld** ist noch frei! 👀<br>Dort ist **Otto**. 👉 **Tippe auf Otto.**","Dikkatli bak: Sadece **bir kare** boş kaldı! 👀<br>**Otto** orada. 👉 **Otto'ya dokun.**",{exp:{card:"otto"},hl:{cards:["otto"],cells:[[2,2]]}}),
    S("👉 Jetzt **lange drücken** auf das freie Feld.","👉 Şimdi boş kareye **uzun bas**.",{exp:{hold:[2,2]},hl:{cells:[[2,2]]}}),
    S("Alle sind da! 🧩<br>❓ **Wer war ALLEIN mit Otto im selben Raum?**<br>Otto ist im **Wohnzimmer**. Wer ist noch im Wohnzimmer?","Herkes yerinde! 🧩<br>❓ **Otto ile aynı odada YALNIZ kim vardı?**<br>Otto **oturma odasında**. Oturma odasında başka kim var?",{choose:1,hl:{rooms:["W"]}}),
-   S("🏆 **Richtig! Ben war es!**<br>Er war allein mit Otto im Wohnzimmer.<br>Das war schon dein **erster Fall**! 🎉","🏆 **Doğru! Ben yaptı!**<br>Otto ile oturma odasında yalnızdı.<br>Bu senin **ilk vakan**dı! 🎉",{btn:T("Weiter zu Lektion 2 ➜","2. Derse geç ➜"),next:1})],
+   S("🏆 **Richtig! Ben war es!**<br>Er war allein mit Otto im Wohnzimmer.<br>Das war schon dein **erster Fall**! 🎉","🏆 **Doğru! Ben yaptı!**<br>Otto ile oturma odasında yalnızdı.<br>Bu senin **ilk vakan**dı! 🎉",{btn:{de:"Weiter zu Lektion 2 ➜",tr:"2. Derse geç ➜"},next:1})],
  [ S("**Lektion 2** 🎓<br>Jetzt **4 Personen** und **3 Räume**. Gleiche Regeln – du schaffst das! 💪","**2. Ders** 🎓<br>Şimdi **4 kişi** ve **3 oda**. Kurallar aynı – başaracaksın! 💪",{btn:1,hl:{rooms:1}}),
    S("Tipp: Fang mit dem **leichtesten Hinweis** an.<br>David: „Er lag auf dem **Teppich**.“ Es gibt nur **einen** Teppich!<br>👉 **Tippe auf David.**","İpucu: **En kolay ipucuyla** başla.<br>David: “**Halının** üstündeydi.” Sadece **bir** halı var!<br>👉 **David'e dokun.**",{exp:{card:"david"},hl:{cards:["david"]}}),
    S("👉 **Lange drücken** auf den Teppich.","👉 Halıya **uzun bas**.",{exp:{hold:[3,1]},hl:{cells:[[3,1]]}}),
@@ -24042,7 +24042,7 @@ function draw(nudge){const Ls=L0(),s=step(),hl=s.hl||{},N=Ls.size,cs=Math.min(Ls
   (hl.cols||[]).forEach((c,i)=>h+=`<div class="band" style="top:-2px;left:${c*cs-2}px;height:${N*cs+4}px;width:${cs+4}px;animation-delay:${i*.25}s"></div>`);
   h+=`</div><div class="lnCards">${Ls.people.map(p=>`<button class="lnCard${p.victim?" vic":""}${st.sel===p.id?" sel":""}${(hl.cards||[]).includes(p.id)?" glow":""}${st.pos[p.id]?" done":""}" data-p="${p.id}"><div class="av">${avatar(p)}</div><div class="nm">${p.name}</div><div class="cl">${md(T(p.de,p.tr))}</div></button>`).join("")}</div>`;
   let b=md(T(s.de,s.tr));
-  if(s.btn)b+=`<button class="lnBtn" id="lnNext">${typeof s.btn==="string"?s.btn:T("Weiter ➜","Devam ➜")}</button>`;
+  if(s.btn)b+=`<button class="lnBtn" id="lnNext">${typeof s.btn==="object"?T(s.btn.de,s.btn.tr):T("Weiter ➜","Devam ➜")}</button>`;
   if(s.choose)b+=`<div class="lnCh">${Ls.people.filter(p=>!p.victim).map(p=>`<button data-m="${p.id}"><div class="av">${avatar(p)}</div>${p.name}</button>`).join("")}</div>`;
   if(s.fin)b+=`<div class="lnFin"><span class="k">👆</span><span>${T("<b>1× tippen</b> = kleine Vermutung (Buchstabe in der Ecke)","<b>1 kere dokun</b> = küçük tahmin (köşede harf)")}</span><span class="k">👆👆</span><span>${T("<b>2× tippen</b> = ✕ (hier ist niemand)","<b>2 kere dokun</b> = ✕ (burada kimse yok)")}</span><span class="k">✋</span><span>${T("<b>Lange drücken</b> = Person sicher setzen","<b>Uzun bas</b> = kişiyi kesin yerleştir")}</span><span class="k">🧑</span><span>${T("Vorher unten die <b>Person antippen</b>","Önce aşağıdan <b>kişiye dokun</b>")}</span><span class="k">✅</span><span>${T("Alle gesetzt? <b>Prüfen</b> drücken und den Täter wählen","Herkes yerinde mi? <b>Kontrol</b>'e bas ve katili seç")}</span><span class="k">💡</span><span>${T("Nicht weiter? <b>Tipp</b> drücken!","Takıldın mı? <b>İpucu</b>'na bas!")}</span></div><button class="lnBtn" id="lnGo">🔎 ${T("Jetzt Fall 1 spielen","Şimdi 1. vakayı oyna")}</button><button class="lnBtn sec" id="lnEnd">${T("Fertig","Bitti")}</button>`;
   if(nudge)b+=`<div class="lnNudge">${nudge}</div>`;
