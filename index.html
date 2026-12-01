@@ -440,7 +440,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 01:30</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 02:25</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -6243,6 +6243,28 @@ const LEVELS=[
  title:{de:"Der Friseursalon",tr:"Kuaför Salonu"},
  intro:{de:"Vielleicht sollten sie den Laden umbenennen … »Live and Dye« wirkt jetzt etwas unsensibel.",tr:"Belki dükkânın adını değiştirmeliler … »Live and Dye« şimdi biraz düşüncesiz duruyor."},
  rooms:["LLSSSSSH","LLSSSSSH","LLSSSSHH","SSSSSSHH","SSSSSSPP","SSWWWWPP","SWWWWWPP","SWWWWWPP"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(15)}" fill="#f4dce4"/>`;
+  for(let x=X0;x<X1;x+=.8)s+=`<rect x="${W(x)}" y="${W(-13)}" width="${W(.4)}" height="${W(13)}" fill="#f8e8ee"/>`;
+  // Schild
+  s+=`<rect x="${W(NC/2-2.4)}" y="${W(-10.3)}" width="${W(4.8)}" height="${W(1)}" rx="${W(.5)}" fill="#2a1a2a"/><text x="${W(NC/2)}" y="${W(-9.6)}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="${W(.55)}" fill="#ff8ac0">Live and Dye<animate attributeName="fill" values="#ff8ac0;#ffd0e4;#ff8ac0" dur="2s" repeatCount="indefinite"/></text>`;
+  // Spiegel mit Glühbirnen + Stühle
+  const mir=(x,k)=>{let g=`<rect x="${W(x-1)}" y="${W(-7.8)}" width="${W(2)}" height="${W(2.6)}" rx="${W(1)}" fill="#cfe4ee" stroke="#d8b060" stroke-width="${W(.1)}"/><path d="M${W(x-.5)} ${W(-7)}l${W(.6)} ${W(.9)}M${W(x-.2)} ${W(-7.3)}l${W(.4)} ${W(.6)}" stroke="#fff" stroke-width="${W(.06)}" opacity=".7"/>`;
+   for(let i=0;i<9;i++){const a=Math.PI+i*Math.PI/8;g+=`<circle cx="${W(x+Math.cos(a)*1.15)}" cy="${W(-6.75+Math.sin(a)*1.15)}" r="${W(.1)}" fill="#fff4c0"><animate attributeName="opacity" values="1;.5;1" dur="2s" begin="${(i*.2+k*.3).toFixed(1)}s" repeatCount="indefinite"/></circle>`;}
+   g+=`<rect x="${W(x-1.2)}" y="${W(-5.2)}" width="${W(2.4)}" height="${W(.2)}" fill="#fff" stroke="#c8a0b0" stroke-width="${W(.02)}"/>`;
+   g+=`<path d="M${W(x-.55)} ${W(-4.9)}V${W(-3.8)}H${W(x+.55)}V${W(-4.9)}Q${W(x)} ${W(-5.1)} ${W(x-.55)} ${W(-4.9)}Z" fill="#b8204a"/><rect x="${W(x-.6)}" y="${W(-3.9)}" width="${W(1.2)}" height="${W(.3)}" rx="${W(.1)}" fill="#c8305a"/><path d="M${W(x)} ${W(-3.6)}V${W(-2.6)}M${W(x-.5)} ${W(-2.5)}H${W(x+.5)}" stroke="#a8a8b0" stroke-width="${W(.1)}"/>`;
+   return g;};
+  [-1.6,NC*.5,NC+1.6].forEach((x,k)=>s+=mir(x,k));
+  // Trockenhaube
+  const hx=NC*.25;s+=`<path d="M${W(hx-.6)} ${W(-4.3)}Q${W(hx-.7)} ${W(-5.4)} ${W(hx)} ${W(-5.5)}Q${W(hx+.7)} ${W(-5.4)} ${W(hx+.6)} ${W(-4.3)}Z" fill="#e8e0e8" stroke="#a898a8" stroke-width="${W(.03)}"/><path d="M${W(hx)} ${W(-4.3)}V${W(-2.6)}" stroke="#a8a8b0" stroke-width="${W(.08)}"/>`;
+  // Barber-Pole dreht
+  const bx=NC*.77;s+=`<defs><clipPath id="bp125"><rect x="${W(bx-.18)}" y="${W(-5)}" width="${W(.36)}" height="${W(2.2)}" rx="${W(.18)}"/></clipPath></defs><rect x="${W(bx-.18)}" y="${W(-5)}" width="${W(.36)}" height="${W(2.2)}" rx="${W(.18)}" fill="#fff"/><g clip-path="url(#bp125)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.6)}" dur=".8s" repeatCount="indefinite"/>${[0,1,2,3,4,5].map(i=>`<path d="M${W(bx-.3)} ${W(-4.6+i*.6)}L${W(bx+.3)} ${W(-5+i*.6)}" stroke="${i%2?"#1a4aa8":"#c8202a"}" stroke-width="${W(.13)}"/>`).join("")}</g></g><rect x="${W(bx-.24)}" y="${W(-5.15)}" width="${W(.48)}" height="${W(.18)}" rx="${W(.06)}" fill="#d8b060"/><rect x="${W(bx-.24)}" y="${W(-2.9)}" width="${W(.48)}" height="${W(.18)}" rx="${W(.06)}" fill="#d8b060"/>`;
+  // Schere schnippt, fliegt
+  const sc=`<g><animateTransform attributeName="transform" type="rotate" values="-18;0;-18" dur=".5s" repeatCount="indefinite"/><path d="M0 0L${W(1.1)} ${W(-.08)}" stroke="#c0c4cc" stroke-width="${W(.08)}" stroke-linecap="round"/><circle cx="${W(-.3)}" cy="${W(-.15)}" r="${W(.17)}" fill="none" stroke="#e8407a" stroke-width="${W(.07)}"/></g><g><animateTransform attributeName="transform" type="rotate" values="18;0;18" dur=".5s" repeatCount="indefinite"/><path d="M0 0L${W(1.1)} ${W(.08)}" stroke="#a8acb4" stroke-width="${W(.08)}" stroke-linecap="round"/><circle cx="${W(-.3)}" cy="${W(.15)}" r="${W(.17)}" fill="none" stroke="#e8407a" stroke-width="${W(.07)}"/></g><circle r="${W(.05)}" fill="#555"/>`;
+  s+=`<g><animateMotion path="M${W(X0+4)} ${W(-11.5)}Q${W(NC/2)} ${W(-12.5)} ${W(X1-4)} ${W(-11.3)}T${W(X0+4)} ${W(-11.5)}" dur="14s" repeatCount="indefinite" rotate="auto"/>${sc}</g>`;
+  // fallende Haarlocken
+  for(let k=0;k<8;k++){const x=-2+k*(NC+4)/7,d=(4+k%3).toFixed(0);s+=`<path d="M0 0q${W(.15)} ${W(.1)} 0 ${W(.2)}q${W(-.15)} ${W(.1)} 0 ${W(.2)}" stroke="${["#3a2414","#e8c060","#8a3a1a","#1a1a1a"][k%4]}" stroke-width="${W(.04)}" fill="none"><animateMotion path="M${W(x)} ${W(-9)}q${W(.4)} ${W(3)} ${W(-.2)} ${W(8)}" dur="${d}s" begin="${-k*.7}s" repeatCount="indefinite"/></path>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.55"><g transform="translate(0 ${W(1.9)})">${s}</g></svg>`;},
  roomNames:{
   L:{de:"Lager",tr:"Depo",floor:"basket",a:"#d8b48c",b:"#a07850"},
   S:{de:"Salon",tr:"Salon",floor:"quatre",a:"#f6e6ee",b:"#d89ab8",lab:[4,4.2,2]},
@@ -6369,6 +6391,28 @@ const LEVELS=[
  title:{de:"Strandrestaurant",tr:"Plaj Restoranı"},
  intro:{de:"Wir sind hier auf uns allein gestellt … die Zeugen stecken alle den Kopf in den Sand.",tr:"Burada kendi başımızın çaresine bakacağız … tanıkların hepsi başını kuma gömmüş."},
  rooms:["TTTSSKKKK","TTTSSKKKK","SSSSSSSKK","SSSSSSSKK","SSSSSSSXX","XXXXXXXXX","XXXXXXXXX","VVVVXXXMM","VVVVMMMMM"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*71.1)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk127" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ab0e8"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient><linearGradient id="lg127" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ac8d8"/><stop offset=".5" stop-color="#5ae0d8"/><stop offset="1" stop-color="#a8f4e8"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk127)"/>`;
+  s+=`<circle cx="${W(NC*.2)}" cy="${W(-9.5)}" r="${W(.9)}" fill="#fff8c0"/>`;
+  // Vulkaninsel mit Doppelspitze (Otemanu-artig)
+  s+=`<path d="M${W(NC*.35)} ${W(-4.4)}Q${W(NC*.5)} ${W(-5.2)} ${W(NC*.58)} ${W(-7.2)}L${W(NC*.62)} ${W(-9.4)}L${W(NC*.68)} ${W(-8.2)}L${W(NC*.72)} ${W(-8.8)}Q${W(NC*.8)} ${W(-6)} ${W(NC+1.6)} ${W(-4.4)}Z" fill="#2a7a4a"/><path d="M${W(NC*.6)} ${W(-8)}L${W(NC*.62)} ${W(-9.4)}L${W(NC*.68)} ${W(-8.2)}" fill="none" stroke="#1a5a3a" stroke-width="${W(.05)}"/>`;
+  // Lagune
+  s+=`<rect x="${W(X0)}" y="${W(-4.5)}" width="${W(X1-X0)}" height="${W(4.5)}" fill="url(#lg127)"/>`;
+  for(let k=0;k<10;k++)s+=`<path d="M${W(X0+3+rnd(k)*(X1-X0-6))} ${W(-4+rnd(k+3)*3.5)}h${W(.6)}" stroke="#fff" stroke-width="${W(.03)}" opacity=".6"><animate attributeName="opacity" values=".1;.8;.1" dur="${(2+rnd(k+7)*2).toFixed(1)}s" repeatCount="indefinite"/></path>`;
+  // Überwasser-Bungalows auf Steg
+  const bung=(x,y,sc)=>{const S=v=>W(v*sc);return `<path d="M${W(x-.5*sc)} ${W(y)}V${W(y+.5*sc)}M${W(x+.5*sc)} ${W(y)}V${W(y+.5*sc)}M${W(x)} ${W(y)}V${W(y+.5*sc)}" stroke="#6a4a2a" stroke-width="${S(.06)}"/><rect x="${W(x-.65*sc)}" y="${W(y-.05*sc)}" width="${S(1.3)}" height="${S(.1)}" fill="#8a6a3a"/><rect x="${W(x-.45*sc)}" y="${W(y-.6*sc)}" width="${S(.9)}" height="${S(.55)}" fill="#e8d0a0" stroke="#6a4a2a" stroke-width="${W(.02)}"/><path d="M${W(x-.7*sc)} ${W(y-.55*sc)}L${W(x)} ${W(y-1.15*sc)}L${W(x+.7*sc)} ${W(y-.55*sc)}Z" fill="#c89a50" stroke="#6a4a2a" stroke-width="${W(.02)}"/><rect x="${W(x-.12*sc)}" y="${W(y-.45*sc)}" width="${S(.24)}" height="${S(.4)}" fill="#5a3a1a"/>`;};
+  let st="";const pts=[];for(let i=0;i<7;i++){const t=i/6;pts.push([X0+2+t*(NC*.5-X0-2),-2.8-Math.sin(t*3)*0.4]);}
+  s+=`<path d="M${pts.map(p=>W(p[0])+" "+W(p[1])).join("L")}" stroke="#8a6a3a" stroke-width="${W(.08)}" fill="none"/>`;
+  pts.forEach(([x,y],i)=>s+=bung(x,y-.1,.8+(i%2)*.15));
+  for(let i=0;i<4;i++)s+=bung(NC+1+i*1.4,-3.3+i*.1,.7);
+  // Palmen
+  const palm=(x,y,h,k)=>`<path d="M${W(x)} ${W(y)}Q${W(x+.3)} ${W(y-h*.5)} ${W(x+.1)} ${W(y-h)}" stroke="#7a5a3a" stroke-width="${W(.13)}" fill="none"/><g><animateTransform attributeName="transform" type="rotate" values="-3 ${W(x+.1)} ${W(y-h)};3 ${W(x+.1)} ${W(y-h)};-3 ${W(x+.1)} ${W(y-h)}" dur="${4+k}s" repeatCount="indefinite"/>${[-150,-110,-70,-30,10].map(a=>{const r=a*Math.PI/180,ex=x+.1+Math.cos(r)*1.1,ey=y-h+Math.sin(r)*.9+.35;return `<path d="M${W(x+.1)} ${W(y-h)}Q${W((x+.1+ex)/2)} ${W(y-h-.25)} ${W(ex)} ${W(ey)}" stroke="#2a8a3a" stroke-width="${W(.16)}" fill="none" stroke-linecap="round"/>`;}).join("")}</g>`;
+  s+=`<path d="M${W(X0)} ${W(-.3)}Q${W(-1)} ${W(-1.2)} ${W(1)} ${W(-.7)}V0H${W(X0)}Z" fill="#f8e8c0"/><path d="M${W(NC-1)} ${W(-.6)}Q${W(NC+1)} ${W(-1.3)} ${W(X1)} ${W(-.4)}V0H${W(NC-1)}Z" fill="#f8e8c0"/>`;
+  s+=palm(-1.6,-.6,2.8,0)+palm(-.4,-.7,2.2,1)+palm(NC+.4,-.8,2.6,2)+palm(NC+1.6,-.7,3,1);
+  // Kanu
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(X0)} ${W(-1.6)};${W(X1)} ${W(-1.6)}" dur="35s" repeatCount="indefinite"/><path d="M${W(-.7)} 0Q0 ${W(.2)} ${W(.7)} 0Z" fill="#c8402a"/><path d="M${W(-.4)} 0V${W(-.3)}M${W(-.55)} ${W(-.15)}H${W(-.2)}" stroke="#5a3a1a" stroke-width="${W(.03)}"/><circle cx="${W(.1)}" cy="${W(-.2)}" r="${W(.08)}" fill="#8a5a3a"/></g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   T:{de:"Toilette",tr:"Tuvalet",floor:"smallT",a:"#e8f6f4",b:"#8ac8c0"},
   S:{de:"Speiseraum",tr:"Yemek salonu",floor:"oldwood",a:"#d8c4a4",b:"#a8916e"},
@@ -6438,6 +6482,26 @@ const LEVELS=[
  intro:{de:"Für diesen armen Kerl hat sich's ausgezählt.",tr:"Bu zavallı adam için sayım bitti."},
  info:[{icons:["locker","punchbag"],text:{de:"können nicht besetzt sein",tr:"buralara kimse konamaz"}}],
  rooms:["TTTTTTTUU","TTTTTTTUU","LLBBBBBUU","LLBBBBBUU","LLBBBBBUU","LLBBBBBUU","LLBBBBBUU","EEEEEDDDD","EEEEEDDDD"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*81.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sp128" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff8d8" stop-opacity="0"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#0e0c14"/>`;
+  // Scheinwerfer
+  [[-1,15],[NC*.5,0],[NC+1,-15]].forEach(([x,a],k)=>s+=`<path d="M${W(x-.2)} ${W(-13)}L${W(x+.2)} ${W(-13)}L${W(x+2.5)} 0H${W(x-2.5)}Z" fill="url(#sp128)" transform="rotate(${a} ${W(x)} ${W(-13)})"><animateTransform attributeName="transform" type="rotate" values="${a-6} ${W(x)} ${W(-13)};${a+6} ${W(x)} ${W(-13)};${a-6} ${W(x)} ${W(-13)}" dur="${6+k}s" repeatCount="indefinite"/></path>`);
+  // Tribünen-Reihen mit Zuschauern
+  const SH=["#2a2434","#3a3048","#241e2e","#342a40"];
+  for(let r=0;r<6;r++){const y=-10.5+r*1.55,sc=.7+r*.12;s+=`<rect x="${W(X0)}" y="${W(y+.55*sc)}" width="${W(X1-X0)}" height="${W(.2)}" fill="#1a1622"/>`;
+   for(let x=X0+(r%2)*.3,i=0;x<X1;x+=.62*sc,i++){const k=r*100+i,c=SH[k%4],cheer=rnd(k)>.65,b=(-rnd(k+5)*2).toFixed(1);
+    let p=`<circle cx="0" cy="0" r="${W(.17*sc)}" fill="${c}"/><path d="M${W(-.26*sc)} ${W(.6*sc)}Q${W(-.26*sc)} ${W(.15*sc)} 0 ${W(.15*sc)}Q${W(.26*sc)} ${W(.15*sc)} ${W(.26*sc)} ${W(.6*sc)}Z" fill="${c}"/>`;
+    if(cheer)p+=`<path d="M${W(-.2*sc)} ${W(.25*sc)}L${W(-.32*sc)} ${W(-.3*sc)}M${W(.2*sc)} ${W(.25*sc)}L${W(.32*sc)} ${W(-.3*sc)}" stroke="${c}" stroke-width="${W(.09*sc)}" stroke-linecap="round"/>`;
+    s+=`<g transform="translate(${W(x)} ${W(y)})">${cheer?`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.18)};0 0" dur=".6s" begin="${b}s" repeatCount="indefinite"/>${p}</g>`:p}</g>`;}}
+  // Blitzlichter
+  for(let k=0;k<14;k++){const x=X0+3+rnd(k+300)*(X1-X0-6),y=-10.4+rnd(k+310)*8,d=(2+rnd(k+320)*3).toFixed(1);s+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.22)}" fill="#fff" opacity="0"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.9;.93;1" dur="${d}s" begin="${(-rnd(k)*3).toFixed(1)}s" repeatCount="indefinite"/></circle>`;}
+  // Ringseile unten
+  ["#c8202a","#f4f4f4","#1a4aa8"].forEach((c,i)=>s+=`<path d="M${W(X0)} ${W(-1.5+i*.45)}H${W(X1)}" stroke="${c}" stroke-width="${W(.12)}"/>`);
+  [-1.2,NC+1.2].forEach(x=>s+=`<rect x="${W(x-.15)}" y="${W(-1.8)}" width="${W(.3)}" height="${W(1.8)}" fill="#c8c8d0"/><rect x="${W(x-.2)}" y="${W(-1.75)}" width="${W(.4)}" height="${W(1.2)}" fill="#c8202a"/>`);
+  // Banner
+  s+=`<rect x="${W(NC/2-1.6)}" y="${W(-12.4)}" width="${W(3.2)}" height="${W(.8)}" fill="#c8202a"/><text x="${W(NC/2)}" y="${W(-11.8)}" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="${W(.55)}" fill="#fff">FIGHT NIGHT</text>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   T:{de:"Trainingsraum",tr:"Antrenman salonu",floor:"bigT",a:"#4a5060",b:"#2e3440"},
   U:{de:"Umkleide",tr:"Soyunma odası",floor:"plankD",a:"#a85c30",b:"#7a3e1e"},
@@ -6644,6 +6708,27 @@ const LEVELS=[
  intro:{de:"Ich billige nicht, was er getan hat, aber Hut ab vor dem Mörder, dass er so aktiv bleibt!",tr:"Yaptığını onaylamıyorum ama katile şapka çıkarırım, hâlâ ne kadar aktif!"},
  general:[{de:"Es gab keinen **leeren** Raum.",tr:"**Boş** oda yoktu."}],
  rooms:["KKKKKFFGG","KKKKKFFGG","KSSKKFFGG","SSSAAFFGG","SSSAAFFGG","SSSFFFFFF","SSSFFFFFF","SSSSEEEEE","SSSSEEEEE"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*25.9)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk131" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad0f0"/><stop offset="1" stop-color="#eaf8f0"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk131)"/>`;
+  for(let k=0;k<3;k++)s+=`<g opacity=".9"><animateTransform attributeName="transform" type="translate" values="${W(X0-3)} 0;${W(X1+3)} 0" dur="${60+k*15}s" begin="${-k*20}s" repeatCount="indefinite"/>${[[0,0,.8],[.7,-.2,.6],[1.3,.05,.5]].map(([dx,dy,r])=>`<circle cx="${W(dx)}" cy="${W(-11+k*.9+dy)}" r="${W(r)}" fill="#fff"/>`).join("")}</g>`;
+  s+=`<path d="M${W(X0)} ${W(-5.5)}Q${W(NC/2)} ${W(-7)} ${W(X1)} ${W(-5.5)}V0H${W(X0)}Z" fill="#8ac868"/><path d="M${W(X0)} ${W(-3)}Q${W(NC/2)} ${W(-4)} ${W(X1)} ${W(-3)}V0H${W(X0)}Z" fill="#78b858"/>`;
+  // Bäume
+  const tree=(x,y,r,k)=>`<path d="M${W(x)} ${W(y)}V${W(y-r*1.3)}" stroke="#6a4a2a" stroke-width="${W(r*.22)}"/><g><animateTransform attributeName="transform" type="skewX" values="0;1.5;0;-1.5;0" dur="${7+k}s" repeatCount="indefinite"/>${[[0,-1.6,1],[-.55,-1.25,.75],[.55,-1.3,.8],[0,-2.1,.7]].map(([dx,dy,rr],i)=>`<circle cx="${W(x+dx*r)}" cy="${W(y+dy*r)}" r="${W(rr*r*.75)}" fill="${["#3a8a3a","#4a9a42","#2e7a32","#58a84a"][i]}"/>`).join("")}</g>`;
+  s+=tree(-2,-5.4,1.6,0)+tree(NC+1.8,-5.5,1.8,1)+tree(NC*.62,-6.2,1,2)+tree(NC*.2,-6.1,.9,3);
+  // Gartenlaube
+  const gx=NC*.42;s+=`<path d="M${W(gx-1)} ${W(-5.6)}V${W(-7.2)}M${W(gx+1)} ${W(-5.6)}V${W(-7.2)}" stroke="#fff" stroke-width="${W(.1)}"/><path d="M${W(gx-1.3)} ${W(-7.2)}Q${W(gx)} ${W(-8.5)} ${W(gx+1.3)} ${W(-7.2)}Z" fill="#fff" stroke="#c8c8c8" stroke-width="${W(.03)}"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${W(gx-1+i*.4)}" cy="${W(-7.1+Math.abs(i-2.5)*.08)}" r="${W(.15)}" fill="${i%2?"#e86a9a":"#b86ad8"}"/>`).join("")}`;
+  // Weg + Bank + Brunnen
+  s+=`<path d="M${W(NC/2-.4)} ${W(-5.7)}Q${W(NC/2-1.5)} ${W(-3)} ${W(NC/2-2.6)} 0H${W(NC/2+2.6)}Q${W(NC/2+1.5)} ${W(-3)} ${W(NC/2+.4)} ${W(-5.7)}Z" fill="#e8dcc0"/>`;
+  const bench=(x,y)=>`<rect x="${W(x-.7)}" y="${W(y-.55)}" width="${W(1.4)}" height="${W(.12)}" fill="#8a5a2a"/><rect x="${W(x-.7)}" y="${W(y-.3)}" width="${W(1.4)}" height="${W(.12)}" fill="#8a5a2a"/><path d="M${W(x-.6)} ${W(y-.18)}V${W(y)}M${W(x+.6)} ${W(y-.18)}V${W(y)}M${W(x-.6)} ${W(y-.6)}V${W(y-.3)}M${W(x+.6)} ${W(y-.6)}V${W(y-.3)}" stroke="#2a2a2a" stroke-width="${W(.06)}"/>`;
+  s+=bench(-.8,-2.4)+bench(NC+.8,-2.5);
+  const fx=NC*.78;s+=`<ellipse cx="${W(fx)}" cy="${W(-3.6)}" rx="${W(.9)}" ry="${W(.25)}" fill="#a8a8a0"/><ellipse cx="${W(fx)}" cy="${W(-3.65)}" rx="${W(.75)}" ry="${W(.17)}" fill="#7ac0e0"/><rect x="${W(fx-.08)}" y="${W(-4.5)}" width="${W(.16)}" height="${W(.85)}" fill="#a8a8a0"/>${[-1,1].map(d=>`<path d="M${W(fx)} ${W(-4.5)}q${W(.35*d)} ${W(-.3)} ${W(.6*d)} ${W(.75)}" stroke="#bfe8ff" stroke-width="${W(.05)}" fill="none" stroke-dasharray="${W(.1)} ${W(.06)}"><animate attributeName="stroke-dashoffset" values="${W(.16)};0" dur=".4s" repeatCount="indefinite"/></path>`).join("")}`;
+  // Blumenbeete
+  for(let k=0;k<40;k++){const x=X0+3+rnd(k)*(X1-X0-6),y=-.2-rnd(k+40)*2.4;if(Math.abs(x-NC/2)<2)continue;s+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.1)}" fill="${["#f8a0c0","#fff","#ffd040","#c890f0","#ff7a6a"][k%5]}"/><circle cx="${W(x)}" cy="${W(y)}" r="${W(.035)}" fill="#e8a020"/>`;}
+  // Schmetterlinge + Vögel
+  for(let k=0;k<3;k++){const c=["#ffb040","#8ac8ff","#ff8ac0"][k];s+=`<g><animateMotion path="M${W(-1+k*3)} ${W(-3)}c${W(1.5)} ${W(-2)} ${W(3)} ${W(1)} ${W(4)} ${W(-1)}s${W(-2)} ${W(-2)} ${W(-4)} ${W(1)}" dur="${10+k*3}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;.2 1;1 1" dur=".3s" repeatCount="indefinite"/><path d="M0 0Q${W(-.2)} ${W(-.22)} ${W(-.18)} ${W(.05)}ZM0 0Q${W(.2)} ${W(-.22)} ${W(.18)} ${W(.05)}Z" fill="${c}"/></g></g>`;}
+  for(let k=0;k<2;k++)s+=`<path d="M0 0q${W(.15)} ${W(-.12)} ${W(.3)} 0q${W(.15)} ${W(-.12)} ${W(.3)} 0" stroke="#4a3a3a" stroke-width="${W(.03)}" fill="none"><animateMotion path="M${W(X0)} ${W(-9.5+k*.5)}L${W(X1)} ${W(-10+k*.3)}" dur="${24+k*5}s" begin="${-k*9}s" repeatCount="indefinite"/></path>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.55">${s}</svg>`;},
  roomNames:{
   K:{de:"Küche",tr:"Mutfak",floor:"diamond",a:"#e8e8f2",b:"#d4d4e4",lab:[1,1.5,3]},
   S:{de:"Speisesaal",tr:"Yemek salonu",floor:"checker",a:"#e8f2f8",b:"#a8d0e8"},
@@ -6851,6 +6936,25 @@ const LEVELS=[
  title:{de:"Maskenball",tr:"Maskeli Balo"},
  intro:{de:"Wenn sie versuchen, ihre Identität mit diesen Masken zu verbergen, geht der Witz auf ihre Kosten – ich bin sowieso gesichtsblind.",tr:"Bu maskelerle kimliklerini gizlemeye çalışıyorlarsa şaka onlara patlıyor – ben zaten yüz körüyüm."},
  rooms:["FFFFFFFFF","FFFFFFFFF","TTTTTTEEE","TTTTTTEEE","TTTTTTEEE","TTTTTTEEE","TTTTTTLLL","KKKKKLLLL","KKKKKLLLL"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*43.7)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="gd134" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#d8a030"/><stop offset="1" stop-color="#8a5a10"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#2a0e1e"/>`;
+  // Vorhang-Draperie oben
+  for(let i=0;i<14;i++){const x=X0+2+i*(X1-X0-4)/13;s+=`<path d="M${W(x-.9)} ${W(-13)}Q${W(x)} ${W(-10.6)} ${W(x+.9)} ${W(-13)}" fill="#6a0a1e" stroke="#d8a030" stroke-width="${W(.04)}"/>`;}
+  // Maske am Stab
+  const mask=(c1,c2,feather)=>{let g=`<path d="M${W(.1)} ${W(.35)}L${W(1.3)} ${W(2.6)}" stroke="url(#gd134)" stroke-width="${W(.09)}" stroke-linecap="round"/><path d="M${W(.1)} ${W(.35)}l${W(.3)} ${W(.55)}" stroke="${c2}" stroke-width="${W(.13)}"/>`;
+   g+=`<path d="M${W(-1)} ${W(-.25)}Q${W(-.95)} ${W(-.7)} ${W(-.45)} ${W(-.6)}Q${W(-.15)} ${W(-.55)} 0 ${W(-.35)}Q${W(.15)} ${W(-.55)} ${W(.45)} ${W(-.6)}Q${W(.95)} ${W(-.7)} ${W(1)} ${W(-.25)}Q${W(.85)} ${W(.35)} ${W(.4)} ${W(.3)}Q${W(.1)} ${W(.25)} 0 ${W(.05)}Q${W(-.1)} ${W(.25)} ${W(-.4)} ${W(.3)}Q${W(-.85)} ${W(.35)} ${W(-1)} ${W(-.25)}Z" fill="${c1}" stroke="url(#gd134)" stroke-width="${W(.06)}"/>`;
+   g+=`<path d="M${W(-.72)} ${W(-.18)}Q${W(-.45)} ${W(-.45)} ${W(-.18)} ${W(-.18)}Q${W(-.45)} ${W(.02)} ${W(-.72)} ${W(-.18)}ZM${W(.72)} ${W(-.18)}Q${W(.45)} ${W(-.45)} ${W(.18)} ${W(-.18)}Q${W(.45)} ${W(.02)} ${W(.72)} ${W(-.18)}Z" fill="#14060e" stroke="url(#gd134)" stroke-width="${W(.03)}"/>`;
+   g+=`<path d="M${W(-.9)} ${W(-.35)}q${W(.2)} ${W(-.25)} ${W(.4)} 0M${W(.5)} ${W(-.35)}q${W(.2)} ${W(-.25)} ${W(.4)} 0" stroke="${c2}" stroke-width="${W(.04)}" fill="none"/>`;
+   for(let i=0;i<5;i++)g+=`<circle cx="${W(-.6+i*.3)}" cy="${W(.18-Math.abs(i-2)*.05)}" r="${W(.04)}" fill="#fff"/>`;
+   if(feather)g+=`<g><animateTransform attributeName="transform" type="rotate" values="-6 ${W(.8)} ${W(-.6)};6 ${W(.8)} ${W(-.6)};-6 ${W(.8)} ${W(-.6)}" dur="3s" repeatCount="indefinite"/>${[-30,0,25].map((a,i)=>`<path d="M${W(.8)} ${W(-.6)}q${W(.1)} ${W(-1)} ${W(.6)} ${W(-1.6)}q${W(-.1)} ${W(.9)} ${W(-.6)} ${W(1.6)}Z" fill="${[c2,"#fff",c1][i]}" transform="rotate(${a} ${W(.8)} ${W(-.6)})" stroke="#2a0e1e" stroke-width="${W(.01)}"/>`).join("")}</g>`;
+   return g;};
+  const M=[["#c8102a","#ffd040",1],["#1a2a8a","#e8c050",0],["#1a7a5a","#ffd040",1],["#5a1a8a","#ff8ac8",0],["#111","#d8a030",1],["#e8e0d0","#c8102a",0]];
+  [[.9,-6.6,1.3,-15],[NC*.32,-8.7,1,10],[NC*.68,-8.5,1.05,-8],[NC-.9,-6.4,1.35,18],[.6,-3.4,.9,8],[NC-.6,-3.3,.95,-10]].forEach(([x,y,sc,a],k)=>{const [c1,c2,f]=M[k];
+   s+=`<g transform="translate(${W(x)} ${W(y)}) scale(${sc})"><g><animateTransform attributeName="transform" type="rotate" values="${a-5};${a+5};${a-5}" dur="${4+k*.6}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.2)};0 0" dur="${3+k*.4}s" repeatCount="indefinite"/>${mask(c1,c2,f)}</g></g></g>`;});
+  // Goldglitter
+  for(let k=0;k<16;k++)s+=`<circle cx="${W(X0+3+rnd(k)*(X1-X0-6))}" cy="${W(-12+rnd(k+5)*11)}" r="${W(.05)}" fill="#ffe080"><animate attributeName="opacity" values="0;1;0" dur="${(2+rnd(k+8)*2).toFixed(1)}s" begin="${(-rnd(k+9)*3).toFixed(1)}s" repeatCount="indefinite"/></circle>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   F:{de:"Flur",tr:"Koridor",floor:"marbleV",a:"#f2ecf2",b:"#b8a0c0"},
   T:{de:"Tanzsaal",tr:"Dans salonu",floor:"inlay",a:"#f4e6dc",b:"#c87888"},
@@ -6910,6 +7014,28 @@ const LEVELS=[
  title:{de:"Valentinstag",tr:"Sevgililer Günü"},
  intro:{de:"Liebe bis der Tod sie scheidet? Sieht aus, als hätte jemand beschlossen, den Prozess zu beschleunigen.",tr:"Ölüm ayırana dek aşk mı? Görünüşe göre biri süreci hızlandırmaya karar vermiş."},
  rooms:["EEEWWWWWW","EEEWWWWWW","EEEWWWWWW","EEBBAAAWW","EEBBAAAWW","KKKKAAAWW","KKKKAAASS","GGGGGSSSS","GGGGGSSSS"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*37.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><radialGradient id="pr135" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a5a3a"/><stop offset="1" stop-color="#2a1208"/></radialGradient><radialGradient id="pw135" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff8ec"/><stop offset="1" stop-color="#d8c4a8"/></radialGradient><radialGradient id="pm135" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c8905a"/><stop offset="1" stop-color="#6a3a1a"/></radialGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#f8d8e0"/>`;
+  const heart=(x,y,r)=>`M${W(x)} ${W(y+r*.9)}C${W(x-r*1.4)} ${W(y)} ${W(x-r*1.1)} ${W(y-r*1.1)} ${W(x)} ${W(y-r*.45)}C${W(x+r*1.1)} ${W(y-r*1.1)} ${W(x+r*1.4)} ${W(y)} ${W(x)} ${W(y+r*.9)}Z`;
+  for(let k=0;k<16;k++){const x=X0+3+rnd(k)*(X1-X0-6),y=-12+rnd(k+4)*11,r=.25+rnd(k+8)*.3;s+=`<path d="${heart(x,y,r)}" fill="#ff8aac" opacity=".45"><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.4)};0 0" dur="${3+k%4}s" repeatCount="indefinite"/></path>`;}
+  // Herzförmige Pralinenschachtel, Deckel schwebt halb offen
+  const cx=NC/2,cy=-4.9,R=2.9;
+  s+=`<path d="${heart(cx,cy+.25,R)}" fill="#7a0a1e"/><path d="${heart(cx,cy,R)}" fill="#c8102a" stroke="#6a0a14" stroke-width="${W(.06)}"/><path d="${heart(cx,cy,R*.88)}" fill="#f4e4c8"/>`;
+  // Pralinen in Mulden
+  const TY=["url(#pr135)","url(#pw135)","url(#pm135)"];
+  const prl=(x,y,k)=>{const t=k%3;let g=`<ellipse cx="${W(x)}" cy="${W(y+.05)}" rx="${W(.36)}" ry="${W(.32)}" fill="#c8a880"/>`;
+   if(k%4==3)g+=`<path d="${heart(x,y-.05,.28)}" fill="${TY[t]}"/>`;else g+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.28)}" fill="${TY[t]}"/>`;
+   if(t==0)g+=`<path d="M${W(x-.15)} ${W(y-.05)}q${W(.08)} ${W(-.1)} ${W(.15)} 0t${W(.15)} 0" stroke="#e8c890" stroke-width="${W(.03)}" fill="none"/>`;
+   if(t==1)g+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.07)}" fill="#c8102a"/>`;
+   if(t==2)g+=`<path d="M${W(x-.12)} ${W(y)}h${W(.24)}" stroke="#2a1208" stroke-width="${W(.03)}"/>`;
+   return g;};
+  let k=0;for(let r=-2;r<=2;r++)for(let c=-3;c<=3;c++){const x=cx+c*.72+(r%2?.36:0),y=cy-1.2+r*.68;const dx=(x-cx)/R,dy=(y-cy)/R;const inside=Math.pow(dx*dx+Math.pow(dy*-1-Math.sqrt(Math.abs(dx))*.5,2),1)<.42;if(inside)s+=prl(x,y,k++);}
+  // Schleife oben links
+  s+=`<g transform="translate(${W(cx-2.2)} ${W(cy-2.6)}) rotate(-20)"><path d="M0 0Q${W(-1)} ${W(-.8)} ${W(-1.1)} 0Q${W(-1)} ${W(.8)} 0 0ZM0 0Q${W(1)} ${W(-.8)} ${W(1.1)} 0Q${W(1)} ${W(.8)} 0 0Z" fill="#ff5a8a" stroke="#a8103a" stroke-width="${W(.04)}"/><path d="M0 0l${W(-.4)} ${W(1)}M0 0l${W(.4)} ${W(1)}" stroke="#ff5a8a" stroke-width="${W(.16)}"/><circle r="${W(.2)}" fill="#e8306a"/></g>`;
+  // schwebende Einzelpralinen links/rechts
+  [[-2,-8,0],[NC+2,-7.6,1],[-1.2,-3.2,2],[NC+1.2,-3,0]].forEach(([x,y,t],i)=>s+=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.35)};0 0" dur="${3.5+i*.5}s" repeatCount="indefinite"/><g transform="translate(${W(x)} ${W(y)}) scale(1.8) translate(${W(-x)} ${W(-y)})">${prl(x,y,t+(i==1?3:0))}</g></g>`);
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.45">${s}</svg>`;},
  roomNames:{
   E:{de:"Esszimmer",tr:"Yemek odası",floor:"envelope",a:"#f6e6de",b:"#c8687a"},
   W:{de:"Wohnzimmer",tr:"Oturma odası",floor:"heartBig",a:"#fae0e0",b:"#e07888",lab:[2,5.2,3]},
@@ -7037,6 +7163,25 @@ const LEVELS=[
  general:[{de:"Genau **eine** Person war in einer **Ölpfütze**.",tr:"Bir **yağ lekesinde** tam olarak **bir** kişi vardı."}],
  info:[{title:{de:"Zapfsäule",tr:"Akaryakıt pompası"},icon:"pump",text:{de:"kann nicht besetzt sein",tr:"buraya kimse konamaz"}},{title:{de:"Ölpfütze",tr:"Yağ lekesi"},icon:"oil",text:{de:"kann besetzt sein",tr:"buraya biri konabilir"}}],
  rooms:["AAKKKTTTPP","AAKKKTTTPP","LLLWWTTTPP","LLLWWWWWPP","LLLWWWWWPP","LLLWWWWWPP","LLXXXXXXXX","XXXXXXXXXX","XXXXXXXXXX"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk137" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2440"/><stop offset="1" stop-color="#e8885a"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk137)"/>`;
+  // Dach der Tankstelle
+  s+=`<rect x="${W(-1)}" y="${W(-8.2)}" width="${W(NC*.62+1)}" height="${W(.9)}" fill="#f4f4f4" stroke="#333" stroke-width="${W(.03)}"/><rect x="${W(-1)}" y="${W(-7.55)}" width="${W(NC*.62+1)}" height="${W(.25)}" fill="#e8202a"/>`;
+  for(let i=0;i<6;i++)s+=`<rect x="${W(-.6+i*NC*.11)}" y="${W(-7.25)}" width="${W(.5)}" height="${W(.06)}" fill="#fff8d0"/>`;
+  [0,NC*.55].forEach(x=>s+=`<rect x="${W(x)}" y="${W(-7.3)}" width="${W(.3)}" height="${W(6)}" fill="#d8d8dc"/>`);
+  // Zapfsäulen
+  const pump=(x,c,k)=>`<rect x="${W(x-.55)}" y="${W(-3.8)}" width="${W(1.1)}" height="${W(2.5)}" rx="${W(.1)}" fill="${c}" stroke="#222" stroke-width="${W(.03)}"/><rect x="${W(x-.4)}" y="${W(-3.55)}" width="${W(.8)}" height="${W(.5)}" fill="#1a2a1a"/><text x="${W(x)}" y="${W(-3.17)}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="${W(.26)}" fill="#6aff6a">${k?"42.18":"17.65"}<animate attributeName="opacity" values="1;.6;1" dur="1s" repeatCount="indefinite"/></text><rect x="${W(x-.35)}" y="${W(-2.9)}" width="${W(.7)}" height="${W(.3)}" fill="#fff" opacity=".85"/><text x="${W(x)}" y="${W(-2.68)}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${W(.18)}" fill="#222">${k?"DIESEL":"SUPER 95"}</text><path d="M${W(x+.55)} ${W(-2.4)}q${W(.5)} ${W(.2)} ${W(.35)} ${W(1)}" stroke="#222" stroke-width="${W(.08)}" fill="none"/><rect x="${W(x+.5)} " y="${W(-2.6)}" width="${W(.2)}" height="${W(.4)}" fill="#333"/><rect x="${W(x-.6)}" y="${W(-1.3)}" width="${W(1.2)}" height="${W(.2)}" fill="#999"/>`;
+  s+=pump(NC*.12,"#e8202a",0)+pump(NC*.42,"#1a6ad8",1);
+  // Großes Preisschild (Pylon)
+  const px=NC-1.7,py=-9.6;
+  s+=`<rect x="${W(px-.15)}" y="${W(py+5.4)}" width="${W(.3)}" height="${W(-py-5.4)}" fill="#888"/><rect x="${W(px-1.6)}" y="${W(py)}" width="${W(3.2)}" height="${W(5.5)}" rx="${W(.15)}" fill="#f8f8f8" stroke="#222" stroke-width="${W(.05)}"/>`;
+  s+=`<rect x="${W(px-1.6)}" y="${W(py)}" width="${W(3.2)}" height="${W(1.1)}" rx="${W(.15)}" fill="#e8202a"/><circle cx="${W(px)}" cy="${W(py+.55)}" r="${W(.4)}" fill="#ffd020"/><path d="M${W(px-.12)} ${W(py+.35)}h${W(.22)}v${W(.4)}h${W(-.22)}Z" fill="#e8202a"/><text x="${W(px)}" y="${W(py+.66)}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${W(.22)}" fill="#e8202a"></text>`;
+  [["SUPER 95","1,89"],["SUPER 98","1,99"],["DIESEL","1,74"],["LPG","0,99"]].forEach(([n,pr],i)=>{const y=py+1.4+i*1;s+=`<rect x="${W(px-1.45)}" y="${W(y)}" width="${W(2.9)}" height="${W(.85)}" fill="#111"/><text x="${W(px-1.3)}" y="${W(y+.38)}" font-family="Arial" font-weight="700" font-size="${W(.24)}" fill="#fff">${n}</text><text x="${W(px+1.32)}" y="${W(y+.72)}" text-anchor="end" font-family="monospace" font-weight="700" font-size="${W(.5)}" fill="#ff3a2a">${pr}<tspan font-size="${W(.28)}">9</tspan><animate attributeName="fill" values="#ff3a2a;#ff7a5a;#ff3a2a" dur="${2+i*.3}s" repeatCount="indefinite"/></text>`;});
+  // Boden + Auto tankt
+  s+=`<rect x="${W(X0)}" y="${W(-1.3)}" width="${W(X1-X0)}" height="${W(1.3)}" fill="#3a3a3e"/>`;
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(X0)} 0;${W(NC*.27)} 0;${W(NC*.27)} 0;${W(X1)} 0" keyTimes="0;.25;.75;1" dur="16s" repeatCount="indefinite"/><path d="M${W(-1.2)} ${W(-1.35)}V${W(-1.85)}L${W(-.7)} ${W(-1.95)}L${W(-.35)} ${W(-2.45)}H${W(.6)}L${W(1)} ${W(-1.95)}H${W(1.2)}V${W(-1.35)}Z" fill="#f0c020" stroke="#222" stroke-width="${W(.03)}"/><path d="M${W(-.3)} ${W(-2.35)}H${W(.1)}V${W(-1.95)}H${W(-.6)}ZM${W(.2)} ${W(-2.35)}H${W(.55)}L${W(.85)} ${W(-1.95)}H${W(.2)}Z" fill="#8ab0c8"/><circle cx="${W(-.7)}" cy="${W(-1.35)}" r="${W(.22)}" fill="#222"/><circle cx="${W(.75)}" cy="${W(-1.35)}" r="${W(.22)}" fill="#222"/></g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   A:{de:"Abstellraum",tr:"Depo",floor:"epoxy",a:"#a8b4c0",b:"#6a7888"},
   K:{de:"Keller",tr:"Bodrum",floor:"coinMat",a:"#5e646c",b:"#3a4048"},
@@ -7104,6 +7249,26 @@ const LEVELS=[
  general:[],
  info:[],
  rooms:["ZZZZZZZZ","ZHHHHHHZ","ZHHHHHHZ","ZHHHHHHZ","LHHHHHHS","LLLLLSSS","LLLLLSSS","LLLLLSSS"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><pattern id="cb138" width="${W(1.6)}" height="${W(1.6)}" patternUnits="userSpaceOnUse"><rect width="${W(1.6)}" height="${W(1.6)}" fill="#3a2a1e"/><rect width="${W(.8)}" height="${W(.8)}" fill="#c8a878"/><rect x="${W(.8)}" y="${W(.8)}" width="${W(.8)}" height="${W(.8)}" fill="#c8a878"/></pattern><linearGradient id="wh138" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8d0c0"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#a8a090"/></linearGradient><linearGradient id="bl138" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3a42"/><stop offset=".4" stop-color="#6a6a74"/><stop offset="1" stop-color="#141418"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#1a140e"/><rect x="${W(X0)}" y="${W(-3.2)}" width="${W(X1-X0)}" height="${W(3.2)}" fill="url(#cb138)" opacity=".8"/>`;
+  // Springer (Pferd) – zwei Wächter, schauen zur Mitte
+  const knight=(fill,st)=>{const L=`stroke="${st}" stroke-width="${W(.05)}"`;return `<path d="M${W(-1.5)} 0H${W(1.5)}L${W(1.4)} ${W(-.35)}H${W(-1.4)}Z" fill="${fill}" ${L}/><path d="M${W(-1.25)} ${W(-.35)}H${W(1.25)}Q${W(1.25)} ${W(-.65)} ${W(1.05)} ${W(-.75)}H${W(-1.05)}Q${W(-1.25)} ${W(-.65)} ${W(-1.25)} ${W(-.35)}Z" fill="${fill}" ${L}/><ellipse cx="0" cy="${W(-.85)}" rx="${W(1)}" ry="${W(.14)}" fill="${fill}" ${L}/>`+
+   `<path d="M${W(-.8)} ${W(-.95)}Q${W(-.62)} ${W(-2.6)} ${W(-.68)} ${W(-3.9)}H${W(.68)}Q${W(.62)} ${W(-2.6)} ${W(.8)} ${W(-.95)}Z" fill="${fill}" ${L}/><ellipse cx="0" cy="${W(-3.95)}" rx="${W(.85)}" ry="${W(.14)}" fill="${fill}" ${L}/>`+
+   `<path d="M${W(-1)} ${W(-4.05)}V${W(-4.9)}H${W(-.62)}V${W(-4.6)}H${W(-.2)}V${W(-4.9)}H${W(.2)}V${W(-4.6)}H${W(.62)}V${W(-4.9)}H${W(1)}V${W(-4.05)}Z" fill="${fill}" ${L}/>`+
+   `<path d="M${W(-.45)} ${W(-1.2)}Q${W(-.35)} ${W(-2.5)} ${W(-.42)} ${W(-3.7)}" stroke="#fff" stroke-width="${W(.08)}" fill="none" opacity=".35"/><path d="M${W(-.7)} ${W(-2.3)}H${W(.7)}" ${L} opacity=".5"/>`;};
+  // König in der Mitte hinten (klein)
+  const king=(fill,st)=>`<path d="M${W(-.9)} 0H${W(.9)}L${W(.75)} ${W(-.4)}H${W(-.75)}Z" fill="${fill}" stroke="${st}" stroke-width="${W(.04)}"/><path d="M${W(-.55)} ${W(-.4)}Q${W(-.3)} ${W(-1.8)} ${W(-.6)} ${W(-2.6)}H${W(.6)}Q${W(.3)} ${W(-1.8)} ${W(.55)} ${W(-.4)}Z" fill="${fill}" stroke="${st}" stroke-width="${W(.04)}"/><path d="M${W(-.7)} ${W(-2.6)}H${W(.7)}L${W(.5)} ${W(-3.2)}H${W(-.5)}Z" fill="${fill}" stroke="${st}" stroke-width="${W(.04)}"/><path d="M0 ${W(-3.2)}V${W(-4)}M${W(-.25)} ${W(-3.7)}H${W(.25)}" stroke="${st}" stroke-width="${W(.12)}"/>`;
+  s+=`<g transform="translate(${W(NC*.32)} ${W(-3.3)}) scale(.7)" opacity=".8">${king("url(#bl138)","#000")}</g><g transform="translate(${W(NC*.68)} ${W(-3.3)}) scale(.7)" opacity=".8">${king("url(#wh138)","#5a5040")}</g>`;
+  // Wächter: weiß links (schaut nach rechts), schwarz rechts (schaut nach links)
+  const g1=`<g transform="translate(${W(.9)} ${W(-1.2)}) scale(1.05)">${knight("url(#wh138)","#5a5040")}</g>`;
+  const g2=`<g transform="translate(${W(NC-.9)} ${W(-1.2)}) scale(1.05)">${knight("url(#bl138)","#000")}</g>`;
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.12)};0 0" dur="4s" repeatCount="indefinite"/>${g1}</g><g><animateTransform attributeName="transform" type="translate" values="0 ${W(-.12)};0 0;0 ${W(-.12)}" dur="4s" repeatCount="indefinite"/>${g2}</g>`;
+  // Lichtkegel auf die Wächter
+  [.9,NC-.9].forEach(x=>s+=`<path d="M${W(x)} ${W(-13)}L${W(x-2.2)} ${W(-1)}H${W(x+2.2)}Z" fill="#fff4d0" opacity=".08"><animate attributeName="opacity" values=".05;.12;.05" dur="5s" repeatCount="indefinite"/></path>`);
+  // Schachuhr Mitte oben
+  s+=`<g transform="translate(${W(NC/2)} ${W(-9.6)})"><rect x="${W(-1.3)}" y="${W(-.6)}" width="${W(2.6)}" height="${W(1.2)}" rx="${W(.15)}" fill="#6a3a1a" stroke="#2a1408" stroke-width="${W(.04)}"/>${[-.65,.65].map((x,i)=>`<circle cx="${W(x)}" cy="0" r="${W(.42)}" fill="#f8f4ea" stroke="#2a1408" stroke-width="${W(.03)}"/><path d="M${W(x)} 0V${W(-.32)}" stroke="#111" stroke-width="${W(.03)}"><animateTransform attributeName="transform" type="rotate" values="0 ${W(x)} 0;360 ${W(x)} 0" dur="${i?60:8}s" repeatCount="indefinite"/></path><rect x="${W(x-.12)}" y="${W(-.78)}" width="${W(.24)}" height="${W(.18)}" fill="#c8a040"/>`).join("")}</g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   Z:{de:"Zuschauerbereich",tr:"Seyirci alanı",floor:"crownT",a:"#eee6d4",b:"#c8a860",lab:[0,5.2,3.4]},
   H:{de:"Turnierhalle",tr:"Turnuva salonu",floor:"softBoard",a:"#e6efe8",b:"#7ea08a"},
@@ -7371,12 +7536,26 @@ const LEVELS=[
  murderer:"felipe"
 },
 {
- id:"b1-42",book:"b1",no:42,size:10,
+ id:"b1-42",boardMB:1.35,book:"b1",no:42,size:10,
  title:{de:"Mitternachtszug",tr:"Gece Yarısı Treni"},
  intro:{de:"Die Sache ist ein bisschen entgleist.",tr:"İşler biraz raydan çıktı."},
  general:[{de:"Genau **eine** Person war auf einem **Bett**.",tr:"Bir **yatakta** tam olarak **bir** kişi vardı."}],
  info:[],
  rooms:[".AAABBBBB.","AAAABBBBBB","FFFFFFFFFF","FFFFFFFFFF","CCCCCCCDDD",".CCCCCCDD."],
+ outside:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1),SP=.42,DS=.45,DW=1.6,X0=-7,X1=NC+7,y=NR+.85;let s="";
+  let sl="";for(let x=X0-SP*2;x<X1+SP*2;x+=SP)sl+=`<rect x="${W(x)}" y="${W(y+.03)}" width="${W(.16)}" height="${W(.18)}" rx="${W(.02)}" fill="#5a4030" stroke="#2a1a10" stroke-width="${W(.02)}"/>`;
+  s+=`<rect x="${W(X0)}" y="${W(y+.12)}" width="${W(X1-X0)}" height="${W(.22)}" fill="#3a3028"/><g><animateTransform attributeName="transform" type="translate" from="0 0" to="${W(-SP)} 0" dur="${DS}s" repeatCount="indefinite"/>${sl}</g><rect x="${W(X0)}" y="${W(y-.03)}" width="${W(X1-X0)}" height="${W(.08)}" fill="#a8a8b4" stroke="#2a2830" stroke-width="${W(.02)}"/><rect x="${W(X0)}" y="${W(y-.02)}" width="${W(X1-X0)}" height="${W(.025)}" fill="#e8e8f0" opacity=".7"/>`;
+  // Kies, der vorbeizieht
+  let gr="";for(let i=0;i<60;i++){const x=X0+i*(X1-X0)/60;gr+=`<circle cx="${W(x)}" cy="${W(y+.42+(i%3)*.05)}" r="${W(.03)}" fill="#6a6058"/>`;}
+  s+=`<g><animateTransform attributeName="transform" type="translate" from="0 0" to="${W(-(X1-X0)/60*3)} 0" dur="${DS*3}s" repeatCount="indefinite"/>${gr}</g>`;
+  const wheel=(cx,cy,r)=>{let sp="";for(let a=0;a<6;a++){const t=a*Math.PI/3;sp+=`<path d="M${W(cx)} ${W(cy)}L${W(cx+Math.cos(t)*r*.8)} ${W(cy+Math.sin(t)*r*.8)}" stroke="#8a8078" stroke-width="${W(.035)}"/>`;}
+   return `<g><animateTransform attributeName="transform" type="rotate" from="0 ${W(cx)} ${W(cy)}" to="360 ${W(cx)} ${W(cy)}" dur="${DW}s" repeatCount="indefinite"/><circle cx="${W(cx)}" cy="${W(cy)}" r="${W(r)}" fill="#3a3430" stroke="#1a1410" stroke-width="${W(.04)}"/><circle cx="${W(cx)}" cy="${W(cy)}" r="${W(r*.82)}" fill="#2a2420" stroke="#6a6058" stroke-width="${W(.025)}"/>${sp}<circle cx="${W(cx)}" cy="${W(cy)}" r="${W(r*.22)}" fill="#a89a88"/></g>`;};
+  const R=.36,cy=y-R;const xs=[1.6,2.4,NC-2.4,NC-1.6];
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(.02)};0 0;0 ${W(-.015)};0 0" dur="1.1s" repeatCount="indefinite"/>`+[[xs[0],xs[1]],[xs[2],xs[3]]].map(([a,b])=>`<rect x="${W(a-.25)}" y="${W(NR+.05)}" width="${W(b-a+.5)}" height="${W(.3)}" rx="${W(.04)}" fill="#2a2420" stroke="#120e0c" stroke-width="${W(.03)}"/>`).join("")+`</g>`;
+  s+=xs.map(x=>wheel(x,cy,R)).join("");
+  // Puffer zwischen Wagen links/rechts
+  s+=`<rect x="${W(-.45)}" y="${W(NR-1.1)}" width="${W(.45)}" height="${W(.25)}" fill="#3a3430" stroke="#120e0c" stroke-width="${W(.02)}"/><rect x="${W(NC)}" y="${W(NR-1.1)}" width="${W(.45)}" height="${W(.25)}" fill="#3a3430" stroke="#120e0c" stroke-width="${W(.02)}"/>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>`;},
  roomNames:{
   A:{de:"Schlafabteil A",tr:"Kuşet A",floor:"decoRug",a:"#2e3a5a",b:"#1e2840",lab:[1,1.9,3]},
   B:{de:"Schlafabteil B",tr:"Kuşet B",floor:"decoRug",a:"#6a2a34",b:"#4a1820",lab:[1,6.6,3]},
@@ -24280,7 +24459,7 @@ function drawBoard(B,W,sol,ro){if(L.protos)protoApply(sol?L.protos.answer:board.
   if(L.protos&&!ro){const P=L.protos;const e=add("protoB",`left:${(P.c+P.w/2)*cs}px;top:${P.r*cs-13}px`);e.textContent=loc(P.label);e.onclick=ev=>{ev.stopPropagation();openProtos();};}
   if(L.overlay){const e=add("ovl",`position:absolute;left:0;top:0;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;overflow:visible`);e.innerHTML=L.overlay(cs,NC,NR,GR);}
   if(L.overlayTop){const e=add("ovl",`position:absolute;left:0;top:0;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;overflow:visible;z-index:8`);e.innerHTML=L.overlayTop(cs,NC,NR);}
-  {const bd=document.getElementById("board");let ol=document.getElementById("outsideL");if(ol)ol.remove();if(L.outside&&bd&&bd.offsetParent){ol=document.createElement("div");ol.id="outsideL";const bw=parseFloat(getComputedStyle(bd).borderLeftWidth)||0;let oL=bd.offsetLeft+bw,oT=bd.offsetTop+bw;const ov0=L.outsideAlign&&bd.querySelector(".ovl");if(ov0){const a=ov0.getBoundingClientRect(),q=bd.parentElement.getBoundingClientRect();oL=a.left-q.left-bd.parentElement.clientLeft;oT=a.top-q.top-bd.parentElement.clientTop;}ol.style.cssText=`position:absolute;left:${oL}px;top:${oT}px;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;z-index:${L.outsideBack?-1:0};overflow:visible`;ol.innerHTML=L.outside(cs,NC,NR);if(L.outsideBack){const gm=document.getElementById("game")||document.body,rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect();ol.style.left=(rb.left-rg.left+bw)+"px";ol.style.top=(rb.top-rg.top+bw)+"px";if(getComputedStyle(gm).position==="static")gm.style.position="relative";gm.insertBefore(ol,gm.firstChild);_pinBg(ol,bd,gm,bw);}else bd.parentElement.insertBefore(ol,bd);}}
+  {const bd=document.getElementById("board");let ol=document.getElementById("outsideL");if(ol)ol.remove();if(bd&&bd.parentElement)bd.parentElement.style.paddingBottom=L.boardMB?(6+Math.round(L.boardMB*cs))+"px":"";if(L.outside&&bd&&bd.offsetParent){ol=document.createElement("div");ol.id="outsideL";const bw=parseFloat(getComputedStyle(bd).borderLeftWidth)||0;let oL=bd.offsetLeft+bw,oT=bd.offsetTop+bw;const ov0=L.outsideAlign&&bd.querySelector(".ovl");if(ov0){const a=ov0.getBoundingClientRect(),q=bd.parentElement.getBoundingClientRect();oL=a.left-q.left-bd.parentElement.clientLeft;oT=a.top-q.top-bd.parentElement.clientTop;}ol.style.cssText=`position:absolute;left:${oL}px;top:${oT}px;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;z-index:${L.outsideBack?-1:0};overflow:visible`;ol.innerHTML=L.outside(cs,NC,NR);if(L.outsideBack){const gm=document.getElementById("game")||document.body,rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect();ol.style.left=(rb.left-rg.left+bw)+"px";ol.style.top=(rb.top-rg.top+bw)+"px";if(getComputedStyle(gm).position==="static")gm.style.position="relative";gm.insertBefore(ol,gm.firstChild);_pinBg(ol,bd,gm,bw);}else bd.parentElement.insertBefore(ol,bd);}}
   {let og=document.getElementById("outsideBgL");if(og)og.remove();const bd=document.getElementById("board");if(L.outsideBg&&bd&&bd.offsetParent){const gm=document.getElementById("game")||document.body,rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect(),bw=parseFloat(getComputedStyle(bd).borderLeftWidth)||0;og=document.createElement("div");og.id="outsideBgL";og.style.cssText=`position:absolute;left:${rb.left-rg.left+bw}px;top:${rb.top-rg.top+bw}px;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;z-index:-1;overflow:visible`;if(getComputedStyle(gm).position==="static")gm.style.position="relative";og.innerHTML=L.outsideBg(cs,NC,NR);gm.insertBefore(og,gm.firstChild);_pinBg(og,bd,gm,bw);}}
   // Wände
   const wt=Math.max(4,Math.round(cs*.07));
