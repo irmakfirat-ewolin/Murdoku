@@ -440,7 +440,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 01.12.2026 · 21:15</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 01.12.2026 · 22:25</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -7547,6 +7547,22 @@ const LEVELS=[
  general:[{de:"Es gab **keinen leeren Raum**.",tr:"**Boş oda yoktu**."}],
  info:[],
  rooms:["HHHHHHLLL","HHHHHHLLL","HHHHHHLLL","HHHHHHHOO","HHHHHHHOO","HHHHHHHOO","SSSAAAAAA","SSSAAAAAA","SSSAAAAAA"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*33.71)*43758.5453;return x-Math.floor(x);};
+  const SU={"♥":"#d0203a","♦":"#d0203a","♠":"#1a1420","♣":"#1a1420"};
+  const card=(x,y,a,v,su,sc)=>`<g transform="rotate(${a} ${W(x)} ${W(y)})"><rect x="${W(x-.45*sc)}" y="${W(y-.63*sc)}" width="${W(.9*sc)}" height="${W(1.26*sc)}" rx="${W(.09*sc)}" fill="#fff" stroke="#2a2018" stroke-width="${W(.03)}"/><text x="${W(x-.32*sc)}" y="${W(y-.33*sc)}" font-family="Georgia,serif" font-weight="800" font-size="${W(.26*sc)}" fill="${SU[su]}">${v}</text><text x="${W(x)}" y="${W(y+.18*sc)}" text-anchor="middle" font-size="${W(.55*sc)}" fill="${SU[su]}">${su}</text></g>`;
+  const back=(x,y,a,sc)=>`<g transform="rotate(${a} ${W(x)} ${W(y)})"><rect x="${W(x-.45*sc)}" y="${W(y-.63*sc)}" width="${W(.9*sc)}" height="${W(1.26*sc)}" rx="${W(.09*sc)}" fill="#fff" stroke="#2a2018" stroke-width="${W(.03)}"/><rect x="${W(x-.37*sc)}" y="${W(y-.55*sc)}" width="${W(.74*sc)}" height="${W(1.1*sc)}" rx="${W(.06*sc)}" fill="#a81a2a"/><path d="M${W(x)} ${W(y-.35*sc)}L${W(x+.25*sc)} ${W(y)}L${W(x)} ${W(y+.35*sc)}L${W(x-.25*sc)} ${W(y)}Z" fill="none" stroke="#f4d080" stroke-width="${W(.03)}"/></g>`;
+  const CH=[["#d0203a","5"],["#1a5ad0","10"],["#1a8a4a","25"],["#1a1420","100"],["#7a2ad0","500"],["#e8a010","1K"]];
+  const chip=(x,y,k,sc)=>{const [c,v]=CH[k%CH.length],r=.36*sc;let d="";for(let i=0;i<8;i++){const t=i*Math.PI/4;d+=`<rect x="${W(x-.05*sc)}" y="${W(y-r)}" width="${W(.1*sc)}" height="${W(.1*sc)}" fill="#fff" transform="rotate(${i*45} ${W(x)} ${W(y)})"/>`;}
+   return `<circle cx="${W(x)}" cy="${W(y)}" r="${W(r)}" fill="${c}" stroke="#120c08" stroke-width="${W(.025)}"/>${d}<circle cx="${W(x)}" cy="${W(y)}" r="${W(r*.62)}" fill="none" stroke="#fff" stroke-width="${W(.025)}" stroke-dasharray="${W(.05)} ${W(.04)}"/><text x="${W(x)}" y="${W(y+.08*sc)}" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="${W(.2*sc)}" fill="#fff">${v}</text>`;};
+  const stack=(x,y,k,n,sc)=>{let s="";const c=CH[k%CH.length][0];for(let i=0;i<n;i++)s+=`<ellipse cx="${W(x)}" cy="${W(y-i*.1*sc)}" rx="${W(.36*sc)}" ry="${W(.13*sc)}" fill="${c}" stroke="#120c08" stroke-width="${W(.02)}"/><path d="M${W(x-.2*sc)} ${W(y-i*.1*sc+.12*sc)}v${W(-.05*sc)}M${W(x+.2*sc)} ${W(y-i*.1*sc+.12*sc)}v${W(-.05*sc)}M${W(x)} ${W(y-i*.1*sc+.13*sc)}v${W(-.05*sc)}" stroke="#fff" stroke-width="${W(.04*sc)}"/>`;
+   const t=y-(n-1)*.1*sc;return s+`<ellipse cx="${W(x)}" cy="${W(t)}" rx="${W(.36*sc)}" ry="${W(.13*sc)}" fill="${c}" stroke="#120c08" stroke-width="${W(.02)}"/><ellipse cx="${W(x)}" cy="${W(t)}" rx="${W(.22*sc)}" ry="${W(.08*sc)}" fill="none" stroke="#fff" stroke-width="${W(.02)}" stroke-dasharray="${W(.04)} ${W(.03)}"/>`;};
+  const V=["A","K","Q","J","10","9","7"],S=["♥","♠","♦","♣"];let s="",k=0;const top=-7.6,bot=-.4,sc=1.25,R=5,C=6;
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){k++;const x=.6+c*(NC-1.2)/(C-1)+(rnd(k)-.5)*.6,y=top+(r+.5)*(bot-top)/R+(rnd(k+50)-.5)*.5,a=Math.round((rnd(k+9)-.5)*60),t=rnd(k+21);
+    if(t<.4)s+=card(x,y,a,V[Math.floor(rnd(k+7)*V.length)],S[Math.floor(rnd(k+8)*4)],sc);
+    else if(t<.52)s+=back(x,y,a,sc);
+    else if(t<.78)s+=stack(x,y+.3,Math.floor(rnd(k+3)*6),3+Math.floor(rnd(k+4)*4),sc);
+    else s+=chip(x-.25,y,Math.floor(rnd(k+5)*6),sc)+chip(x+.35,y+.25,Math.floor(rnd(k+6)*6),sc);}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.35">${s}</svg>`;},
  roomNames:{
   H:{de:"Spielhalle",tr:"Oyun salonu",floor:"suits",a:"#1e5a3a",b:"#0e2a1c",lab:[5,1.2,2.2]},
   L:{de:"Lounge",tr:"Lounge",floor:"goldLat",a:"#3a1a1e",b:"#7a2a34",lab:[2,7.6,1.6]},
@@ -7807,6 +7823,39 @@ const LEVELS=[
  general:[{de:"Genau **eine** Person saß auf einem **Stuhl**.",tr:"Bir **sandalyede** tam olarak **bir** kişi oturuyordu."},{de:"Es gab **keinen leeren Raum**.",tr:"**Boş oda yoktu**."}],
  info:[{title:{de:"Baum",tr:"Ağaç"},icon:"tree",text:{de:"kann nicht besetzt sein",tr:"buraya kimse konamaz"}}],
  rooms:["WLLLLLGGW","WLLLLLGGW","WLLLLLGGW","WLLLLLGGW","WLLLLLGGW","WBBKKKSSW","WBBKKKSSW","WBBKKKSSW","WWWWWWWWW"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";
+  const pine=(x,y,h,c)=>`<path d="M${W(x)} ${W(y-h)}L${W(x+h*.28)} ${W(y-h*.6)}H${W(x+h*.14)}L${W(x+h*.36)} ${W(y-h*.28)}H${W(x+h*.18)}L${W(x+h*.42)} ${W(y)}H${W(x-h*.42)}L${W(x-h*.18)} ${W(y-h*.28)}H${W(x-h*.36)}L${W(x-h*.14)} ${W(y-h*.6)}H${W(x-h*.28)}Z" fill="${c}"/>`;
+  [[.2,-.3,4.2,"#123020"],[1.5,-.2,3.2,"#0e2818"],[2.6,-.4,4.8,"#163a26"],[3.9,-.2,2.8,"#0e2818"],[5.2,-.3,3.6,"#123020"]].forEach(t=>s+=`<g opacity=".55">${pine(...t)}</g>`);
+  const sx=7.1,sy=-2.9,rw=1.25,rh=.42,hh=1.5;
+  // Stumpf
+  s+=`<path d="M${W(sx-rw)} ${W(sy)}V${W(sy+hh)}Q${W(sx-rw-.2)} ${W(sy+hh+.25)} ${W(sx-rw-.45)} ${W(sy+hh+.3)}H${W(sx+rw+.45)}Q${W(sx+rw+.2)} ${W(sy+hh+.25)} ${W(sx+rw)} ${W(sy+hh)}V${W(sy)}Z" fill="url(#bark49)" stroke="#140a04" stroke-width="${W(.05)}"/>`+
+   [-.8,-.35,.15,.6,.95].map((d,i)=>`<path d="M${W(sx+d)} ${W(sy+.35+(i%2)*.1)}q${W(.06)} ${W(.5)} ${W(-.02)} ${W(hh-.35)}" stroke="#2a180a" stroke-width="${W(.04)}" fill="none"/>`).join("")+
+   `<ellipse cx="${W(sx)}" cy="${W(sy)}" rx="${W(rw)}" ry="${W(rh)}" fill="#d8b080" stroke="#140a04" stroke-width="${W(.05)}"/>`+
+   [.78,.56,.36,.16].map(r=>`<ellipse cx="${W(sx-.08)}" cy="${W(sy+.02)}" rx="${W(rw*r)}" ry="${W(rh*r)}" fill="none" stroke="#a87848" stroke-width="${W(.025)}"/>`).join("")+
+   `<path d="M${W(sx-.1)} ${W(sy)}l${W(.5)} ${W(.12)}" stroke="#8a5a30" stroke-width="${W(.02)}"/>`;
+  // Axt (lokal: Stiel nach oben, Kopf unten im Holz)
+  const ax=sx+.15,ay=sy-.28,ang=28;
+  const axe=`<g transform="translate(${W(ax)} ${W(ay)}) rotate(${ang})">`+
+   // Stiel (geschwungen, Hickory)
+   `<path d="M${W(-.11)} ${W(-.55)}C${W(-.14)} ${W(-1.6)} ${W(.02)} ${W(-2.6)} ${W(-.06)} ${W(-3.7)}Q${W(-.07)} ${W(-3.95)} ${W(.1)} ${W(-3.98)}Q${W(.24)} ${W(-3.95)} ${W(.18)} ${W(-3.7)}C${W(.24)} ${W(-2.6)} ${W(.12)} ${W(-1.6)} ${W(.13)} ${W(-.55)}Z" fill="url(#hdl49)" stroke="#140a04" stroke-width="${W(.04)}"/>`+
+   `<path d="M${W(-.02)} ${W(-.7)}C${W(-.04)} ${W(-1.7)} ${W(.06)} ${W(-2.6)} ${W(.02)} ${W(-3.6)}" stroke="#f0c890" stroke-opacity=".5" stroke-width="${W(.035)}" fill="none"/>`+
+   // Kopf
+   `<path d="M${W(-.2)} ${W(-.62)}H${W(.22)}L${W(.24)} ${W(-.18)}Q${W(.62)} ${W(-.05)} ${W(.78)} ${W(.55)}Q${W(0)} ${W(.75)} ${W(-.78)} ${W(.55)}Q${W(-.62)} ${W(-.05)} ${W(-.22)} ${W(-.18)}Z" fill="url(#head49)" stroke="#140a04" stroke-width="${W(.04)}"/>`+
+   `<path d="M${W(-.72)} ${W(.5)}Q${W(0)} ${W(.68)} ${W(.72)} ${W(.5)}" stroke="#f4f8fc" stroke-width="${W(.06)}" fill="none"/>`+
+   `<rect x="${W(-.2)}" y="${W(-.62)}" width="${W(.42)}" height="${W(.18)}" fill="#3a4048"/>`+
+   // Blut an der Klinge
+   `<path d="M${W(-.55)} ${W(.1)}Q${W(-.3)} ${W(.2)} ${W(-.1)} ${W(.05)}Q${W(.2)} ${W(.28)} ${W(.5)} ${W(.15)}L${W(.7)} ${W(.5)}Q${W(0)} ${W(.68)} ${W(-.72)} ${W(.5)}Z" fill="#9a0a16" opacity=".9"/>`+
+   `<path d="M${W(-.1)} ${W(.06)}v${W(-.3)}" stroke="#9a0a16" stroke-width="${W(.06)}" stroke-linecap="round"/>`+
+   `</g>`;
+  s+=`<defs><linearGradient id="head49" x1="0" x2="1"><stop offset="0" stop-color="#5a626c"/><stop offset=".45" stop-color="#b8c0c8"/><stop offset="1" stop-color="#6a727c"/></linearGradient><linearGradient id="hdl49" x1="0" x2="1"><stop offset="0" stop-color="#8a5a2a"/><stop offset=".5" stop-color="#c88a48"/><stop offset="1" stop-color="#7a4a20"/></linearGradient><linearGradient id="bark49" x1="0" x2="1"><stop offset="0" stop-color="#3a2410"/><stop offset=".5" stop-color="#6a4424"/><stop offset="1" stop-color="#2e1c0c"/></linearGradient><clipPath id="cut49"><rect x="${W(sx-6)}" y="${W(sy-7)}" width="${W(12)}" height="${W(7.04)}"/></clipPath></defs>`;
+  s+=`<g clip-path="url(#cut49)">${axe}</g>`;
+  s+=`<path d="M${W(sx-.4)} ${W(sy+.02)}l${W(1.0)} ${W(.06)}" stroke="#2a1408" stroke-width="${W(.06)}" stroke-linecap="round"/>`;
+  // Blut am Klotz
+  s+=`<path d="M${W(sx-.5)} ${W(sy+.02)}q${W(.3)} ${W(.16)} ${W(.9)} ${W(.04)}q${W(.1)} ${W(.14)} ${W(-.2)} ${W(.2)}q${W(-.5)} ${W(.05)} ${W(-.7)} ${W(-.1)}z" fill="#8a0a14" opacity=".9"/>`;
+  const drip=(x,y,l,d,b)=>`<path d="M${W(x)} ${W(y)}q${W(.02)} ${W(l/2)} 0 ${W(l)}" stroke="#8a0a14" stroke-width="${W(.08)}" stroke-linecap="round" fill="none"/><circle cx="${W(x)}" cy="${W(y+l)}" r="${W(.065)}" fill="#a0101c"><animate attributeName="cy" values="${W(y+l)};${W(y+l)};${W(sy+hh+.25)}" keyTimes="0;.6;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.95;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+  s+=drip(sx-.95,sy+.15,.55,3,0)+drip(sx-.45,sy+.35,.35,3.6,-1.4)+drip(sx+.25,sy+.3,.7,2.6,-.7);
+  s+=`<ellipse cx="${W(sx-.3)}" cy="${W(sy+hh+.3)}" rx="${W(.8)}" ry="${W(.1)}" fill="#6a0610" opacity=".85"/>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.75">${s}</svg>`;},
  roomNames:{
   W:{de:"Wald",tr:"Orman",floor:"forestFl",a:"#8a6a40",b:"#5a4024",lab:[8,7.6,1.4]},
   L:{de:"Wohnzimmer",tr:"Oturma odası",floor:"knotty",a:"#c89058",b:"#8a5a2a",top:true,lab:[0,2,2.6]},
@@ -8010,6 +8059,15 @@ const LEVELS=[
  general:[],
  info:[],
  rooms:[".SSSEEEEE","SSSSEEEE.","SSSSEEEE.","SSSSGGGGG","WWWWGGGGG","WWWWGGGG.","WWWKKBBBB","WWKKKBBBB","..KKKBBBB"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*12.77)*43758.5453;return x-Math.floor(x);};
+  const X0=-1.2,X1=NC+1.2,Y0=-9,Y1=NR+3;let s="";
+  for(let k=0;k<110;k++){const x=X0+rnd(k)*(X1-X0+3),l=.35+rnd(k+3)*.45,d=(.55+rnd(k+7)*.4).toFixed(2),b=(-rnd(k+9)*1).toFixed(2),o=(.18+rnd(k+11)*.3).toFixed(2);
+   s+=`<path d="M${W(x)} ${W(Y0)}l${W(-l*.25)} ${W(l)}" stroke="#c8d4f0" stroke-width="${W(.025)}" stroke-linecap="round" opacity="${o}"><animateTransform attributeName="transform" type="translate" values="0 0;${W(-(Y1-Y0)*.25)} ${W(Y1-Y0)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></path>`;}
+  const bolt=(x,y,sc,dur,b)=>{const p=`M${W(x)} ${W(y)}l${W(-.35*sc)} ${W(.9*sc)}l${W(.3*sc)} ${W(.05*sc)}l${W(-.45*sc)} ${W(1.0*sc)}l${W(.25*sc)} 0l${W(-.4*sc)} ${W(1.1*sc)}M${W(x-.5*sc)} ${W(y+1*sc)}l${W(.5*sc)} ${W(.5*sc)}l${W(-.15*sc)} ${W(.4*sc)}`;
+   return `<g opacity="0"><animate attributeName="opacity" values="0;0;1;.2;1;0;0" keyTimes="0;.80;.81;.83;.85;.89;1" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/><path d="${p}" stroke="#9ab8ff" stroke-width="${W(.45)}" fill="none" opacity=".35" stroke-linejoin="round"/><path d="${p}" stroke="#ffffff" stroke-width="${W(.13)}" fill="none" stroke-linejoin="round"/></g>`;};
+  const flash=(dur,b)=>`<rect x="${W(X0)}" y="${W(Y0)}" width="${W(X1-X0)}" height="${W(Y1-Y0)}" fill="#dce6ff" opacity="0"><animate attributeName="opacity" values="0;0;.28;.05;.22;0;0" keyTimes="0;.80;.81;.83;.85;.9;1" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/></rect>`;
+  s=flash(7,-1)+flash(11,-6)+bolt(2.2,-8.8,1.6,7,-1)+bolt(7.6,-9,1.3,11,-6)+s;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>`;},
  roomNames:{
   S:{de:"Schlafzimmer",tr:"Yatak odası",floor:"crackWood",a:"#5a5056",b:"#3a3238",lab:[3,2.4,2.8]},
   E:{de:"Esszimmer",tr:"Yemek odası",floor:"gothArch",a:"#5a5262",b:"#8a7a98",lab:[2,5.6,2.4]},
@@ -8075,6 +8133,31 @@ const LEVELS=[
  general:[{de:"Es gab genau **zwei leere Kabinen**.",tr:"Tam olarak **iki boş kabin** vardı."},{de:"Genau **vier** Personen saßen auf **Stühlen**.",tr:"Tam olarak **dört** kişi **sandalyelerde** oturuyordu."}],
  info:[],
  rooms:["11122MMMM","11122MMMM","11222TMMM","33PPTTTMM","33PPTTBBB","33PPPBBBB","44PPPBBBB","444555666","444555666"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*45.13)*43758.5453;return x-Math.floor(x);};
+  const SK=["#f0c8a0","#d8a070","#a86a40","#6a4024","#e8b890"],HR=["#2a1a10","#6a3a1a","#c8902a","#1a1a1a","#8a2a1a","#d8d0c0"],SH=["#3a6ab8","#c84a4a","#2a8a5a","#8a4ab8","#e0a030","#3a8a9a","#5a5a6a"];
+  const agent=(x,y,k)=>{const sk=SK[k%5],hr=HR[Math.floor(rnd(k+1)*6)],sh=SH[Math.floor(rnd(k+2)*7)],lf=rnd(k+3)<.5,talk=(1.2+rnd(k+4)*1.4).toFixed(2),bb=(-rnd(k+5)*3).toFixed(2);
+   let g=`<path d="M${W(x-.42)} ${W(y+.62)}Q${W(x-.42)} ${W(y+.12)} ${W(x)} ${W(y+.1)}Q${W(x+.42)} ${W(y+.12)} ${W(x+.42)} ${W(y+.62)}Z" fill="${sh}" stroke="#120e18" stroke-width="${W(.025)}"/>`+
+    `<circle cx="${W(x)}" cy="${W(y-.18)}" r="${W(.25)}" fill="${sk}" stroke="#120e18" stroke-width="${W(.025)}"/>`+
+    (lf?`<path d="M${W(x-.27)} ${W(y-.1)}Q${W(x-.32)} ${W(y-.5)} ${W(x)} ${W(y-.47)}Q${W(x+.32)} ${W(y-.5)} ${W(x+.27)} ${W(y-.1)}Q${W(x+.3)} ${W(y+.15)} ${W(x+.22)} ${W(y+.2)}V${W(y-.25)}Q${W(x)} ${W(y-.35)} ${W(x-.22)} ${W(y-.25)}V${W(y+.2)}Q${W(x-.3)} ${W(y+.15)} ${W(x-.27)} ${W(y-.1)}Z" fill="${hr}"/>`:`<path d="M${W(x-.26)} ${W(y-.2)}Q${W(x-.26)} ${W(y-.48)} ${W(x)} ${W(y-.46)}Q${W(x+.26)} ${W(y-.48)} ${W(x+.26)} ${W(y-.2)}Q${W(x)} ${W(y-.32)} ${W(x-.26)} ${W(y-.2)}Z" fill="${hr}"/>`)+
+    // Headset
+    `<path d="M${W(x-.28)} ${W(y-.16)}A${W(.29)} ${W(.29)} 0 0 1 ${W(x+.28)} ${W(y-.16)}" stroke="#1a1a22" stroke-width="${W(.045)}" fill="none"/><rect x="${W(x-.33)}" y="${W(y-.24)}" width="${W(.09)}" height="${W(.16)}" rx="${W(.03)}" fill="#1a1a22"/><rect x="${W(x+.24)}" y="${W(y-.24)}" width="${W(.09)}" height="${W(.16)}" rx="${W(.03)}" fill="#1a1a22"/>`+
+    `<path d="M${W(x-.29)} ${W(y-.1)}Q${W(x-.26)} ${W(y+.06)} ${W(x-.08)} ${W(y+.02)}" stroke="#1a1a22" stroke-width="${W(.025)}" fill="none"/><circle cx="${W(x-.07)}" cy="${W(y+.02)}" r="${W(.035)}" fill="#1a1a22"/>`+
+    // Mund spricht
+    `<ellipse cx="${W(x+.04)}" cy="${W(y-.07)}" rx="${W(.05)}" ry="${W(.015)}" fill="#7a2a2a"><animate attributeName="ry" values="${W(.012)};${W(.04)};${W(.015)};${W(.035)};${W(.012)}" dur="${talk}s" begin="${bb}s" repeatCount="indefinite"/></ellipse>`+
+    `<circle cx="${W(x-.06)}" cy="${W(y-.2)}" r="${W(.022)}" fill="#120e18"/><circle cx="${W(x+.1)}" cy="${W(y-.2)}" r="${W(.022)}" fill="#120e18"/>`;
+   return g;};
+  const desk=(x,y,w)=>`<rect x="${W(x)}" y="${W(y)}" width="${W(w)}" height="${W(.14)}" fill="#c8b8a0" stroke="#120e18" stroke-width="${W(.025)}"/><rect x="${W(x)}" y="${W(y+.14)}" width="${W(w)}" height="${W(.5)}" fill="#8a96a8" stroke="#120e18" stroke-width="${W(.025)}"/>`;
+  const mon=(x,y)=>`<rect x="${W(x-.28)}" y="${W(y-.42)}" width="${W(.56)}" height="${W(.38)}" rx="${W(.04)}" fill="#2a2a38" stroke="#120e18" stroke-width="${W(.025)}"/><rect x="${W(x-.23)}" y="${W(y-.37)}" width="${W(.46)}" height="${W(.28)}" fill="#6ab8e8"/><rect x="${W(x-.05)}" y="${W(y-.05)}" width="${W(.1)}" height="${W(.06)}" fill="#2a2a38"/>`;
+  const bub=(x,y,t,d,b)=>`<g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.4;.48;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><rect x="${W(x)}" y="${W(y)}" width="${W(t.length*.17+.3)}" height="${W(.42)}" rx="${W(.18)}" fill="#fff" stroke="#120e18" stroke-width="${W(.02)}"/><path d="M${W(x+.2)} ${W(y+.42)}l${W(-.08)} ${W(.16)}l${W(.22)} ${W(-.16)}" fill="#fff" stroke="#120e18" stroke-width="${W(.02)}"/><text x="${W(x+.15)}" y="${W(y+.3)}" font-family="system-ui" font-weight="700" font-size="${W(.24)}" fill="#2a2040">${t}</text></g>`;
+  let s="";const rows=[-6.9,-4.55,-2.2];let k=0;
+  rows.forEach((ry,ri)=>{const n=5,sp=(NC+.4)/n;
+   for(let i=0;i<n;i++){const x=-.2+sp*(i+.5)+(ri%2?sp*.25:-sp*.25);s+=agent(x,ry,k++);}
+   s+=desk(-.6,ry+.55,NC+1.2);
+   for(let i=0;i<n;i++){const x=-.2+sp*(i+.5)+(ri%2?sp*.25:-sp*.25);s+=mon(x+.35,ry+.55);}
+   for(let i=1;i<n;i++){const x=-.2+sp*i+(ri%2?sp*.25:-sp*.25);s+=`<rect x="${W(x-.04)}" y="${W(ry-.15)}" width="${W(.08)}" height="${W(.75)}" fill="#6a7a90" stroke="#120e18" stroke-width="${W(.02)}"/>`;}});
+  const T=["Hallo?","Hello?","Alo?","Bitte warten…","Lütfen bekleyin…","Hold on…","Ja, genau!","Tamam!","Okay…"];
+  [[.1,-7.95,5,0],[5.3,-7.95,6,-2],[2.2,-5.6,7,-4],[6.6,-5.6,5.5,-1.2],[.4,-3.25,6.5,-3.3],[4.6,-3.25,5,-.6]].forEach(([x,y,d,b],i)=>s+=bub(x,y,T[(i*4)%T.length],d,b));
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.4">${s}</svg>`;},
  roomNames:{
   "1":{de:"Kabine 1",tr:"Kabin 1",floor:"cTileSoft",a:"#3e4458",b:"#8a94b0",lab:[2,1,1.6]},
   "2":{de:"Kabine 2",tr:"Kabin 2",floor:"cTileSoft",a:"#3e4458",b:"#8a94b0",lab:[2,3.6,1.6]},
@@ -8358,6 +8441,20 @@ const LEVELS=[
  general:[{de:"Genau **eine** Person saß auf einem **Stuhl**.",tr:"Bir **sandalyede** tam olarak **bir** kişi oturuyordu."}],
  info:[],
  rooms:["LLPPPPKKK","LLPPPPKKK","LLLPPPKKK","CCCCCCKKK","CCCCCVVVV","CCCCCVVVV","CCCVVVVVV","VVVVVVVVV","VVVVVVVVV"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*71.3)*43758.5453;return x-Math.floor(x);};
+  const somun=(x,y,sc,a)=>`<g transform="rotate(${a} ${W(x)} ${W(y)})"><ellipse cx="${W(x)}" cy="${W(y+.08*sc)}" rx="${W(.95*sc)}" ry="${W(.42*sc)}" fill="#7a4418" opacity=".5"/><ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(.92*sc)}" ry="${W(.42*sc)}" fill="url(#crust57)" stroke="#3a1a06" stroke-width="${W(.03)}"/><path d="M${W(x-.62*sc)} ${W(y+.02*sc)}Q${W(x)} ${W(y-.14*sc)} ${W(x+.62*sc)} ${W(y+.02*sc)}" stroke="#f4d8a0" stroke-width="${W(.13*sc)}" fill="none" stroke-linecap="round"/><path d="M${W(x-.6*sc)} ${W(y+.05*sc)}Q${W(x)} ${W(y-.09*sc)} ${W(x+.6*sc)} ${W(y+.05*sc)}" stroke="#a85a1a" stroke-width="${W(.03)}" fill="none"/><ellipse cx="${W(x-.3*sc)}" cy="${W(y-.22*sc)}" rx="${W(.3*sc)}" ry="${W(.07*sc)}" fill="#fff" opacity=".25"/></g>`;
+  const simit=(x,y,sc)=>{let d="";for(let i=0;i<22;i++){const t=rnd(i+x*7)*6.28,r=(.27+rnd(i+y*3)*.14)*sc;d+=`<ellipse cx="${W(x+Math.cos(t)*r)}" cy="${W(y+Math.sin(t)*r*.92)}" rx="${W(.035*sc)}" ry="${W(.02*sc)}" fill="#f8ecc8" transform="rotate(${Math.round(t*57)} ${W(x+Math.cos(t)*r)} ${W(y+Math.sin(t)*r*.92)})"/>`;}
+   return `<circle cx="${W(x)}" cy="${W(y)}" r="${W(.34*sc)}" fill="none" stroke="#5a2408" stroke-width="${W(.2*sc)}" opacity=".5" transform="translate(0 ${W(.05*sc)})"/><circle cx="${W(x)}" cy="${W(y)}" r="${W(.34*sc)}" fill="none" stroke="url(#sim57)" stroke-width="${W(.19*sc)}"/><circle cx="${W(x)}" cy="${W(y)}" r="${W(.34*sc)}" fill="none" stroke="#3a1606" stroke-width="${W(.21*sc)}" stroke-opacity=".25" stroke-dasharray="${W(.06*sc)} ${W(.14*sc)}" transform="rotate(20 ${W(x)} ${W(y)})"/>${d}`;};
+  const steam=(x,y,b)=>[0,1,2].map(i=>`<path d="M${W(x+(i-1)*.25)} ${W(y)}c${W(-.15)} ${W(-.25)} ${W(.15)} ${W(-.45)} 0 ${W(-.7)}s${W(.15)} ${W(-.45)} 0 ${W(-.7)}" stroke="#fff" stroke-width="${W(.08)}" fill="none" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;.65;0" dur="3s" begin="${(b+i*.9).toFixed(1)}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.8)}" dur="3s" begin="${(b+i*.9).toFixed(1)}s" repeatCount="indefinite"/></path>`).join("");
+  const shelf=y=>`<rect x="${W(-.8)}" y="${W(y)}" width="${W(NC+1.6)}" height="${W(.16)}" fill="#8a5a2a" stroke="#2a1606" stroke-width="${W(.03)}"/><rect x="${W(-.8)}" y="${W(y+.16)}" width="${W(NC+1.6)}" height="${W(.06)}" fill="#000" opacity=".3"/>`;
+  let s=`<defs><radialGradient id="crust57" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#e8a850"/><stop offset=".6" stop-color="#c87a2a"/><stop offset="1" stop-color="#8a4a14"/></radialGradient><linearGradient id="sim57" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8743a"/><stop offset=".5" stop-color="#a44e1c"/><stop offset="1" stop-color="#6a2a0a"/></linearGradient></defs>`;
+  const rows=[[-5.75,"s"],[-3.3,"m"],[-.85,"s"]];
+  rows.forEach(([y,t],ri)=>{s+=shelf(y);
+   if(t==="s"){const n=5,sp=(NC+.6)/n;for(let i=0;i<n;i++){const x=-.3+sp*(i+.5)+(ri?sp*.3:0);s+=somun(x,y-.4,1,Math.round((rnd(i+ri*9)-.5)*8));if((i+ri)%2===0)s+=steam(x,y-.85,i*.7+ri);}}
+   else{const n=7,sp=(NC+.6)/n;for(let i=0;i<n;i++){const x=-.3+sp*(i+.5);s+=simit(x,y-.52,1.05);if(i%3===1)s+=steam(x,y-.95,i*.5);}}});
+  // Mehlstaub
+  for(let i=0;i<30;i++)s+=`<circle cx="${W(rnd(i+200)*NC)}" cy="${W(-7.8+rnd(i+300)*7.5)}" r="${W(.03+rnd(i+400)*.04)}" fill="#fff" opacity=".35"/>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   L:{de:"Lager",tr:"Depo",floor:"flourTile",a:"#e4dcd0",b:"#b4a890",lab:[2,1.7,1.3]},
   P:{de:"Pausenraum",tr:"Dinlenme odası",floor:"osb",a:"#e8d4b0",b:"#b08a5a",lab:[2,4.6,2.2]},
@@ -8577,6 +8674,34 @@ const LEVELS=[
  general:[{de:"**Mindestens eine** Person saß auf einem **Stuhl**.",tr:"**En az bir** kişi bir **sandalyede** oturuyordu."}],
  info:[{title:{de:"Hinweis",tr:"Not"},text:{de:"Verdächtige sind die lebenden Personen. Das Opfer zählt nicht als Verdächtiger.",tr:"Şüpheliler hayatta olan kişilerdir. Kurban şüpheli sayılmaz."}}],
  rooms:["111111111","111111111","FF1111111","FF2222WWW","FF2222WWW","FF2222WWW","FFEEEEWWW","FFEEEKKKK","FFEEKKKKK"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const X0=-1.2,X1=NC+1.2,Y0=-8.2,Y1=-.1,cx=NC/2;let s="";
+  s+=`<defs><linearGradient id="sky60" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8ae0"/><stop offset=".55" stop-color="#8ad0f4"/><stop offset="1" stop-color="#ffe0b0"/></linearGradient><linearGradient id="sea60" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ac8d8"/><stop offset="1" stop-color="#0a7aa8"/></linearGradient><radialGradient id="sun60"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe060"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(Y0)}" width="${W(X1-X0)}" height="${W(Y1-Y0)}" fill="url(#sky60)"/>`;
+  // Sonne mit Strahlen hinter dem Hotel
+  const sy=-6.6;let rays="";for(let i=0;i<16;i++)rays+=`<path d="M${W(cx)} ${W(sy)}L${W(cx+6*Math.cos(i*Math.PI/8-.08))} ${W(sy+6*Math.sin(i*Math.PI/8-.08))}L${W(cx+6*Math.cos(i*Math.PI/8+.08))} ${W(sy+6*Math.sin(i*Math.PI/8+.08))}Z" fill="#fff6c0" opacity=".35"/>`;
+  s+=`<g><animateTransform attributeName="transform" type="rotate" from="0 ${W(cx)} ${W(sy)}" to="360 ${W(cx)} ${W(sy)}" dur="60s" repeatCount="indefinite"/>${rays}</g><circle cx="${W(cx)}" cy="${W(sy)}" r="${W(2.2)}" fill="url(#sun60)"><animate attributeName="r" values="${W(2.1)};${W(2.4)};${W(2.1)}" dur="4s" repeatCount="indefinite"/></circle><circle cx="${W(cx)}" cy="${W(sy)}" r="${W(.9)}" fill="#fff4b0"/>`;
+  // Hotel
+  const hw=4.2,hx=cx-hw/2,ht=-5.6,hb=-2.0;
+  s+=`<rect x="${W(hx)}" y="${W(ht)}" width="${W(hw)}" height="${W(hb-ht)}" fill="#fbf8f2" stroke="#3a4a5a" stroke-width="${W(.04)}"/><rect x="${W(hx-.15)}" y="${W(ht-.18)}" width="${W(hw+.3)}" height="${W(.2)}" fill="#e8e0d0" stroke="#3a4a5a" stroke-width="${W(.03)}"/>`;
+  for(let f=0;f<6;f++){const y=ht+.25+f*.55;for(let c=0;c<8;c++){const x=hx+.15+c*.5;s+=`<rect x="${W(x)}" y="${W(y)}" width="${W(.34)}" height="${W(.3)}" fill="${(f*3+c)%7===0?"#ffe8a0":"#6ac0e8"}" stroke="#3a4a5a" stroke-width="${W(.015)}"/><path d="M${W(x-.04)} ${W(y+.34)}h${W(.42)}" stroke="#3a4a5a" stroke-width="${W(.03)}"/>`;}}
+  s+=`<rect x="${W(cx-.6)}" y="${W(hb-.55)}" width="${W(1.2)}" height="${W(.55)}" fill="#c8a060" stroke="#3a4a5a" stroke-width="${W(.03)}"/><path d="M${W(cx-.9)} ${W(hb-.6)}h${W(1.8)}" stroke="#2a8a9a" stroke-width="${W(.12)}"/>`;
+  // Schild mit 5 Sternen
+  const star=(x,y,r)=>{let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?"L":"M")+W(x+rr*Math.cos(a))+" "+W(y+rr*Math.sin(a));}return `<path d="${d}Z" fill="#ffd030" stroke="#8a5a00" stroke-width="${W(.015)}"/>`;};
+  s+=`<rect x="${W(cx-1.5)}" y="${W(ht-.95)}" width="${W(3)}" height="${W(.7)}" rx="${W(.12)}" fill="#1a2a4a" stroke="#c8a040" stroke-width="${W(.04)}"/><text x="${W(cx)}" y="${W(ht-.6)}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${W(.26)}" fill="#f4e0a0" letter-spacing="${W(.03)}">GRAND RESORT</text>`;
+  for(let i=0;i<5;i++)s+=star(cx-.6+i*.3,ht-.4,.12);
+  // Meer
+  s+=`<rect x="${W(X0)}" y="${W(-2.1)}" width="${W(X1-X0)}" height="${W(Y1+2.1)}" fill="url(#sea60)"/>`;
+  for(let r=0;r<4;r++){const y=-1.85+r*.45;s+=`<g><animateTransform attributeName="transform" type="translate" values="0 0;${W(.6)} 0;0 0" dur="${4+r}s" repeatCount="indefinite"/>`;for(let x=X0-1;x<X1+1;x+=1.1)s+=`<path d="M${W(x)} ${W(y)}q${W(.25)} ${W(-.12)} ${W(.5)} 0" stroke="#fff" stroke-opacity=".6" stroke-width="${W(.04)}" fill="none"/>`;s+=`</g>`;}
+  // Wasserbungalows
+  const bung=(x)=>`<path d="M${W(x-.1)} ${W(-1.5)}v${W(.7)}M${W(x+.6)} ${W(-1.5)}v${W(.7)}" stroke="#6a4a2a" stroke-width="${W(.06)}"/><rect x="${W(x-.2)}" y="${W(-1.6)}" width="${W(.9)}" height="${W(.1)}" fill="#8a5a30"/><rect x="${W(x-.05)}" y="${W(-2.05)}" width="${W(.6)}" height="${W(.45)}" fill="#e8d4b0" stroke="#5a3a1a" stroke-width="${W(.02)}"/><path d="M${W(x-.25)} ${W(-2.0)}L${W(x+.25)} ${W(-2.5)}L${W(x+.75)} ${W(-2.0)}Z" fill="#c89a50" stroke="#5a3a1a" stroke-width="${W(.02)}"/>`;
+  s+=bung(.1)+bung(1.3)+bung(NC-1.9)+bung(NC-.7);
+  s+=`<path d="M${W(.3)} ${W(-1.55)}H${W(2.2)}M${W(NC-2.1)} ${W(-1.55)}H${W(NC-.3)}" stroke="#8a5a30" stroke-width="${W(.05)}"/>`;
+  // Palmen
+  const palm=(x,y,h,dir,b)=>{const tx=x+dir*.5,ty=y-h;let fr="";[-150,-115,-75,-35,0,30].forEach((a,i)=>{const r=1.1+(i%2)*.3,ang=(dir>0?a:-180-a)*Math.PI/180;const ex=tx+r*Math.cos(ang),ey=ty+r*Math.sin(ang)+.35;fr+=`<path d="M${W(tx)} ${W(ty)}Q${W((tx+ex)/2)} ${W((ty+ey)/2-.4)} ${W(ex)} ${W(ey)}" stroke="#1e8a3a" stroke-width="${W(.22)}" fill="none" stroke-linecap="round"/><path d="M${W(tx)} ${W(ty)}Q${W((tx+ex)/2)} ${W((ty+ey)/2-.4)} ${W(ex)} ${W(ey)}" stroke="#4ac060" stroke-width="${W(.06)}" fill="none"/>`;});
+   return `<path d="M${W(x)} ${W(y)}Q${W(x+dir*.1)} ${W(y-h*.5)} ${W(tx)} ${W(ty)}" stroke="#8a6030" stroke-width="${W(.22)}" fill="none" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" values="-3 ${W(tx)} ${W(ty)};3 ${W(tx)} ${W(ty)};-3 ${W(tx)} ${W(ty)}" dur="4s" begin="${b}s" repeatCount="indefinite"/>${fr}<circle cx="${W(tx-.08)}" cy="${W(ty+.12)}" r="${W(.1)}" fill="#6a4020"/><circle cx="${W(tx+.1)}" cy="${W(ty+.15)}" r="${W(.1)}" fill="#6a4020"/></g>`;};
+  s+=`<path d="M${W(X0)} ${W(-.1)}Q${W(1)} ${W(-.8)} ${W(2.6)} ${W(-.1)}Z" fill="#f8e4b0"/><path d="M${W(X1)} ${W(-.1)}Q${W(NC-1)} ${W(-.8)} ${W(NC-2.6)} ${W(-.1)}Z" fill="#f8e4b0"/>`;
+  s+=palm(.0,-.3,4.6,1,0)+palm(1.2,-.25,3.4,1,-1.3)+palm(NC,-.3,4.8,-1,-.7)+palm(NC-1.2,-.25,3.2,-1,-2);
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.38">${s}</svg>`;},
  roomNames:{
   "1":{de:"Schlafzimmer 1",tr:"Yatak odası 1",floor:"stripeSum",a:"#f8f0ea",b:"#f2c0b0",lab:[2,6.9,2.6]},
   F:{de:"Flur",tr:"Koridor",floor:"pebble",a:"#eee6da",b:"#b8a488",lab:[8,0.9,1.4]},
@@ -8725,6 +8850,33 @@ const LEVELS=[
  general:[{de:"Alle **Betten** bis auf **eines** waren **besetzt**.",tr:"**Biri** hariç tüm **yataklar doluydu**."}],
  info:[],
  rooms:["111122222","111122222","111122222","1111EEE22","1111EEE33","TTEEEEE33","TTEEEEE33","TTTEEEE33","TTTEEEE33"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const x0=-.4,x1=NC+.4,yb=-1.0,yt=-5.4,cab=2.4;
+  s+=`<defs><radialGradient id="bl62"><stop offset="0" stop-color="#9ad8ff" stop-opacity=".95"/><stop offset=".35" stop-color="#2a8aff" stop-opacity=".55"/><stop offset="1" stop-color="#2a6aff" stop-opacity="0"/></radialGradient><linearGradient id="body62" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe4ea"/></linearGradient></defs>`;
+  const flash=(x,y,b)=>`<circle cx="${W(x)}" cy="${W(y)}" r="${W(2.6)}" fill="url(#bl62)" opacity="0"><animate attributeName="opacity" values="1;0;0;1;0;0;0;0" dur="1s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+  // Wagen
+  let v=`<path d="M${W(x0)} ${W(yb)}V${W(yt)}H${W(x1-cab)}V${W(yt+.7)}H${W(x1-cab+.9)}L${W(x1-.15)} ${W(yt+2.1)}Q${W(x1)} ${W(yt+2.2)} ${W(x1)} ${W(yt+2.5)}V${W(yb)}Z" fill="url(#body62)" stroke="#1a2230" stroke-width="${W(.06)}" stroke-linejoin="round"/>`;
+  v+=`<path d="M${W(x1-cab+.15)} ${W(yt+.85)}H${W(x1-cab+.85)}L${W(x1-.35)} ${W(yt+2.05)}H${W(x1-cab+.15)}Z" fill="#7ab8e0" stroke="#1a2230" stroke-width="${W(.05)}"/><path d="M${W(x1-cab+.3)} ${W(yt+1)}l${W(.4)} ${W(.8)}" stroke="#fff" stroke-opacity=".6" stroke-width="${W(.06)}"/>`;
+  v+=`<path d="M${W(x1-cab)} ${W(yt+.7)}V${W(yb)}" stroke="#1a2230" stroke-width="${W(.04)}"/>`;
+  v+=`<rect x="${W(x0)}" y="${W(yb-1.45)}" width="${W(x1-x0)}" height="${W(.32)}" fill="#e8203a"/><rect x="${W(x0)}" y="${W(yb-1.08)}" width="${W(x1-x0)}" height="${W(.1)}" fill="#f4c020"/>`;
+  for(let i=0;i<8;i++)v+=`<rect x="${W(x0+.1+i*((x1-x0-.2)/8))}" y="${W(yb-1.45)}" width="${W((x1-x0-.2)/16)}" height="${W(.32)}" fill="#1a5ad0"/>`;
+  v+=`<rect x="${W(.5)}" y="${W(yt+.45)}" width="${W(1.1)}" height="${W(.8)}" rx="${W(.08)}" fill="#a8d0ec" stroke="#1a2230" stroke-width="${W(.04)}"/>`;
+  const cx=(x0+x1-cab)/2+.4,cy=yt+1.25;
+  v+=`<path d="M${W(cx-.25)} ${W(cy-.8)}h${W(.5)}v${W(.55)}h${W(.55)}v${W(.5)}h${W(-.55)}v${W(.55)}h${W(-.5)}v${W(-.55)}h${W(-.55)}v${W(-.5)}h${W(.55)}z" fill="#e8203a" stroke="#1a2230" stroke-width="${W(.03)}"/>`;
+  v+=`<text x="${W(cx)}" y="${W(yb-1.75)}" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="${W(.46)}" fill="#e8203a" letter-spacing="${W(.03)}">AMBULANCE</text>`;
+  v+=`<rect x="${W(x1-.25)}" y="${W(yb-.75)}" width="${W(.25)}" height="${W(.3)}" fill="#ffe680"/><rect x="${W(x0)}" y="${W(yb-.7)}" width="${W(.18)}" height="${W(.3)}" fill="#e8203a"/>`;
+  v+=`<path d="M${W(x1-cab+.2)} ${W(yt+2.4)}h${W(.4)}" stroke="#1a2230" stroke-width="${W(.06)}" stroke-linecap="round"/>`;
+  // Lichtbalken
+  const lb=(x,w)=>`<rect x="${W(x)}" y="${W(yt-.32)}" width="${W(w)}" height="${W(.32)}" rx="${W(.08)}" fill="#2a3040" stroke="#1a2230" stroke-width="${W(.04)}"/><rect x="${W(x+.06)}" y="${W(yt-.27)}" width="${W(w/2-.09)}" height="${W(.22)}" rx="${W(.05)}" fill="#2a7aff"><animate attributeName="fill" values="#bfe6ff;#1a4aa0;#1a4aa0;#bfe6ff;#1a4aa0;#1a4aa0;#1a4aa0;#1a4aa0" dur="1s" repeatCount="indefinite"/></rect><rect x="${W(x+w/2+.03)}" y="${W(yt-.27)}" width="${W(w/2-.09)}" height="${W(.22)}" rx="${W(.05)}" fill="#2a7aff"><animate attributeName="fill" values="#1a4aa0;#1a4aa0;#1a4aa0;#1a4aa0;#bfe6ff;#1a4aa0;#1a4aa0;#bfe6ff" dur="1s" repeatCount="indefinite"/></rect>`;
+  v+=lb(x0+.3,1.6)+lb(x1-cab+.2,1.4);
+  // Räder
+  const wheel=(x)=>`<g><circle cx="${W(x)}" cy="${W(yb)}" r="${W(.62)}" fill="#1a1c22" stroke="#0a0a10" stroke-width="${W(.05)}"/><circle cx="${W(x)}" cy="${W(yb)}" r="${W(.3)}" fill="#a8b0bc"/><g><animateTransform attributeName="transform" type="rotate" from="0 ${W(x)} ${W(yb)}" to="360 ${W(x)} ${W(yb)}" dur=".6s" repeatCount="indefinite"/>${[0,1,2,3,4].map(i=>`<path d="M${W(x)} ${W(yb)}l${W(.26*Math.cos(i*1.2566))} ${W(.26*Math.sin(i*1.2566))}" stroke="#5a6270" stroke-width="${W(.06)}"/>`).join("")}</g></g>`;
+  const wheels=wheel(x0+1.6)+wheel(x1-1.4);
+  s+=flash(x0+.7,yt-.2,0)+flash(x0+1.5,yt-.2,.5)+flash(x1-cab+.6,yt-.2,0)+flash(x1-cab+1.3,yt-.2,.5);
+  s+=`<rect x="${W(-1.2)}" y="${W(-8.4)}" width="${W(NC+2.4)}" height="${W(8.4)}" fill="#2a6aff" opacity="0"><animate attributeName="opacity" values=".16;0;0;.16;0;0;.12;0" dur="1s" repeatCount="indefinite"/></rect>`;
+  s+=`<rect x="${W(-1.2)}" y="${W(yb+.55)}" width="${W(NC+2.4)}" height="${W(.25)}" fill="#3a3a44"/>`;
+  for(let i=0;i<6;i++)s+=`<rect x="${W(-1+i*2)}" y="${W(yb+.64)}" width="${W(.9)}" height="${W(.06)}" fill="#e8e8e8"><animateTransform attributeName="transform" type="translate" values="0 0;${W(-2)} 0" dur=".6s" repeatCount="indefinite"/></rect>`;
+  s+=`<g opacity=".62"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.04)};0 0;0 ${W(.02)};0 0" dur=".4s" repeatCount="indefinite"/>${v}</g>${wheels}</g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   "1":{de:"Zimmer 1",tr:"Oda 1",floor:"softDot",a:"#bdebd8",b:"#2aa070"},
   "2":{de:"Zimmer 2",tr:"Oda 2",floor:"softDot",a:"#c0d8f6",b:"#3a70d0",row:2},
@@ -9757,6 +9909,26 @@ const LEVELS=[
  general:[],
  info:[{icons:["bush","pumpkin"],text:{de:"können nicht besetzt sein",tr:"buralara kimse konamaz"}}],
  rooms:["PPPPPHHHHSSS","PPPPPHHHHSSS","HHHHHHHHHHHH","HHHEEEEHHHHH","HBBEEEEKKKKH","BBBEEEEKKKKK","BBBEEEEKKKKK","BBBEEEEWWWWW","GGGDDDDWWWWW","GGGDDDDWWWWW","AAAADDDAAAAA","AAAAAAAAAAAA"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-1.2,X1=NC+1.2;
+  s+=`<defs><radialGradient id="eyeG77"><stop offset="0" stop-color="#fff6a0"/><stop offset=".4" stop-color="#ffb000"/><stop offset="1" stop-color="#ff4000" stop-opacity="0"/></radialGradient><radialGradient id="eyeR77"><stop offset="0" stop-color="#ffd0d0"/><stop offset=".4" stop-color="#ff2020"/><stop offset="1" stop-color="#800000" stop-opacity="0"/></radialGradient><radialGradient id="eyeV77"><stop offset="0" stop-color="#f0ffe0"/><stop offset=".4" stop-color="#60ff40"/><stop offset="1" stop-color="#108000" stop-opacity="0"/></radialGradient><radialGradient id="moon77"><stop offset="0" stop-color="#fff0c0"/><stop offset=".7" stop-color="#f0c060"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></radialGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-11)}" width="${W(X1-X0)}" height="${W(11)}" fill="#05020a" opacity=".75"/>`;
+  s+=`<circle cx="${W(NC/2)}" cy="${W(-7.2)}" r="${W(2.2)}" fill="url(#moon77)" opacity=".5"/>`;
+  // Riesige Silhouette: Monster mit Hörnern
+  const sil=`M${W(X0)} ${W(0)}V${W(-3.5)}Q${W(-.4)} ${W(-5.2)} ${W(1.2)} ${W(-5.6)}L${W(.6)} ${W(-8.6)}L${W(2.2)} ${W(-6.2)}Q${W(NC/2)} ${W(-7.8)} ${W(NC-2.2)} ${W(-6.2)}L${W(NC-.6)} ${W(-8.6)}L${W(NC-1.2)} ${W(-5.6)}Q${W(NC+.4)} ${W(-5.2)} ${W(X1)} ${W(-3.5)}V${W(0)}Z`;
+  s+=`<path d="${sil}" fill="#000" opacity=".85"/>`;
+  // Riesen-Augen (blinzeln)
+  const eye=(cx,cy,rx,ry,g,b,d)=>`<g><ellipse cx="${W(cx)}" cy="${W(cy)}" rx="${W(rx*1.8)}" ry="${W(ry*2)}" fill="url(#${g})" opacity=".55"/><ellipse cx="${W(cx)}" cy="${W(cy)}" rx="${W(rx)}" ry="${W(ry)}" fill="url(#${g})"><animate attributeName="ry" values="${W(ry)};${W(ry)};${W(.02)};${W(ry)};${W(ry)}" keyTimes="0;.9;.94;.98;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></ellipse><ellipse cx="${W(cx)}" cy="${W(cy)}" rx="${W(rx*.18)}" ry="${W(ry*.85)}" fill="#1a0000"><animate attributeName="ry" values="${W(ry*.85)};${W(ry*.85)};${W(.01)};${W(ry*.85)};${W(ry*.85)}" keyTimes="0;.9;.94;.98;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="cx" values="${W(cx-rx*.3)};${W(cx+rx*.3)};${W(cx-rx*.3)}" dur="${d*1.7}s" repeatCount="indefinite"/></ellipse></g>`;
+  s+=`<g transform="rotate(12 ${W(NC*.32)} ${W(-5.0)})">${eye(NC*.32,-5.0,1.0,.45,"eyeG77",0,5)}</g><g transform="rotate(-12 ${W(NC*.68)} ${W(-5.0)})">${eye(NC*.68,-5.0,1.0,.45,"eyeG77",0,5)}</g>`;
+  // Grinsen mit Zähnen
+  let m=`M${W(NC*.2)} ${W(-3.3)}Q${W(NC/2)} ${W(-1.5)} ${W(NC*.8)} ${W(-3.3)}Q${W(NC/2)} ${W(-2.4)} ${W(NC*.2)} ${W(-3.3)}Z`;
+  s+=`<path d="${m}" fill="#ff6a00" opacity=".75"><animate attributeName="opacity" values=".75;.45;.8;.55;.75" dur="2.3s" repeatCount="indefinite"/></path>`;
+  for(let i=0;i<9;i++){const t=(i+.5)/9,x=NC*.2+t*NC*.6,y=-3.3+Math.sin(t*Math.PI)*1.0;s+=`<path d="M${W(x-.25)} ${W(y-.55+Math.sin(t*Math.PI)*.1)}L${W(x)} ${W(y+.05)}L${W(x+.25)} ${W(y-.55+Math.sin(t*Math.PI)*.1)}Z" fill="#000"/>`;}
+  // kleine Augenpaare im Dunkeln
+  [[-.6,-1.4,.14,"eyeR77",0,3.5],[NC+.6,-1.8,.14,"eyeR77",-1,4.2],[-.5,-7.4,.12,"eyeV77",-2,3.1],[NC+.5,-7.1,.12,"eyeV77",-.6,3.8],[1.6,-.5,.1,"eyeR77",-1.8,2.9],[NC-1.6,-.4,.1,"eyeV77",-.3,3.3]].forEach(([x,y,r,g,b,d])=>s+=eye(x-.2,y,r,r*.55,g,b,d)+eye(x+.2,y,r,r*.55,g,b,d));
+  // Fledermäuse
+  const bat=(y,d,b,sc)=>`<g><animateTransform attributeName="transform" type="translate" values="${W(X0-1)} ${W(y)};${W(X1+1)} ${W(y-.8)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><path d="M0 0q${W(-.3*sc)} ${W(-.3*sc)} ${W(-.7*sc)} ${W(-.1*sc)}q${W(.2*sc)} ${W(.1*sc)} ${W(.15*sc)} ${W(.3*sc)}q${W(.2*sc)} ${W(-.15*sc)} ${W(.55*sc)} ${W(-.05*sc)}q${W(.35*sc)} ${W(-.1*sc)} ${W(.55*sc)} ${W(.05*sc)}q${W(-.05*sc)} ${W(-.2*sc)} ${W(.15*sc)} ${W(-.3*sc)}q${W(-.4*sc)} ${W(-.2*sc)} ${W(-.7*sc)} ${W(.1*sc)}Z" fill="#000"/></g>`;
+  s+=bat(-6.5,9,0,1.2)+bat(-5.3,12,-5,.9)+bat(-7.6,14,-9,1);
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.8">${s}</svg>`;},
  roomNames:{
   P:{de:"Swimmingpool",tr:"Yüzme havuzu",floor:"water",a:"#3a3a5a",b:"#5a5a7a",lab:[1,2.5,2.8]},
   H:{de:"Hinterhof",tr:"Arka bahçe",floor:"spookyGrass",a:"#3a3a48",b:"#5a5a6a",lab:[2,5.5,2.1]},
@@ -10008,6 +10180,23 @@ const LEVELS=[
  general:[{de:"Alle Verdächtigen in den **Spalten 1 bis 6** waren im **Team Yetis** (als Fan, Maskottchen oder Spieler). Alle Verdächtigen in den **Spalten 7 bis 12** waren im **Team Wölfe**.",tr:"**1–6. sütunlardaki** tüm şüpheliler **Yetiler takımındaydı** (taraftar, maskot veya oyuncu olarak). **7–12. sütunlardaki** tüm şüpheliler **Kurtlar takımındaydı**."},{de:"Eine **Ecke** ist ein Feld in der Ecke eines **Raumes** (an zwei aneinandergrenzenden Wänden).",tr:"**Köşe**, bir **odanın** köşesindeki karedir (birbirine bitişik iki duvarın yanında)."}],
  info:[],
  rooms:["NNNNNNNNNNNN","NNNNNNNNNNNN","NNYYYNNWWWNN","UUIIIIIIIINN","UUIIIIIIIIVV","UUIIIIIIIIVV","SSIIIIIIIIVV","SSSBBBBBBSSS","SSSSSSSSSSFF","MMMSSSSSFFFF","MMMMMMFFFFFF","MMMMMMFFFFFF"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-1.2,X1=NC+1.2;
+  s+=`<defs><linearGradient id="ic80" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset=".5" stop-color="#b8e4f8"/><stop offset="1" stop-color="#6ab0d8"/></linearGradient></defs>`;
+  // Eiszapfen oben
+  let d=`M${W(X0)} ${W(-11)}`;let x=X0,k=0;while(x<X1){const w=.25+((k*37)%10)/20,h=.5+((k*53)%17)/9;d+=`L${W(x)} ${W(-7.95)}L${W(x+w/2)} ${W(-7.95+h)}L${W(x+w)} ${W(-7.95)}`;x+=w;k++;}
+  d+=`L${W(X1)} ${W(-11)}Z`;
+  s+=`<path d="${d}" fill="url(#ic80)" stroke="#5a9ac8" stroke-width="${W(.03)}" opacity=".9"/>`;
+  s+=`<rect x="${W(X0)}" y="${W(-8.35)}" width="${W(X1-X0)}" height="${W(.45)}" fill="#ffffff" opacity=".9"/>`;
+  // Glanz auf Zapfen
+  x=X0;k=0;while(x<X1){const w=.25+((k*37)%10)/20,h=.5+((k*53)%17)/9;if(h>1)s+=`<path d="M${W(x+w*.3)} ${W(-7.9)}L${W(x+w/2-.02)} ${W(-7.95+h*.7)}" stroke="#fff" stroke-width="${W(.03)}" opacity=".8"/>`;x+=w;k++;}
+  // Tropfen
+  [[.8,1.9],[3.1,2.6],[5.6,2.2],[8.9,3.0],[11.2,2.4]].forEach(([dx,dur],i)=>s+=`<circle cx="${W(dx)}" cy="${W(-6.4)}" r="${W(.06)}" fill="#c8ecff"><animate attributeName="cy" values="${W(-6.7)};${W(-6.7)};${W(-2)}" keyTimes="0;.7;1" dur="${dur}s" begin="${-i*.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.9;1" dur="${dur}s" begin="${-i*.7}s" repeatCount="indefinite"/></circle>`);
+  // Eisfläche mit Hockeyschlägern über Kreuz
+  const stick=(flip)=>`<g transform="translate(${W(NC/2)} ${W(-3.8)}) scale(${flip?-1:1} 1) rotate(-38)"><rect x="${W(-.09)}" y="${W(-2.6)}" width="${W(.18)}" height="${W(3.6)}" rx="${W(.05)}" fill="#c8945a" stroke="#1a1410" stroke-width="${W(.03)}"/><rect x="${W(-.09)}" y="${W(-2.6)}" width="${W(.18)}" height="${W(.7)}" fill="#1a1a22"/><path d="M${W(-.09)} ${W(.95)}Q${W(-.1)} ${W(1.4)} ${W(.5)} ${W(1.45)}H${W(1.0)}Q${W(1.08)} ${W(1.2)} ${W(.85)} ${W(1.1)}H${W(.4)}Q${W(.12)} ${W(1.05)} ${W(.09)} ${W(.95)}Z" fill="#c8945a" stroke="#1a1410" stroke-width="${W(.03)}"/><rect x="${W(.35)}" y="${W(1.1)}" width="${W(.5)}" height="${W(.35)}" fill="#fff" opacity=".7"/></g>`;
+  s+=`<g opacity=".7">`+stick(0)+stick(1)+`<ellipse cx="${W(NC/2)}" cy="${W(-2.0)}" rx="${W(.42)}" ry="${W(.15)}" fill="#1a1a22"/><rect x="${W(NC/2-.42)}" y="${W(-2.12)}" width="${W(.84)}" height="${W(.12)}" fill="#1a1a22"/><ellipse cx="${W(NC/2)}" cy="${W(-2.12)}" rx="${W(.42)}" ry="${W(.15)}" fill="#2a2a34"/></g>`;
+  // Eiskristall-Funkeln
+  [[1.2,-5.5],[10.5,-5.2],[2.5,-2.8],[9.6,-2.5],[6,-6.1]].forEach(([fx,fy],i)=>s+=`<path d="M${W(fx)} ${W(fy-.3)}V${W(fy+.3)}M${W(fx-.3)} ${W(fy)}H${W(fx+.3)}M${W(fx-.2)} ${W(fy-.2)}L${W(fx+.2)} ${W(fy+.2)}M${W(fx+.2)} ${W(fy-.2)}L${W(fx-.2)} ${W(fy+.2)}" stroke="#e8f8ff" stroke-width="${W(.04)}" stroke-linecap="round"><animate attributeName="opacity" values=".2;1;.2" dur="${2+i*.4}s" repeatCount="indefinite"/></path>`);
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.75">${s}</svg>`;},
  roomNames:{
   N:{de:"Tribüne (Nord)",tr:"Tribün (Kuzey)",floor:"softTile",a:"#3a3e4a",b:"#2a2e38",lab:[1,4.6,2.8]},
   Y:{de:"Spielerbank Yetis",tr:"Yetiler yedek kulübesi",floor:"rubberMat",a:"#2e3a5a",b:"#5a7ab0",lab:[2,3.5,3]},
@@ -22882,7 +23071,7 @@ const TH_SPEC={
 "b1-77":{c:["#140a1a","#ff8a1a"],ic:"pumpkin bat",sil:"graves",glow:[300,120,90],glowC:"#ffd27a",part:"leaves",partC:"#ff8a1a,#8a3ac8"},
 "b1-78":{c:["#1e0c06","#ffc22a"],ic:"burger fries",part:"sparkle",partC:"#ffc22a,#ff4a2a"},
 "b1-79":{c:["#1a1408","#f0c85a"],ic:"wheat barn",sil:"barn",glow:[300,600,160],glowC:"#ffb06a"},
-"b1-80":{c:["#1e1008","#ff8a3a"],ic:"cactus pistol",sil:"dunes",glow:[200,620,170],glowC:"#ffa04a",part:"dust"},
+"b1-80":{c:["#0c1622","#9adcff"],ic:"flake iceberg",sil:"ice",glow:[200,640,170],glowC:"#c8ecf8",part:"snow",partC:"#ffffff"},
 "b2-00":{c:["#160e08","#e8a050"],ic:"gear bulb",part:"sparkle",partC:"#e8a050"},
 "b2-01":{c:["#1a1008","#ffb347"],ic:"mug horse barrel",sil:"houses",top:"lights"},
 "b2-02":{c:["#0a120a","#c8a84a"],ic:"dagger coin",sil:"pines",glow:[300,110,80],glowC:"#f0f0ff"},
@@ -22937,6 +23126,7 @@ function whoAt(r,c){return Object.keys(board.pos).find(k=>board.pos[k][0]===r&&b
 function pLight(h){h=(h||"#fff").replace("#","");if(h.length===3)h=h.split("").map(x=>x+x).join("");const v=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]>.3;}
 function letter(p){return p.k||p.name[0];}
 
+function _pinBg(el,bd,gm,bw){const f=()=>{if(!el.isConnected||!bd.isConnected)return;const rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect();el.style.left=(rb.left-rg.left-gm.clientLeft+bw)+"px";el.style.top=(rb.top-rg.top-gm.clientTop+bw)+"px";};f();requestAnimationFrame(()=>requestAnimationFrame(f));[150,400,900,1800].forEach(t=>setTimeout(f,t));if(!window._pinBgR){window._pinBgR=1;addEventListener("resize",()=>{document.querySelectorAll("#outsideBgL,#outsideL").forEach(e=>e._pf&&e._pf());});}el._pf=f;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);}
 function renderGame(){applyHow();requestAnimationFrame(fitBoardOverflow);requestAnimationFrame(()=>requestAnimationFrame(hlReapply));if(L&&L.protos)fillProtoCard();
   const chNm=L.book==="on"&&BK.chapters?(BK.chapters.find(c=>c.no===L.chap)||null):null; // Online-Rätsel: keine Nummern, nur Schwierigkeitsstufe
    $("brand").textContent=chNm?`${loc(BK)} · ${loc(chNm)}`:`${loc(BK)} · ${L.no||(lang==="tr"?"Önsöz":"Prolog")}`;
@@ -23121,8 +23311,8 @@ function drawBoard(B,W,sol,ro){if(L.protos)protoApply(sol?L.protos.answer:board.
   if(L.protos&&!ro){const P=L.protos;const e=add("protoB",`left:${(P.c+P.w/2)*cs}px;top:${P.r*cs-13}px`);e.textContent=loc(P.label);e.onclick=ev=>{ev.stopPropagation();openProtos();};}
   if(L.overlay){const e=add("ovl",`position:absolute;left:0;top:0;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;overflow:visible`);e.innerHTML=L.overlay(cs,NC,NR,GR);}
   if(L.overlayTop){const e=add("ovl",`position:absolute;left:0;top:0;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;overflow:visible;z-index:8`);e.innerHTML=L.overlayTop(cs,NC,NR);}
-  {const bd=document.getElementById("board");let ol=document.getElementById("outsideL");if(ol)ol.remove();if(L.outside&&bd&&bd.offsetParent){ol=document.createElement("div");ol.id="outsideL";const bw=parseFloat(getComputedStyle(bd).borderLeftWidth)||0;let oL=bd.offsetLeft+bw,oT=bd.offsetTop+bw;const ov0=L.outsideAlign&&bd.querySelector(".ovl");if(ov0){const a=ov0.getBoundingClientRect(),q=bd.parentElement.getBoundingClientRect();oL=a.left-q.left-bd.parentElement.clientLeft;oT=a.top-q.top-bd.parentElement.clientTop;}ol.style.cssText=`position:absolute;left:${oL}px;top:${oT}px;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;z-index:${L.outsideBack?-1:0};overflow:visible`;ol.innerHTML=L.outside(cs,NC,NR);if(L.outsideBack){const gm=document.getElementById("game")||document.body,rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect();ol.style.left=(rb.left-rg.left+bw)+"px";ol.style.top=(rb.top-rg.top+bw)+"px";if(getComputedStyle(gm).position==="static")gm.style.position="relative";gm.insertBefore(ol,gm.firstChild);}else bd.parentElement.insertBefore(ol,bd);}}
-  {let og=document.getElementById("outsideBgL");if(og)og.remove();const bd=document.getElementById("board");if(L.outsideBg&&bd&&bd.offsetParent){const gm=document.getElementById("game")||document.body,rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect(),bw=parseFloat(getComputedStyle(bd).borderLeftWidth)||0;og=document.createElement("div");og.id="outsideBgL";og.style.cssText=`position:absolute;left:${rb.left-rg.left+bw}px;top:${rb.top-rg.top+bw}px;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;z-index:-1;overflow:visible`;if(getComputedStyle(gm).position==="static")gm.style.position="relative";og.innerHTML=L.outsideBg(cs,NC,NR);gm.insertBefore(og,gm.firstChild);}}
+  {const bd=document.getElementById("board");let ol=document.getElementById("outsideL");if(ol)ol.remove();if(L.outside&&bd&&bd.offsetParent){ol=document.createElement("div");ol.id="outsideL";const bw=parseFloat(getComputedStyle(bd).borderLeftWidth)||0;let oL=bd.offsetLeft+bw,oT=bd.offsetTop+bw;const ov0=L.outsideAlign&&bd.querySelector(".ovl");if(ov0){const a=ov0.getBoundingClientRect(),q=bd.parentElement.getBoundingClientRect();oL=a.left-q.left-bd.parentElement.clientLeft;oT=a.top-q.top-bd.parentElement.clientTop;}ol.style.cssText=`position:absolute;left:${oL}px;top:${oT}px;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;z-index:${L.outsideBack?-1:0};overflow:visible`;ol.innerHTML=L.outside(cs,NC,NR);if(L.outsideBack){const gm=document.getElementById("game")||document.body,rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect();ol.style.left=(rb.left-rg.left+bw)+"px";ol.style.top=(rb.top-rg.top+bw)+"px";if(getComputedStyle(gm).position==="static")gm.style.position="relative";gm.insertBefore(ol,gm.firstChild);_pinBg(ol,bd,gm,bw);}else bd.parentElement.insertBefore(ol,bd);}}
+  {let og=document.getElementById("outsideBgL");if(og)og.remove();const bd=document.getElementById("board");if(L.outsideBg&&bd&&bd.offsetParent){const gm=document.getElementById("game")||document.body,rb=bd.getBoundingClientRect(),rg=gm.getBoundingClientRect(),bw=parseFloat(getComputedStyle(bd).borderLeftWidth)||0;og=document.createElement("div");og.id="outsideBgL";og.style.cssText=`position:absolute;left:${rb.left-rg.left+bw}px;top:${rb.top-rg.top+bw}px;width:${cs*NC}px;height:${cs*NR}px;pointer-events:none;z-index:-1;overflow:visible`;if(getComputedStyle(gm).position==="static")gm.style.position="relative";og.innerHTML=L.outsideBg(cs,NC,NR);gm.insertBefore(og,gm.firstChild);_pinBg(og,bd,gm,bw);}}
   // Wände
   const wt=Math.max(4,Math.round(cs*.07));
   if(hasVoid){const ow=5,isV=(r,c)=>r<0||c<0||r>=NR||c>=NC||L.rooms[r][c]===".";
