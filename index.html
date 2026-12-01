@@ -440,7 +440,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 01.12.2026 · 19:25</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 01.12.2026 · 20:30</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -1515,6 +1515,12 @@ const OBJ={
 
 /* Bodenmuster */
 const FLOORS={
+vaultPlate:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Crect x='.5' y='.5' width='59' height='59' fill='none' stroke='${e(b)}' stroke-opacity='.45' stroke-width='1.2'/%3E%3Ccircle cx='5' cy='5' r='1.1' fill='${e(b)}' fill-opacity='.45'/%3E%3Ccircle cx='55' cy='5' r='1.1' fill='${e(b)}' fill-opacity='.45'/%3E%3Ccircle cx='5' cy='55' r='1.1' fill='${e(b)}' fill-opacity='.45'/%3E%3Ccircle cx='55' cy='55' r='1.1' fill='${e(b)}' fill-opacity='.45'/%3E%3Cpath d='M10 50L50 10' stroke='%23fff' stroke-opacity='.12' stroke-width='6'/%3E%3C/svg%3E");background-size:100% 100%`;},
+galleryOak:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0.5H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 8.0H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 15.5H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 23.0H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 30.5H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 38.0H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 45.5H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 53.0H60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpath d='M0 0.0v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M23 7.5v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M46 15.0v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M9 22.5v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M32 30.0v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M55 37.5v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M18 45.0v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M41 52.5v7.5' stroke='${e(b)}' stroke-opacity='.25'/%3E%3C/svg%3E");background-size:100% 100%`;},
+museumTerr:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpath d='M0 .5H60M.5 0V60' stroke='${e(b)}' stroke-opacity='.35'/%3E%3Ccircle cx='55.1' cy='3.3' r='0.8' fill='${e(b)}' fill-opacity='0.34'/%3E%3Ccircle cx='42.7' cy='6.1' r='0.8' fill='${e(b)}' fill-opacity='0.24'/%3E%3Ccircle cx='58.4' cy='10.4' r='0.6' fill='${e(b)}' fill-opacity='0.21'/%3E%3Ccircle cx='28.9' cy='47.8' r='1.1' fill='${e(b)}' fill-opacity='0.22'/%3E%3Ccircle cx='36.0' cy='20.6' r='1.0' fill='${e(b)}' fill-opacity='0.16'/%3E%3Ccircle cx='0.9' cy='52.1' r='1.0' fill='${e(b)}' fill-opacity='0.29'/%3E%3Ccircle cx='46.8' cy='23.3' r='1.0' fill='${e(b)}' fill-opacity='0.19'/%3E%3Ccircle cx='9.2' cy='10.5' r='0.6' fill='${e(b)}' fill-opacity='0.31'/%3E%3Ccircle cx='58.0' cy='6.1' r='1.3' fill='${e(b)}' fill-opacity='0.26'/%3E%3Ccircle cx='38.7' cy='36.3' r='1.0' fill='${e(b)}' fill-opacity='0.30'/%3E%3Ccircle cx='39.6' cy='52.7' r='0.8' fill='${e(b)}' fill-opacity='0.33'/%3E%3Ccircle cx='5.1' cy='35.2' r='0.9' fill='${e(b)}' fill-opacity='0.17'/%3E%3Ccircle cx='15.6' cy='59.5' r='1.3' fill='${e(b)}' fill-opacity='0.20'/%3E%3Ccircle cx='43.1' cy='30.3' r='0.9' fill='${e(b)}' fill-opacity='0.20'/%3E%3Ccircle cx='30.1' cy='52.0' r='1.1' fill='${e(b)}' fill-opacity='0.30'/%3E%3Ccircle cx='24.6' cy='23.6' r='0.8' fill='${e(b)}' fill-opacity='0.19'/%3E%3Ccircle cx='27.2' cy='37.8' r='0.8' fill='${e(b)}' fill-opacity='0.15'/%3E%3Ccircle cx='40.3' cy='9.4' r='1.1' fill='${e(b)}' fill-opacity='0.19'/%3E%3Ccircle cx='2.5' cy='38.7' r='1.1' fill='${e(b)}' fill-opacity='0.29'/%3E%3Ccircle cx='16.8' cy='47.3' r='0.8' fill='${e(b)}' fill-opacity='0.21'/%3E%3Ccircle cx='38.5' cy='40.7' r='0.7' fill='${e(b)}' fill-opacity='0.26'/%3E%3Ccircle cx='16.1' cy='36.3' r='0.5' fill='${e(b)}' fill-opacity='0.28'/%3E%3Ccircle cx='18.1' cy='24.2' r='0.7' fill='${e(b)}' fill-opacity='0.17'/%3E%3Ccircle cx='47.6' cy='35.5' r='1.0' fill='${e(b)}' fill-opacity='0.21'/%3E%3Ccircle cx='50.1' cy='40.3' r='1.2' fill='${e(b)}' fill-opacity='0.17'/%3E%3Ccircle cx='5.8' cy='24.4' r='1.0' fill='${e(b)}' fill-opacity='0.34'/%3E%3Ccircle cx='53.2' cy='41.6' r='1.1' fill='${e(b)}' fill-opacity='0.20'/%3E%3Ccircle cx='3.8' cy='16.3' r='1.1' fill='${e(b)}' fill-opacity='0.22'/%3E%3Ccircle cx='7.0' cy='58.7' r='0.5' fill='${e(b)}' fill-opacity='0.26'/%3E%3Ccircle cx='22.4' cy='53.8' r='0.7' fill='${e(b)}' fill-opacity='0.16'/%3E%3C/svg%3E");background-size:100% 100%`;},
+ventMesh:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpath d='M-60 0L0 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-54 0L6 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-48 0L12 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-42 0L18 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-36 0L24 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-30 0L30 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-24 0L36 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-18 0L42 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-12 0L48 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M-6 0L54 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M0 0L60 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M6 0L66 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M12 0L72 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M18 0L78 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M24 0L84 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M30 0L90 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M36 0L96 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M42 0L102 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M48 0L108 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Cpath d='M54 0L114 60' stroke='${e(b)}' stroke-opacity='.25'/%3E%3Crect x='1' y='1' width='58' height='58' fill='none' stroke='${e(b)}' stroke-opacity='.45' stroke-width='2'/%3E%3Ccircle cx='5' cy='5' r='1.2' fill='${e(b)}' fill-opacity='.5'/%3E%3Ccircle cx='55' cy='55' r='1.2' fill='${e(b)}' fill-opacity='.5'/%3E%3C/svg%3E");background-size:100% 100%`;},
+secTile:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpath d='M0 .5H60M0 15.5H60M0 30.5H60M0 45.5H60M.5 0V60M30.5 0V60' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Crect x='31' y='16' width='29' height='14' fill='%2360f0a0' fill-opacity='.08'/%3E%3C/svg%3E");background-size:100% 100%`;},
+wcHex:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpolygon points='8.7,5.0 0.0,10.0 -8.7,5.0 -8.7,-5.0 -0.0,-10.0 8.7,-5.0' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='28.7,5.0 20.0,10.0 11.3,5.0 11.3,-5.0 20.0,-10.0 28.7,-5.0' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='48.7,5.0 40.0,10.0 31.3,5.0 31.3,-5.0 40.0,-10.0 48.7,-5.0' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='68.7,5.0 60.0,10.0 51.3,5.0 51.3,-5.0 60.0,-10.0 68.7,-5.0' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='18.7,22.3 10.0,27.3 1.3,22.3 1.3,12.3 10.0,7.3 18.7,12.3' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='38.7,22.3 30.0,27.3 21.3,22.3 21.3,12.3 30.0,7.3 38.7,12.3' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='58.7,22.3 50.0,27.3 41.3,22.3 41.3,12.3 50.0,7.3 58.7,12.3' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='78.7,22.3 70.0,27.3 61.3,22.3 61.3,12.3 70.0,7.3 78.7,12.3' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='8.7,39.6 0.0,44.6 -8.7,39.6 -8.7,29.6 -0.0,24.6 8.7,29.6' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='28.7,39.6 20.0,44.6 11.3,39.6 11.3,29.6 20.0,24.6 28.7,29.6' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='48.7,39.6 40.0,44.6 31.3,39.6 31.3,29.6 40.0,24.6 48.7,29.6' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='68.7,39.6 60.0,44.6 51.3,39.6 51.3,29.6 60.0,24.6 68.7,29.6' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='18.7,57.0 10.0,62.0 1.3,57.0 1.3,47.0 10.0,42.0 18.7,47.0' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='38.7,57.0 30.0,62.0 21.3,57.0 21.3,47.0 30.0,42.0 38.7,47.0' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='58.7,57.0 50.0,62.0 41.3,57.0 41.3,47.0 50.0,42.0 58.7,47.0' fill='${e(b)}' fill-opacity='0.1' stroke='${e(b)}' stroke-opacity='.3'/%3E%3Cpolygon points='78.7,57.0 70.0,62.0 61.3,57.0 61.3,47.0 70.0,42.0 78.7,47.0' fill='${e(b)}' fill-opacity='0.04' stroke='${e(b)}' stroke-opacity='.3'/%3E%3C/svg%3E");background-size:100% 100%`;},
 wetAsph:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Ccircle cx='15.8' cy='59.2' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='41.6' cy='9.4' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='3.8' cy='13.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='53.2' cy='12.1' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='11.3' cy='58.2' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='1.5' cy='7.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='3.7' cy='20.3' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='37.9' cy='57.8' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='35.6' cy='28.9' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='53.3' cy='44.9' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='27.6' cy='35.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='11.9' cy='59.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='49.4' cy='13.1' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='49.9' cy='32.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='33.6' cy='3.3' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='27.3' cy='37.1' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='41.6' cy='30.9' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='53.0' cy='59.0' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='44.0' cy='51.5' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='14.2' cy='30.1' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='39.5' cy='55.7' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='21.5' cy='18.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='48.3' cy='39.3' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='31.4' cy='11.0' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='5.7' cy='26.4' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='44.8' cy='6.3' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='29.5' cy='3.7' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='33.0' cy='36.8' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='1.9' cy='33.9' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='32.4' cy='47.0' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='15.3' cy='23.0' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='55.5' cy='40.4' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='14.9' cy='57.4' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='4.4' cy='2.0' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='59.2' cy='54.7' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='33.2' cy='51.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='52.6' cy='10.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='7.0' cy='25.6' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='22.0' cy='56.0' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Ccircle cx='28.6' cy='57.9' r='.5' fill='${e(b)}' fill-opacity='.35'/%3E%3Cpath d='M10 10q8 4 14 0M36 40q8 4 14 0' stroke='%23fff' stroke-opacity='.18' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-size:100% 100%`;},
 wetPaver:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0.5H60' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M0.5 0v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M24.5 0v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M48.5 0v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M4 3h10' stroke='%23fff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M0 12.5H60' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M12.5 12v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M36.5 12v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M60.5 12v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M16 15h10' stroke='%23fff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M0 24.5H60' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M0.5 24v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M24.5 24v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M48.5 24v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M4 27h10' stroke='%23fff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M0 36.5H60' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M12.5 36v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M36.5 36v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M60.5 36v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M16 39h10' stroke='%23fff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M0 48.5H60' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M0.5 48v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M24.5 48v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M48.5 48v12' stroke='${e(b)}' stroke-opacity='.45'/%3E%3Cpath d='M4 51h10' stroke='%23fff' stroke-opacity='.16' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-size:100% 100%`;},
 kioskBd:(a,b)=>{const e=c=>c.replace("#","%23");return `background-color:${a};background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpath d='M0.5 0V60' stroke='${e(b)}' stroke-opacity='.4'/%3E%3Cpath d='M3 0V60' stroke='%23fff' stroke-opacity='.08' stroke-width='2'/%3E%3Cpath d='M10.5 0V60' stroke='${e(b)}' stroke-opacity='.4'/%3E%3Cpath d='M13 0V60' stroke='%23fff' stroke-opacity='.08' stroke-width='2'/%3E%3Cpath d='M20.5 0V60' stroke='${e(b)}' stroke-opacity='.4'/%3E%3Cpath d='M23 0V60' stroke='%23fff' stroke-opacity='.08' stroke-width='2'/%3E%3Cpath d='M30.5 0V60' stroke='${e(b)}' stroke-opacity='.4'/%3E%3Cpath d='M33 0V60' stroke='%23fff' stroke-opacity='.08' stroke-width='2'/%3E%3Cpath d='M40.5 0V60' stroke='${e(b)}' stroke-opacity='.4'/%3E%3Cpath d='M43 0V60' stroke='%23fff' stroke-opacity='.08' stroke-width='2'/%3E%3Cpath d='M50.5 0V60' stroke='${e(b)}' stroke-opacity='.4'/%3E%3Cpath d='M53 0V60' stroke='%23fff' stroke-opacity='.08' stroke-width='2'/%3E%3C/svg%3E");background-size:100% 100%`;},
@@ -20533,12 +20539,12 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  title:{de:"Der Raub im Kunstmuseum",tr:"Sanat Müzesinde Soygun"},
  rooms:["AAAAAAAAA","AAAAAAAAA","AAAAAAAAA","AAAAAATTT","LLLLSSTTT","LLLLSSTTT","VRRRSSSSV","VRRRSSSSV","VVVVVVVVV"],
  roomNames:{
-  A:{de:"Ausstellungshalle",tr:"Sergi salonu",floor:"wood",a:"#eef2c4",b:"#dfe4b0",lab:[3,3.2,2.6]},
-  T:{de:"Toilette",tr:"Tuvalet",floor:"brick",a:"#d6cee8",b:"#c6bedc",lab:[5,7.9,1.6]},
-  L:{de:"Lager",tr:"Depo",floor:"brick",a:"#e2cae2",b:"#d2bad6",lab:[5,2.0,1.3]},
-  S:{de:"Sicherheitszentrale",tr:"Güvenlik merkezi",floor:"plain",a:"#bcb2d4",b:"#aea4c8",lab:[7,6.4,3.0]},
-  R:{de:"Tresorraum",tr:"Kasa dairesi",floor:"checker",a:"#f4f4f4",b:"#cfcfd2",lab:[7,2.6,2.0]},
-  V:{de:"Lüftungsschächte",tr:"Havalandırma boşlukları",floor:"plain",a:"#dcdef4",b:"#cccee8",lab:[8,4.6,2.8]}
+  A:{de:"Ausstellungshalle",tr:"Sergi salonu",floor:"museumTerr",a:"#f0ead8",b:"#5a4a30",lab:[3,3.2,2.6]},
+  T:{de:"Toilette",tr:"Tuvalet",floor:"wcHex",a:"#d8e4e0",b:"#2a4a40",lab:[5,7.9,1.6]},
+  L:{de:"Lager",tr:"Depo",floor:"galleryOak",a:"#e2cae2",b:"#5a3a5a",lab:[5,2.0,1.3]},
+  S:{de:"Sicherheitszentrale",tr:"Güvenlik merkezi",floor:"secTile",a:"#8a90a8",b:"#141828",lab:[7,6.4,3.0]},
+  R:{de:"Tresorraum",tr:"Kasa dairesi",floor:"vaultPlate",a:"#b8bcc8",b:"#202430",lab:[7,2.6,2.0]},
+  V:{de:"Lüftungsschächte",tr:"Havalandırma boşlukları",floor:"ventMesh",a:"#b4b8c8",b:"#20242e",lab:[8,4.6,2.8]}
  },
  objects:[
   {t:"carpet",r:0,c:2,w:4,col:"#b49ad8"},{t:"carpet",r:3,c:2,w:4,col:"#b49ad8"},{t:"carpet",r:3,c:8,h:3,col:"#b49ad8"},
@@ -23899,6 +23905,204 @@ fbInit();applyLang();siteGate();
   let f=document.querySelector('link[rel="icon"]');if(!f){f=document.createElement("link");f.rel="icon";document.head.appendChild(f);}f.href=u;}catch(e){}};
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(SVGI);}catch(e){}}
  mk();})();
+</script>
+<script>
+/* ============ LERNMODUS (Schritt-für-Schritt-Einstieg) ============ */
+(function(){
+const T=(de,tr)=>lang==="tr"?tr:de;
+const OWL=`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="60" rx="34" ry="36" fill="#8a6a4a"/><ellipse cx="50" cy="68" rx="22" ry="24" fill="#e8d4b0"/><path d="M20 30L30 42M80 30L70 42" stroke="#5a4028" stroke-width="7" stroke-linecap="round"/><circle cx="36" cy="44" r="14" fill="#fff" stroke="#5a4028" stroke-width="3"/><circle cx="64" cy="44" r="14" fill="#fff" stroke="#5a4028" stroke-width="3"/><circle cx="38" cy="46" r="6" fill="#1a1410"/><circle cx="62" cy="46" r="6" fill="#1a1410"/><circle cx="40" cy="44" r="2" fill="#fff"/><circle cx="64" cy="44" r="2" fill="#fff"/><circle cx="64" cy="44" r="17" fill="none" stroke="#c8a040" stroke-width="3"/><path d="M80 52L90 66" stroke="#c8a040" stroke-width="3"/><path d="M46 56L50 64L54 56Z" fill="#e8a020"/><path d="M38 74q12 6 24 0M38 82q12 6 24 0" stroke="#c8b088" stroke-width="2" fill="none"/></svg>`;
+const P=(id,name,g,bg,hair,shirt,style,de,tr,victim)=>({id,name,g,victim:!!victim,look:{bg,hair,shirt,style},de,tr});
+const LESSONS=[
+ {size:3,cs:96,rooms:["SSS","WWW","WWW"],
+  rn:{S:{de:"Schlafzimmer",tr:"Yatak odası",a:"#d8d0f0"},W:{de:"Wohnzimmer",tr:"Oturma odası",a:"#cfe8dc"}},
+  objs:[{t:"bed",r:0,c:0},{t:"plant",r:0,c:1},{t:"chair",r:1,c:1},{t:"table",r:1,c:2}],
+  people:[P("anna","Anna","f","#7a3a6a","#7a3b34","#e8a0c0","long","Sie lag im **Bett**.","**Yataktaydı**."),
+          P("ben","Ben","m","#2a5a7a","#2a2020","#88c0e8","short","Er saß auf einem **Stuhl**.","Bir **sandalyede** oturuyordu."),
+          P("otto","Otto","m","#5a5a5a","#c8a060","#c8c8c8","spiky","**Das Opfer.** Im letzten freien Feld.","**Kurban.** Son boş karede.",1)],
+  murderer:"ben"},
+ {size:4,cs:76,rooms:["KKBB","KKBB","WWWW","WWWW"],
+  rn:{K:{de:"Küche",tr:"Mutfak",a:"#f4e0b8"},B:{de:"Bad",tr:"Banyo",a:"#c8e4f4"},W:{de:"Wohnzimmer",tr:"Oturma odası",a:"#d8ecc8"}},
+  objs:[{t:"plant",r:0,c:2},{t:"chair",r:1,c:0},{t:"chair",r:3,c:0},{t:"table",r:2,c:1},{t:"carpet",r:3,c:1},{t:"tv",r:3,c:3}],
+  people:[P("clara","Clara","f","#6a3a8a","#d8662a","#f0d070","bun","Sie war im **Bad**.","**Banyodaydı**."),
+          P("david","David","m","#3e4f86","#f2cc4a","#25304a","spiky","Er lag auf dem **Teppich**.","**Halının** üstündeydi."),
+          P("emma","Emma","f","#2f6b3a","#2e2320","#9b82c9","longStraight","Sie saß auf einem **Stuhl**.","Bir **sandalyede** oturuyordu."),
+          P("paul","Paul","m","#5a5a5a","#3a2a22","#c8c8c8","short","**Das Opfer.** Im letzten freien Feld.","**Kurban.** Son boş karede.",1)],
+  murderer:"david"}
+];
+const S=(de,tr,o)=>Object.assign({de,tr},o||{});
+const STEPS=[
+ [ S("Hallo! Ich bin **Kommissar Kauz** 🦉<br>Ich zeige dir Murdoku – ganz langsam, Schritt für Schritt. Du kannst nichts kaputt machen!","Merhaba! Ben **Komiser Baykuş** 🦉<br>Sana Murdoku'yu gösteriyorum – çok yavaş, adım adım. Hiçbir şeyi bozamazsın!",{btn:1}),
+   S("Das ist der **Plan** von einem Haus. 🏠<br>Es hat **2 Räume**: oben das **Schlafzimmer**, unten das **Wohnzimmer**.","Bu bir evin **planı**. 🏠<br>**2 oda** var: yukarıda **yatak odası**, aşağıda **oturma odası**.",{btn:1,hl:{rooms:1}}),
+   S("Im Haus waren **3 Personen**: Anna, Ben und Otto.<br>Oh nein … **Otto ist das Opfer** 😱<br>Wir finden heraus, **wer der Täter ist**!","Evde **3 kişi** vardı: Anna, Ben ve Otto.<br>Eyvah … **Otto kurban** 😱<br>**Katilin kim olduğunu** bulacağız!",{btn:1,hl:{cards:["anna","ben","otto"]}}),
+   S("⭐ **Regel 1:** In jeder **Reihe** ➡️ steht **genau 1 Person**.","⭐ **Kural 1:** Her **satırda** ➡️ **tam 1 kişi** var.",{btn:1,hl:{rows:[0,1,2]}}),
+   S("⭐ **Regel 2:** In jeder **Spalte** ⬇️ steht auch **genau 1 Person**.","⭐ **Kural 2:** Her **sütunda** ⬇️ da **tam 1 kişi** var.",{btn:1,hl:{cols:[0,1,2]}}),
+   S("⭐ **Regel 3:** Auf **Pflanzen** 🪴 und **Tischen** kann **niemand** stehen.<br>Auf **Bett, Stuhl** und **leerem Boden** schon.","⭐ **Kural 3:** **Bitki** 🪴 ve **masanın** üstünde **kimse** duramaz.<br>**Yatak, sandalye** ve **boş zemin** olur.",{btn:1,hl:{cells:[[0,1],[1,2]],bad:1}}),
+   S("Jede Person hat einen **Hinweis**.<br>Annas Hinweis: „Sie lag im **Bett**.“<br>👉 **Tippe auf Anna.**","Her kişinin bir **ipucu** var.<br>Anna'nın ipucu: “**Yataktaydı**.”<br>👉 **Anna'ya dokun.**",{exp:{card:"anna"},hl:{cards:["anna"]}}),
+   S("Super! Wo ist das **Bett**? Es leuchtet! ✨<br>👉 **Drücke lange** auf das Bett.<br>Finger **draufhalten**, bis der Kreis voll ist ⏳","Süper! **Yatak** nerede? Parlıyor! ✨<br>👉 Yatağa **uzun bas**.<br>Daire dolana kadar parmağını **basılı tut** ⏳",{exp:{hold:[0,0]},hl:{cells:[[0,0]]}}),
+   S("🎉 **Toll!** Anna ist im Bett.<br>Anna ist in **Reihe 1** und **Spalte 1**. Dort kann **niemand mehr** sein.<br>Das markieren wir mit **✕**.","🎉 **Harika!** Anna yatakta.<br>Anna **1. satırda** ve **1. sütunda**. Oraya **artık kimse** gelemez.<br>Bunu **✕** ile işaretleriz.",{btn:1,hl:{rows:[0],cols:[0]}}),
+   S("👉 **Tippe 2× ganz schnell** auf das leuchtende Feld:<br>**tipp-tipp!** 👆👆","👉 Parlayan kareye **2 kere çok hızlı** dokun:<br>**tık-tık!** 👆👆",{exp:{dbl:[0,2]},hl:{cells:[[0,2]]}}),
+   S("Perfekt! ✕ heißt: **hier ist niemand**.<br>Die anderen ✕ mache ich für dich ✨","Mükemmel! ✕ demek: **burada kimse yok**.<br>Diğer ✕'leri senin için koyuyorum ✨",{btn:1,auto:[[1,0],[2,0]]}),
+   S("Jetzt **Ben**: „Er saß auf einem **Stuhl**.“<br>👉 **Tippe auf Ben.**","Şimdi **Ben**: “Bir **sandalyede** oturuyordu.”<br>👉 **Ben'e dokun.**",{exp:{card:"ben"},hl:{cards:["ben"]}}),
+   S("Es gibt nur **einen Stuhl**. 🪑<br>👉 **Drücke lange** auf den Stuhl.","Sadece **bir sandalye** var. 🪑<br>👉 Sandalyeye **uzun bas**.",{exp:{hold:[1,1]},hl:{cells:[[1,1]]}}),
+   S("👏 **Richtig!** Auch Bens Reihe und Spalte streiche ich durch …","👏 **Doğru!** Ben'in satırını ve sütununu da çiziyorum …",{btn:1,auto:[[2,1]]}),
+   S("Schau genau: Nur **ein Feld** ist noch frei! 👀<br>Dort ist **Otto**. 👉 **Tippe auf Otto.**","Dikkatli bak: Sadece **bir kare** boş kaldı! 👀<br>**Otto** orada. 👉 **Otto'ya dokun.**",{exp:{card:"otto"},hl:{cards:["otto"],cells:[[2,2]]}}),
+   S("👉 Jetzt **lange drücken** auf das freie Feld.","👉 Şimdi boş kareye **uzun bas**.",{exp:{hold:[2,2]},hl:{cells:[[2,2]]}}),
+   S("Alle sind da! 🧩<br>❓ **Wer war ALLEIN mit Otto im selben Raum?**<br>Otto ist im **Wohnzimmer**. Wer ist noch im Wohnzimmer?","Herkes yerinde! 🧩<br>❓ **Otto ile aynı odada YALNIZ kim vardı?**<br>Otto **oturma odasında**. Oturma odasında başka kim var?",{choose:1,hl:{rooms:["W"]}}),
+   S("🏆 **Richtig! Ben war es!**<br>Er war allein mit Otto im Wohnzimmer.<br>Das war schon dein **erster Fall**! 🎉","🏆 **Doğru! Ben yaptı!**<br>Otto ile oturma odasında yalnızdı.<br>Bu senin **ilk vakan**dı! 🎉",{btn:T("Weiter zu Lektion 2 ➜","2. Derse geç ➜"),next:1})],
+ [ S("**Lektion 2** 🎓<br>Jetzt **4 Personen** und **3 Räume**. Gleiche Regeln – du schaffst das! 💪","**2. Ders** 🎓<br>Şimdi **4 kişi** ve **3 oda**. Kurallar aynı – başaracaksın! 💪",{btn:1,hl:{rooms:1}}),
+   S("Tipp: Fang mit dem **leichtesten Hinweis** an.<br>David: „Er lag auf dem **Teppich**.“ Es gibt nur **einen** Teppich!<br>👉 **Tippe auf David.**","İpucu: **En kolay ipucuyla** başla.<br>David: “**Halının** üstündeydi.” Sadece **bir** halı var!<br>👉 **David'e dokun.**",{exp:{card:"david"},hl:{cards:["david"]}}),
+   S("👉 **Lange drücken** auf den Teppich.","👉 Halıya **uzun bas**.",{exp:{hold:[3,1]},hl:{cells:[[3,1]]}}),
+   S("Jetzt streichen! 👉 **2× schnell tippen** auf das leuchtende Feld.","Şimdi çiziyoruz! 👉 Parlayan kareye **2 kere hızlı** dokun.",{exp:{dbl:[3,0]},hl:{cells:[[3,0]]}}),
+   S("Gut! Den Rest von Davids Reihe und Spalte mache ich ✨","Güzel! David'in satırının ve sütununun gerisini ben yapıyorum ✨",{btn:1,auto:[[3,2],[0,1],[1,1]]}),
+   S("Emma: „Sie saß auf einem **Stuhl**.“<br>Es gibt **2 Stühle** 🤔 – aber einer hat schon ein **✕**!<br>👉 **Tippe auf Emma.**","Emma: “Bir **sandalyede** oturuyordu.”<br>**2 sandalye** var 🤔 – ama birinde zaten **✕** var!<br>👉 **Emma'ya dokun.**",{exp:{card:"emma"},hl:{cards:["emma"],cells:[[1,0],[3,0]]}}),
+   S("Also bleibt nur **ein Stuhl**. 👉 **Lange drücken!**","Yani geriye **bir sandalye** kalıyor. 👉 **Uzun bas!**",{exp:{hold:[1,0]},hl:{cells:[[1,0]]}}),
+   S("🎉 Klasse! Ich streiche wieder für dich ✨","🎉 Harika! Yine senin için çiziyorum ✨",{btn:1,auto:[[1,2],[1,3],[0,0],[2,0]]}),
+   S("Clara: „Sie war im **Bad**.“<br>Im Bad: eine Pflanze 🪴, zwei ✕ … nur **ein Feld** ist frei!<br>👉 **Tippe auf Clara.**","Clara: “**Banyodaydı**.”<br>Banyoda: bir bitki 🪴, iki ✕ … sadece **bir kare** boş!<br>👉 **Clara'ya dokun.**",{exp:{card:"clara"},hl:{cards:["clara"],rooms:["B"]}}),
+   S("Neu: Wenn du **nicht ganz sicher** bist, **tippe 1×**.<br>Dann kommt ein **kleiner Buchstabe** in die Ecke – nur eine Vermutung. ✏️<br>👉 **Tippe 1× auf das Feld.**","Yeni: **Tam emin değilsen 1 kere dokun**.<br>Köşeye **küçük bir harf** gelir – sadece bir tahmin. ✏️<br>👉 Kareye **1 kere dokun**.",{exp:{tap:[0,3]},hl:{cells:[[0,3]]}}),
+   S("Siehst du das kleine **C**? 😊<br>Jetzt sind wir **sicher** → 👉 **lange drücken!**","Küçük **C**'yi görüyor musun? 😊<br>Şimdi **eminiz** → 👉 **uzun bas!**",{exp:{hold:[0,3]},hl:{cells:[[0,3]]}}),
+   S("Ich streiche noch Claras Reihe und Spalte ✨","Clara'nın satırını ve sütununu da çiziyorum ✨",{btn:1,auto:[[2,3]]}),
+   S("Nur noch **ein Feld** ist frei! 👀<br>👉 **Tippe auf Paul**, dann **lange drücken** auf das freie Feld.","Sadece **bir kare** boş kaldı! 👀<br>👉 **Paul'a dokun**, sonra boş kareye **uzun bas**.",{exp:{card:"paul"},hl:{cards:["paul"],cells:[[2,2]]}}),
+   S("👉 **Lange drücken** auf das freie Feld.","👉 Boş kareye **uzun bas**.",{exp:{hold:[2,2]},hl:{cells:[[2,2]]}}),
+   S("❓ **Wer war ALLEIN mit Paul im selben Raum?**<br>Paul ist im **Wohnzimmer** (grün).","❓ **Paul ile aynı odada YALNIZ kim vardı?**<br>Paul **oturma odasında** (yeşil).",{choose:1,hl:{rooms:["W"]}}),
+   S("🏆 **Richtig! David war es!**<br>Du bist jetzt ein echter **Detektiv**! 🕵️","🏆 **Doğru! David yaptı!**<br>Artık gerçek bir **dedektifsin**! 🕵️",{btn:1}),
+   S("So spielst du im **echten Spiel**:","**Gerçek oyunda** böyle oynarsın:",{fin:1})]
+];
+let li=0,si=0,st=null,root=null,holdT=null,ringA=null,tapT=null,tapK=null;
+function reset(){st={pos:{},x:{},n:{},sel:null};}
+const md=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function objSVG(o){return o.t==="bed"?bedSVG(1,1,"#9ab8e8"):o.t==="chair"?chairSVG():SVG[o.t];}
+function css(){if(document.getElementById("lnCss"))return;const s=document.createElement("style");s.id="lnCss";s.textContent=`
+#learn{position:fixed;inset:0;z-index:9000;background:radial-gradient(120% 70% at 50% 0%,#2a1f4e,#120b22 70%);color:#f4efff;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-family:"Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#learn .lnTop{width:100%;max-width:520px;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 6px}
+#learn .lnTop b{flex:1;font-size:19px;color:#ffe14d}
+#learn .lnX{width:40px;height:40px;border-radius:12px;background:#271d4a;border:1.5px solid #3d2f72;color:#f4efff;font-size:20px}
+#learn .lnDots{display:flex;gap:4px;padding:0 14px 6px;max-width:520px;width:100%}
+#learn .lnDots i{flex:1;height:5px;border-radius:3px;background:#3d2f72}#learn .lnDots i.on{background:#ffe14d}
+#learn .lnB{position:relative;display:grid;border:4px solid #1a1430;border-radius:8px;margin-top:30px;box-shadow:0 0 0 3px #ffe14d55}
+#learn .lnC{position:relative;border:1px solid #0003;touch-action:manipulation}
+#learn .lnC .o{position:absolute;inset:6%;pointer-events:none}#learn .lnC .o svg{width:100%;height:100%;display:block}
+#learn .lnC .pp{position:absolute;inset:8%;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 2px 8px #0008;pointer-events:none;animation:lnPop .4s}
+#learn .lnC .pp svg{width:100%;height:100%;display:block}
+#learn .lnC .xx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e8203a;font-size:56%;font-weight:900;pointer-events:none;animation:lnPop .3s}
+#learn .lnC .nt{position:absolute;left:4px;top:2px;font-weight:800;font-size:18px;color:#2a1a5a;pointer-events:none;animation:lnPop .3s}
+#learn .lnC.glow::after{content:"";position:absolute;inset:-3px;border:5px solid #ffe14d;border-radius:8px;background:#ffe14d40;box-shadow:0 0 22px 4px #ffe14d,inset 0 0 18px #ffe14d;animation:lnGlow 1s infinite;pointer-events:none;z-index:3}
+#learn .fing{position:absolute;left:50%;top:-34px;font-size:34px;transform:translateX(-50%);z-index:8;pointer-events:none;animation:lnBounce .8s infinite;filter:drop-shadow(0 2px 3px #000a)}
+#learn .lnC.bad::after{content:"🚫";position:absolute;right:2px;top:0;font-size:22px;pointer-events:none;z-index:3}
+#learn .lnC.badG::before{content:"";position:absolute;inset:0;background:#e8203a44;pointer-events:none;z-index:2}
+#learn .lnC.dim{filter:brightness(.55)}
+#learn .band{position:absolute;background:#ffe14d33;border:3px solid #ffe14d;border-radius:6px;pointer-events:none;z-index:4;animation:lnPulse 1.2s infinite}
+#learn .rlab{position:absolute;padding:1px 8px;border-radius:12px;background:#fff;color:#1a1430;font:700 12px "Zilla Slab",Georgia,serif;border:2px solid #1a1430;pointer-events:none;z-index:5;white-space:nowrap;transform:translateY(-50%)}
+#learn .ring{position:absolute;inset:-6px;pointer-events:none;z-index:6}
+#learn .lnCards{display:flex;gap:6px;margin-top:34px;max-width:520px;width:100%;padding:0 10px;justify-content:center}
+#learn .lnCard{flex:1;max-width:120px;background:#1d1538;border:2px solid #3d2f72;border-radius:12px;padding:5px 4px;text-align:center;color:#f4efff;position:relative}
+#learn .lnCard .av{width:44px;height:44px;border-radius:50%;overflow:hidden;margin:0 auto;border:2px solid #fff}
+#learn .lnCard .av svg{width:100%;height:100%;display:block}
+#learn .lnCard .nm{font-weight:800;font-size:15px;line-height:1.1;margin-top:2px}
+#learn .lnCard .cl{font-size:11px;line-height:1.2;opacity:.85}
+#learn .lnCard.sel{border-color:#3ef07a;background:#1f3a2a;box-shadow:0 0 14px #3ef07a88}
+#learn .lnCard.glow{border-color:#ffe14d;border-width:3px;background:#3a2f10;box-shadow:0 0 18px #ffe14d;animation:lnCardG 1s infinite}#learn .lnCard.glow::before{content:"👇";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:28px;animation:lnBounce .8s infinite}
+#learn .lnCard.done{opacity:.55}#learn .lnCard.vic .nm::after{content:" 💀"}
+#learn .lnBub{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;justify-content:center}
+#learn .lnBubI{max-width:520px;width:100%;background:#fffaf0;color:#1a1430;border-radius:20px;padding:14px 14px 12px 78px;position:relative;box-shadow:0 -4px 30px #0009;font-size:19px;line-height:1.35;min-height:100px}
+#learn .lnBubI .owl{position:absolute;left:6px;top:-30px;width:70px;height:70px;filter:drop-shadow(0 3px 4px #0006)}
+#learn .lnBubI b{color:#7a2ad0}
+#learn .lnBubI.shake{animation:lnShake .45s}
+#learn .lnBtn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;background:#3ef07a;color:#0a2a14;font:800 19px "Baloo 2",system-ui;border:0;box-shadow:0 4px 0 #1a9a48}
+#learn .lnBtn.sec{background:#e8e4f0;color:#1a1430;box-shadow:0 4px 0 #b8b0c8}
+#learn .lnNudge{margin-top:8px;padding:8px 10px;border-radius:12px;background:#ffe1e6;color:#a01030;font-size:16px;font-weight:700}
+#learn .lnCh{display:flex;gap:8px;margin-top:10px}
+#learn .lnCh button{flex:1;padding:8px 4px;border-radius:14px;border:3px solid #3d2f72;background:#f4efff;font:800 16px "Baloo 2";color:#1a1430;display:flex;flex-direction:column;align-items:center;gap:2px}
+#learn .lnCh button .av{width:46px;height:46px;border-radius:50%;overflow:hidden}#learn .lnCh button .av svg{width:100%;height:100%}
+#learn .lnFin{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:8px;font-size:16px}
+#learn .lnFin .k{font-size:22px;background:#efe8ff;border-radius:10px;padding:2px 8px;text-align:center}
+@keyframes lnPulse{50%{opacity:.45}}@keyframes lnCardG{50%{box-shadow:0 0 4px #ffe14d}}@keyframes lnGlow{50%{opacity:.6;transform:scale(1.04)}}@keyframes lnBounce{50%{transform:translateX(-50%) translateY(10px)}}
+#learn.fin .lnB,#learn.fin .lnCards{display:none}#learn.fin .lnBub{top:70px;align-items:flex-start}@keyframes lnPop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes lnShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.lnHome{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 4px;padding:12px 14px;border-radius:18px;border:2px solid #ffe14d;background:linear-gradient(135deg,#3a2a6a,#241a48);color:#f4efff;text-align:left;box-shadow:0 0 18px #ffe14d44}
+.lnHome .ow{width:54px;height:54px;flex:none}.lnHome b{display:block;font-size:18px;color:#ffe14d}.lnHome span{font-size:14px;opacity:.9;line-height:1.25;display:block}
+`;document.head.appendChild(s);}
+function L0(){return LESSONS[li];}
+function step(){return STEPS[li][si];}
+function cellEl(r,c){return root.querySelector(`.lnC[data-r="${r}"][data-c="${c}"]`);}
+function open(n){css();li=n||0;si=0;reset();if(root)root.remove();root=document.createElement("div");root.id="learn";document.body.appendChild(root);lockScroll&&lockScroll(true);draw();}
+function close(){if(root){root.remove();root=null;}try{lockScroll(false);}catch(e){}if(typeof renderHome==="function"&&!$("home").classList.contains("hidden"))renderHome();}
+function draw(nudge){const Ls=L0(),s=step(),hl=s.hl||{},N=Ls.size,cs=Math.min(Ls.cs,Math.floor((Math.min(innerWidth,520)-40)/N));
+  let h=`<div class="lnTop"><b>🎓 ${T("Lernmodus","Öğrenme modu")} · ${T("Lektion","Ders")} ${li+1}/2</b><button class="lnX" id="lnX">✕</button></div><div class="lnDots">${STEPS[li].map((_,i)=>`<i class="${i<=si?"on":""}"></i>`).join("")}</div>`;
+  h+=`<div class="lnB" id="lnB" style="grid-template-columns:repeat(${N},${cs}px);grid-template-rows:repeat(${N},${cs}px)">`;
+  const hlCells=(hl.cells||[]).map(a=>a.join(","));const roomHL=hl.rooms===1?null:hl.rooms;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const k=Ls.rooms[r][c],rm=Ls.rn[k],o=Ls.objs.find(o=>o.r===r&&o.c===c),who=Object.keys(st.pos).find(id=>st.pos[id][0]===r&&st.pos[id][1]===c),key=r+","+c;
+    const bt=r===0||Ls.rooms[r-1][c]!==k,bb=r===N-1||Ls.rooms[r+1][c]!==k,bl=c===0||Ls.rooms[r][c-1]!==k,br=c===N-1||Ls.rooms[r][c+1]!==k;
+    let cls="lnC"+(hlCells.includes(key)?(hl.bad?" bad badG":" glow"):"")+(roomHL&&!roomHL.includes(k)?" dim":"");
+    h+=`<div class="${cls}" data-r="${r}" data-c="${c}" style="background:${rm.a};border-top:${bt?4:1}px solid ${bt?"#1a1430":"#0002"};border-bottom:${bb?4:1}px solid ${bb?"#1a1430":"#0002"};border-left:${bl?4:1}px solid ${bl?"#1a1430":"#0002"};border-right:${br?4:1}px solid ${br?"#1a1430":"#0002"}">`+
+      (o?`<div class="o">${objSVG(o)}</div>`:"")+(who?`<div class="pp">${avatar(Ls.people.find(p=>p.id===who))}</div>`:"")+(st.x[key]?`<div class="xx" style="font-size:${cs*.6}px">✕</div>`:"")+(st.n[key]?`<div class="nt">${st.n[key][0][0].toUpperCase()}</div>`:"")+(hlCells.includes(key)&&!hl.bad&&s.exp&&!s.exp.card?`<div class="fing">👇</div>`:"")+`</div>`;}
+  // Raum-Etiketten
+  Object.keys(Ls.rn).forEach(k=>{let best=null;for(let r=N-1;r>=0&&!best;r--)for(let c=0;c<N;c++)if(Ls.rooms[r][c]===k){best=[r,c];break;}
+    if(best)h+=`<div class="rlab" style="left:${best[1]*cs+6}px;top:${(best[0]+1)*cs-4}px">${T(Ls.rn[k].de,Ls.rn[k].tr)}</div>`;});
+  (hl.rows||[]).forEach((r,i)=>h+=`<div class="band" style="left:-2px;top:${r*cs-2}px;width:${N*cs+4}px;height:${cs+4}px;animation-delay:${i*.25}s"></div>`);
+  (hl.cols||[]).forEach((c,i)=>h+=`<div class="band" style="top:-2px;left:${c*cs-2}px;height:${N*cs+4}px;width:${cs+4}px;animation-delay:${i*.25}s"></div>`);
+  h+=`</div><div class="lnCards">${Ls.people.map(p=>`<button class="lnCard${p.victim?" vic":""}${st.sel===p.id?" sel":""}${(hl.cards||[]).includes(p.id)?" glow":""}${st.pos[p.id]?" done":""}" data-p="${p.id}"><div class="av">${avatar(p)}</div><div class="nm">${p.name}</div><div class="cl">${md(T(p.de,p.tr))}</div></button>`).join("")}</div>`;
+  let b=md(T(s.de,s.tr));
+  if(s.btn)b+=`<button class="lnBtn" id="lnNext">${typeof s.btn==="string"?s.btn:T("Weiter ➜","Devam ➜")}</button>`;
+  if(s.choose)b+=`<div class="lnCh">${Ls.people.filter(p=>!p.victim).map(p=>`<button data-m="${p.id}"><div class="av">${avatar(p)}</div>${p.name}</button>`).join("")}</div>`;
+  if(s.fin)b+=`<div class="lnFin"><span class="k">👆</span><span>${T("<b>1× tippen</b> = kleine Vermutung (Buchstabe in der Ecke)","<b>1 kere dokun</b> = küçük tahmin (köşede harf)")}</span><span class="k">👆👆</span><span>${T("<b>2× tippen</b> = ✕ (hier ist niemand)","<b>2 kere dokun</b> = ✕ (burada kimse yok)")}</span><span class="k">✋</span><span>${T("<b>Lange drücken</b> = Person sicher setzen","<b>Uzun bas</b> = kişiyi kesin yerleştir")}</span><span class="k">🧑</span><span>${T("Vorher unten die <b>Person antippen</b>","Önce aşağıdan <b>kişiye dokun</b>")}</span><span class="k">✅</span><span>${T("Alle gesetzt? <b>Prüfen</b> drücken und den Täter wählen","Herkes yerinde mi? <b>Kontrol</b>'e bas ve katili seç")}</span><span class="k">💡</span><span>${T("Nicht weiter? <b>Tipp</b> drücken!","Takıldın mı? <b>İpucu</b>'na bas!")}</span></div><button class="lnBtn" id="lnGo">🔎 ${T("Jetzt Fall 1 spielen","Şimdi 1. vakayı oyna")}</button><button class="lnBtn sec" id="lnEnd">${T("Fertig","Bitti")}</button>`;
+  if(nudge)b+=`<div class="lnNudge">${nudge}</div>`;
+  h+=`<div class="lnBub"><div class="lnBubI${nudge?" shake":""}"><div class="owl">${OWL}</div>${b}</div></div>`;
+  root.innerHTML=h;root.classList.toggle("fin",!!s.fin);
+  // Platz für die Sprechblase lassen
+  bind();
+  const bub=root.querySelector(".lnBubI"),bd=root.querySelector("#lnB"),cards=root.querySelector(".lnCards");
+  requestAnimationFrame(()=>{const free=innerHeight-bub.offsetHeight-24-bd.getBoundingClientRect().top-cards.offsetHeight-16;if(free<N*cs){const nc=Math.max(44,Math.floor(free/N));bd.style.gridTemplateColumns=`repeat(${N},${nc}px)`;bd.style.gridTemplateRows=`repeat(${N},${nc}px)`;
+    bd.querySelectorAll(".rlab,.band").forEach(e=>e.remove());}});
+}
+function nudge(m){draw(m);if(navigator.vibrate)navigator.vibrate([40,40,40]);}
+function good(){if(navigator.vibrate)navigator.vibrate(30);si++;draw();runAuto();}
+function runAuto(){const s=step();if(!s.auto)return;let i=0;const go=()=>{if(!root||i>=s.auto.length)return;const [r,c]=s.auto[i++];st.x[r+","+c]=1;draw();setTimeout(go,260);};setTimeout(go,350);}
+function bind(){
+  root.querySelector("#lnX").onclick=()=>{if(confirm(T("Lernmodus beenden?","Öğrenme modundan çıkılsın mı?")))close();};
+  const nx=root.querySelector("#lnNext");if(nx)nx.onclick=()=>{const s=step();if(s.next){li=1;si=0;reset();draw();return;}si++;draw();runAuto();};
+  const go=root.querySelector("#lnGo");if(go)go.onclick=()=>{try{localStorage.setItem("mk_learn_done","1");}catch(e){}close();openLevel("b1-01");};
+  const en=root.querySelector("#lnEnd");if(en)en.onclick=()=>{try{localStorage.setItem("mk_learn_done","1");}catch(e){}close();};
+  root.querySelectorAll(".lnCh button").forEach(b=>b.onclick=()=>{if(b.dataset.m===L0().murderer)good();else{const p=L0().people.find(p=>p.id===b.dataset.m);const v=L0().people.find(p=>p.victim);
+    nudge(T(`Nicht ganz! ${p.name} ist in einem <b>anderen Raum</b> als ${v.name}. Schau, wer im gleichen Raum ist 👀`,`Tam değil! ${p.name}, ${v.name} ile <b>başka bir odada</b>. Aynı odada kim var, bak 👀`));}});
+  root.querySelectorAll(".lnCard").forEach(b=>b.onclick=()=>{const e=step().exp||{};const id=b.dataset.p;
+    if(e.card){if(id===e.card){st.sel=id;good();}else nudge(T(`Fast! Tippe auf <b>${L0().people.find(p=>p.id===e.card).name}</b> – die Karte leuchtet gelb ✨`,`Neredeyse! <b>${L0().people.find(p=>p.id===e.card).name}</b>'ya dokun – kart sarı parlıyor ✨`));return;}
+    if(e.hold||e.dbl||e.tap)nudge(T("Jetzt bitte auf das <b>leuchtende Feld</b> im Plan oben 👆","Şimdi lütfen yukarıdaki plandaki <b>parlayan kareye</b> 👆"));else nudge(T("Lies zuerst den Text und drücke dann <b>Weiter</b> 😊","Önce yazıyı oku, sonra <b>Devam</b>'a bas 😊"));});
+  root.querySelectorAll(".lnC").forEach(el=>{const r=+el.dataset.r,c=+el.dataset.c;let down=0,moved=false,sx=0,sy=0,held=false;
+    el.onpointerdown=ev=>{ev.preventDefault();down=Date.now();held=false;moved=false;sx=ev.clientX;sy=ev.clientY;
+      const e=step().exp||{};if(e.hold&&e.hold[0]===r&&e.hold[1]===c&&st.sel){ringA=document.createElement("div");ringA.className="ring";ringA.innerHTML=`<svg viewBox="0 0 100 100" style="width:100%;height:100%"><circle cx="50" cy="50" r="44" fill="none" stroke="#3ef07a" stroke-width="8" stroke-dasharray="276.5" stroke-dashoffset="276.5" stroke-linecap="round" transform="rotate(-90 50 50)"><animate attributeName="stroke-dashoffset" from="276.5" to="0" dur=".55s" fill="freeze"/></circle></svg>`;el.appendChild(ringA);}
+      holdT=setTimeout(()=>{held=true;onHold(r,c);},550);};
+    el.onpointermove=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>14){moved=true;clearTimeout(holdT);if(ringA){ringA.remove();ringA=null;}}};
+    const up=()=>{clearTimeout(holdT);if(ringA){ringA.remove();ringA=null;}if(!down||held||moved){down=0;return;}down=0;onTap(r,c);};
+    el.onpointerup=up;el.onpointercancel=()=>{clearTimeout(holdT);down=0;if(ringA){ringA.remove();ringA=null;}};
+    el.oncontextmenu=e=>e.preventDefault();});
+}
+function want(){return step().exp||{};}
+function onHold(r,c){const e=want();
+  if(e.hold){if(!st.sel){nudge(T("Tippe zuerst unten auf die <b>Person</b> 🧑","Önce aşağıda <b>kişiye</b> dokun 🧑"));return;}
+    if(e.hold[0]===r&&e.hold[1]===c){st.pos[st.sel]=[r,c];delete st.n[r+","+c];st.sel=null;good();}
+    else nudge(T("Nicht dieses Feld 🙂 Drücke lange auf das <b>gelb leuchtende</b> Feld.","Bu kare değil 🙂 <b>Sarı parlayan</b> kareye uzun bas."));return;}
+  if(e.dbl)nudge(T("Nicht lange drücken – hier <b>2× schnell tippen</b>: tipp-tipp! 👆👆","Uzun basma – burada <b>2 kere hızlı dokun</b>: tık-tık! 👆👆"));
+  else if(e.tap)nudge(T("Nur <b>1× kurz tippen</b> 👆","Sadece <b>1 kere kısa dokun</b> 👆"));
+  else if(e.card)nudge(T("Tippe zuerst unten auf die <b>leuchtende Person</b> 🧑","Önce aşağıda <b>parlayan kişiye</b> dokun 🧑"));
+}
+function onTap(r,c){const e=want(),k=r+","+c;
+  if(e.dbl&&e.dbl[0]===r&&e.dbl[1]===c){if(tapT&&tapK===k){clearTimeout(tapT);tapT=null;st.x[k]=1;good();return;}
+    tapK=k;tapT=setTimeout(()=>{tapT=null;nudge(T("Das war 1×. Bitte <b>2× ganz schnell</b> hintereinander tippen: <b>tipp-tipp!</b> 👆👆","Bu 1 kereydi. Lütfen <b>2 kere çok hızlı</b> art arda dokun: <b>tık-tık!</b> 👆👆"));},420);return;}
+  if(e.tap&&e.tap[0]===r&&e.tap[1]===c){st.n[k]=[ "clara" ];good();return;}
+  if(e.hold&&e.hold[0]===r&&e.hold[1]===c){nudge(T("Fast! Nicht nur tippen – <b>Finger lange draufhalten</b>, bis der grüne Kreis voll ist ⏳","Neredeyse! Sadece dokunma – yeşil daire dolana kadar <b>parmağını basılı tut</b> ⏳"));return;}
+  if(e.hold||e.dbl||e.tap){nudge(T("Das ist das falsche Feld 🙂 Nimm das <b>gelb leuchtende</b>.","Yanlış kare 🙂 <b>Sarı parlayan</b> kareyi seç."));return;}
+  if(e.card){nudge(T("Tippe zuerst unten auf die <b>leuchtende Person</b> 🧑","Önce aşağıda <b>parlayan kişiye</b> dokun 🧑"));return;}
+  if(step().btn)nudge(T("Super neugierig! 😄 Drücke unten auf <b>Weiter</b>.","Çok meraklısın! 😄 Aşağıda <b>Devam</b>'a bas."));
+}
+window.openLearn=open;
+// Startseite: großer Knopf
+function homeBtn(){const h=$("home");if(!h)return;let b=$("learnBtn");if(!b){b=document.createElement("button");b.id="learnBtn";b.className="lnHome";const st=h.querySelector(".stats");h.insertBefore(b,st);b.onclick=()=>open(0);}css();
+  const done=localStorage.getItem("mk_learn_done")==="1";
+  b.innerHTML=`<span class="ow">${OWL}</span><span><b>🎓 ${done?T("Lernmodus wiederholen","Öğrenme modunu tekrarla"):T("Neu hier? Spiel lernen!","Yeni misin? Oyunu öğren!")}</b><span>${T("Schritt für Schritt, ganz einfach erklärt – in 3 Minuten bist du Detektiv.","Adım adım, çok kolay anlatım – 3 dakikada dedektif olursun.")}</span></span>`;}
+const _rh=renderHome;renderHome=function(){_rh.apply(this,arguments);try{homeBtn();}catch(e){}};
+try{homeBtn();}catch(e){}
+})();
+
 </script>
 </body>
 </html>
