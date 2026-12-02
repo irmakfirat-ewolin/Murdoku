@@ -440,7 +440,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 12:00</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 12:10</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -7043,11 +7043,11 @@ const LEVELS=[
       "Das lokalisiert **H** auf dem letzten Teppichfeld. Das lokalisiert **B**, dann **E** auf dem letzten Stuhl. Das einzige verfügbare Feld in S6 ist im Empfang; **A**, in einem Raum mit Fernseher, muss dort sein.",
       "Das lokalisiert **D** und **O**. Berta ist die Mörderin!"],
   tr:["Halıda sadece **H**, sandalyede sadece **E** olabilir.",
-      "**B** Z1'de ama sandalyede değil ve koridorda değil (orada **F** ve **C** yalnız); bu yüzden mutfakta. Z1'deki diğer kareleri ele.",
+      "**B** 1. satırda ama sandalyede değil ve koridorda değil (orada **F** ve **C** yalnız); bu yüzden mutfakta. 1. satırdaki diğer kareleri ele.",
       "**F** ve **C** koridorda sandalyede ya da halıda değil. Bu, **F**'yi koridorda bitkinin yanındaki kalan tek karede bulur.",
-      "Boş oda olmadığı için asansörde Z5'te biri var. Bu, **G**'yi (sandalyede değil) ortak salonda bulur.",
-      "S8'de tek bir kare var; bu, **C**'yi bulur. Koridorun geri kalanı boş.",
-      "Bu, **H**'yi son halı karesinde bulur. Bu, **B**'yi, sonra **E**'yi son sandalyede bulur. S6'daki tek uygun kare resepsiyonda; televizyonlu bir odadaki **A** orada olmalı.",
+      "Boş oda olmadığı için asansörde 5. satırda biri var. Bu, **G**'yi (sandalyede değil) ortak salonda bulur.",
+      "8. sütunda tek bir kare var; bu, **C**'yi bulur. Koridorun geri kalanı boş.",
+      "Bu, **H**'yi son halı karesinde bulur. Bu, **B**'yi, sonra **E**'yi son sandalyede bulur. 6. sütundaki tek uygun kare resepsiyonda; televizyonlu bir odadaki **A** orada olmalı.",
       "Bu, **D**'yi ve **O**'yu bulur. Katil Berta!"]
  },
  murderer:"berta"
@@ -7121,10 +7121,10 @@ const LEVELS=[
       "Da **D** in S8 war, gibt es nur einen verfügbaren Stuhl für **F**, in Z7 S2. Wir können den anderen Stuhl ausschließen.",
       "Das lokalisiert **D** und **E**, dann **G**, dann das Opfer. Aubrey ist die Mörderin!"],
   tr:["**B** ve **C** sokakta.",
-      "**G** Z6'da, **C** Z5'te olmalı.",
-      "Bu, **C**'yi S1'de, sonra **B**'yi S4'te bulur.",
+      "**G** 6. satırda, **C** 5. satırda olmalı.",
+      "Bu, **C**'yi 1. sütunda, sonra **B**'yi 4. sütunda bulur.",
       "Bu, **A**'yı bulur (**F**'nin ipucuna göre sandalyede değildi).",
-      "**D** S8'de olduğu için **F**'ye tek bir uygun sandalye kalıyor: Z7 S2. Diğer sandalyeyi eleyebiliriz.",
+      "**D** 8. sütunda olduğu için **F**'ye tek bir uygun sandalye kalıyor: 7. satır 2. sütun. Diğer sandalyeyi eleyebiliriz.",
       "Bu, **D**'yi ve **E**'yi, sonra **G**'yi, sonra kurbanı bulur. Katil Aubrey!"]
  },
  murderer:"aubrey"
@@ -7184,12 +7184,12 @@ const LEVELS=[
       "Das lokalisiert **F** auf dem letzten Stuhl.",
       "Das lokalisiert **E** vor dem verbleibenden Fenster.",
       "Das lokalisiert **C** im letzten Feld in S3, dann **H** in Z8 S8, dann **A** und **B**, dann **O** in Z3 S6. Elia ist der Mörder!"],
-  tr:["**A** misafir odasındaki yatakta olmalı. Z5'in geri kalanını ele.",
+  tr:["**A** misafir odasındaki yatakta olmalı. 5. satırın geri kalanını ele.",
       "Genel ipucuna göre yatakta sadece bir kişi var. Yatak odasındaki yatağı ele.",
-      "**G** dinlenme odasında başka biriyle; kuzeydoğu ve güneybatı köşelerinde olmalılar. Z4, Z6, S4 ve S5'in geri kalanını ele. **D**'nin yanında olabileceği tek bitki artık dinlenme odasındaki (**C** yemek odasında yalnız); bu, **D**'yi ve **G**'yi bulur.",
+      "**G** dinlenme odasında başka biriyle; kuzeydoğu ve güneybatı köşelerinde olmalılar. 4. satır, 6. satır, 4. sütun ve 5. sütunun geri kalanını ele. **D**'nin yanında olabileceği tek bitki artık dinlenme odasındaki (**C** yemek odasında yalnız); bu, **D**'yi ve **G**'yi bulur.",
       "Bu, **F**'yi son sandalyede bulur.",
       "Bu, **E**'yi kalan pencerenin önünde bulur.",
-      "Bu, **C**'yi S3'teki son karede, sonra **H**'yi Z8 S8'de, sonra **A** ve **B**'yi, sonra **O**'yu Z3 S6'da bulur. Katil Elia!"]
+      "Bu, **C**'yi 3. sütundaki son karede, sonra **H**'yi 8. satır 8. sütunda, sonra **A** ve **B**'yi, sonra **O**'yu 3. satır 6. sütunda bulur. Katil Elia!"]
  },
  murderer:"elia"
 },
@@ -7264,10 +7264,10 @@ const LEVELS=[
       "**G**, der auch nicht auf einem Stuhl ist, kann nur in Z1 sein, was bedeutet, dass **C** in Z8 ist.",
       "Das lokalisiert **B** in Z9 S2, was **G** lokalisiert, dann **C**, dann **O**. Gemma ist die Mörderin!"],
   tr:["**A** sadece dans salonunda olabilir ve orada **D**, **F** ve **H** ile birlikte olmalı, çünkü **C** ve **G** sandalyeli odalarda.",
-      "**C**'nin ipucuna göre sandalyede olmayan **E**, sadece yemek odasında, Z5 S8'de olabilir.",
-      "Halıdaki tek kişi **H** olduğu için **F** sadece Z4'teki pencerenin önünde olabilir. Bu, **D**'yi dans salonunda bitkinin yanındaki (ve halıda olmayan) son karede, sonra **A**'yı, sonra **H**'yi bulur.",
-      "Sandalyede olmayan **G** sadece Z1'de olabilir; bu da **C**'nin Z8'de olduğu anlamına gelir.",
-      "Bu, **B**'yi Z9 S2'de bulur; bu da **G**'yi, sonra **C**'yi, sonra **O**'yu bulur. Katil Gemma!"]
+      "**C**'nin ipucuna göre sandalyede olmayan **E**, sadece yemek odasında, 5. satır 8. sütunda olabilir.",
+      "Halıdaki tek kişi **H** olduğu için **F** sadece 4. satırdaki pencerenin önünde olabilir. Bu, **D**'yi dans salonunda bitkinin yanındaki (ve halıda olmayan) son karede, sonra **A**'yı, sonra **H**'yi bulur.",
+      "Sandalyede olmayan **G** sadece 1. satırda olabilir; bu da **C**'nin 8. satırda olduğu anlamına gelir.",
+      "Bu, **B**'yi 9. satır 2. sütunda bulur; bu da **G**'yi, sonra **C**'yi, sonra **O**'yu bulur. Katil Gemma!"]
  },
  murderer:"gemma"
 },
@@ -7349,11 +7349,11 @@ const LEVELS=[
       "**G** ist nicht im Gästezimmer (da **E** in S3 ist) und muss im Arbeitszimmer sein, in Z6 S5. Das blockiert Z7 S6, was **E** im letzten Feld in Z7 lokalisiert.",
       "Das lokalisiert **O**. Felicity ist die Mörderin!"],
   tr:["**H** oturma odasında (**B**'nin ipucuna göre) ve tam iki satır yukarısında ve bir sütun solunda bir kadın var. Bu sadece **A** olabilir.",
-      "**A**, Z3 S8'de ya da Z4 S7'de olabilir; ama **D** Z4'te olduğu için bu, **A**'yı ve **H**'yi bulur. Raf yanındaki diğer bütün kareleri ele.",
-      "Z1 S4'te biri olmalı; bu sadece **B** olabilir.",
-      "Z6 S5'te biri olmalı (**G** ya da **O**). Bu, **C**'yi ve **D**'yi yemek odasında bulur.",
+      "**A**, 3. satır 8. sütunda ya da 4. satır 7. sütunda olabilir; ama **D** 4. satırda olduğu için bu, **A**'yı ve **H**'yi bulur. Raf yanındaki diğer bütün kareleri ele.",
+      "1. satır 4. sütunda biri olmalı; bu sadece **B** olabilir.",
+      "6. satır 5. sütunda biri olmalı (**G** ya da **O**). Bu, **C**'yi ve **D**'yi yemek odasında bulur.",
       "Bu, **F**'yi bir bitkinin yanındaki son karede bulur.",
-      "**G** misafir odasında değil (**E** S3'te olduğu için), çalışma odasında Z6 S5'te olmalı. Bu, Z7 S6'yı kapatır; bu da **E**'yi Z7'deki son karede bulur.",
+      "**G** misafir odasında değil (**E** 3. sütunda olduğu için), çalışma odasında 6. satır 5. sütunda olmalı. Bu, 7. satır 6. sütunu kapatır; bu da **E**'yi 7. satırdaki son karede bulur.",
       "Bu, **O**'yu bulur. Katil Felicity!"]
  },
  murderer:"felicity"
@@ -7411,10 +7411,10 @@ const LEVELS=[
       "**A**, **E** und **F** müssen alle auf Betten sein, und nicht in Z5 (wo **G** ist). **E** ist am weitesten nördlich, dann **A**, dann **F**. Das lokalisiert **E** in Z4 S2, dann **A** und **F**.",
       "Das lokalisiert **G** und setzt **D** auf den Teppich in Z8. **H** muss im Lager sein und kann nur in Z3 S8 sein. Das lokalisiert **D** und **O**. Howard ist der Mörder!"],
   tr:["Yatak mağazası yataklı tek oda; bu yüzden **A** orada ve oradaki herkes bir yatağın üstünde. Yatak olmayan kareleri ele.",
-      "Bu, **C**'yi Z2 S3'te, S3'teki son karede bulur. **C** yalnızdı; ofisteki diğer kareleri ele.",
+      "Bu, **C**'yi 2. satır 3. sütunda, 3. sütundaki son karede bulur. **C** yalnızdı; ofisteki diğer kareleri ele.",
       "Bu, **D**'nin ipucuna göre halıda olamayacak **B**'yi bulur.",
-      "**A**, **E** ve **F** yataklarda olmalı ve Z5'te değil (orada **G** var). En kuzeyde **E**, sonra **A**, sonra **F**. Bu, **E**'yi Z4 S2'de, sonra **A** ve **F**'yi bulur.",
-      "Bu, **G**'yi bulur ve **D**'yi Z8'deki halıya koyar. **H** depoda olmalı ve sadece Z3 S8'de olabilir. Bu, **D**'yi ve **O**'yu bulur. Katil Howard!"]
+      "**A**, **E** ve **F** yataklarda olmalı ve 5. satırda değil (orada **G** var). En kuzeyde **E**, sonra **A**, sonra **F**. Bu, **E**'yi 4. satır 2. sütunda, sonra **A** ve **F**'yi bulur.",
+      "Bu, **G**'yi bulur ve **D**'yi 8. satırdaki halıya koyar. **H** depoda olmalı ve sadece 3. satır 8. sütunda olabilir. Bu, **D**'yi ve **O**'yu bulur. Katil Howard!"]
  },
  murderer:"howard"
 },
@@ -7494,12 +7494,12 @@ const LEVELS=[
       "Das lokalisiert **G** im letzten Auto.",
       "Das lässt ein verfügbares Feld neben einem Regal (Z3 S1). Das lokalisiert **B** im selben Raum, in Z7 S2.",
       "**F** ist nicht neben der Kasse im Laden, also muss sie in der Öllache sein, und **O** ist neben dem Regal. Brent ist der Mörder!"],
-  tr:["**C** iki sandalyeden birinde oturuyordu; Z1 S4'teki kesişen kareyi ele.",
-      "**A** (**G**'nin ipucuna göre pompa alanında değil), tamirhanede ya da otoparkta, oradaki iki arabadan birinin arkasında. Z1 S5 ve Z5 S9'daki kesişen kareleri ele. Bu, **E**'yi bodrumda bulur.",
+  tr:["**C** iki sandalyeden birinde oturuyordu; 1. satır 4. sütundaki kesişen kareyi ele.",
+      "**A** (**G**'nin ipucuna göre pompa alanında değil), tamirhanede ya da otoparkta, oradaki iki arabadan birinin arkasında. 1. satır 5. sütun ve 5. satır 9. sütundaki kesişen kareleri ele. Bu, **E**'yi bodrumda bulur.",
       "Bu, **C**'yi kalan sandalyede, sonra **A**'yı, sonra **D**'yi tamirhanede bulur.",
       "Geriye tek bir uygun yağ lekesi kalıyor ve genel ipucuna göre orada biri olmalı. Bu, **H**'yi otoparkta bulur.",
       "Bu, **G**'yi son arabada bulur.",
-      "Geriye rafın yanında tek bir uygun kare kalıyor (Z3 S1). Bu, **B**'yi aynı odada, Z7 S2'de bulur.",
+      "Geriye rafın yanında tek bir uygun kare kalıyor (3. satır 1. sütun). Bu, **B**'yi aynı odada, 7. satır 2. sütunda bulur.",
       "**F** marketteki kasanın yanında değil; bu yüzden yağ lekesinde olmalı, **O** da rafın yanında. Katil Brent!"]
  },
  murderer:"brent"
@@ -7578,13 +7578,13 @@ const LEVELS=[
       "Das lokalisiert **A** in S6 im letzten verfügbaren Feld, dann **B**.",
       "Das lokalisiert **G** im letzten verfügbaren Feld in S4, dann **F** im letzten verfügbaren Feld in S3.",
       "Das lokalisiert **E** (in derselben diagonalen Linie wie **B**), dann **O**. Efim ist der Mörder!"],
-  tr:["Z1'de birinin olması gerekir; bu ancak **D** olabilir. **A**'nın ipucuna göre halıda olamaz. Yalnız olduğu için seyirci alanının S1 ve S8'deki geri kalanını ele.",
-      "Turnuva salonunda Z2, Z3 ve Z4'ü **C** ve iki erkek doldurur. Turnuva salonunda başka kimse yoktu. Bu, Z5 S8'de birini bulur.",
-      "Turnuva salonunda Z5 boş olduğundan **A**, Z7'deki halıda olamaz; o halde **A** ve **B** birlikte turnuva salonunda olmalı: **A** Z4'te bir halıda, **B** Z2'de bir sandalyede. Diğer halıları ele; bu, **C**'yi Z3'te bulur.",
-      "**F**, **D**'nin doğusunda; o halde **F** Z8'de olmalı.",
-      "Bu, **D**'yi S1'de bulur.",
-      "Bu, **A**'yı S6'daki son boş karede, sonra **B**'yi bulur.",
-      "Bu, **G**'yi S4'teki son boş karede, sonra **F**'yi S3'teki son boş karede bulur.",
+  tr:["1. satırda birinin olması gerekir; bu ancak **D** olabilir. **A**'nın ipucuna göre halıda olamaz. Yalnız olduğu için seyirci alanının 1. sütun ve 8. sütundaki geri kalanını ele.",
+      "Turnuva salonunda 2. satır, 3. satır ve 4. satırı **C** ve iki erkek doldurur. Turnuva salonunda başka kimse yoktu. Bu, 5. satır 8. sütunda birini bulur.",
+      "Turnuva salonunda 5. satır boş olduğundan **A**, 7. satırdaki halıda olamaz; o halde **A** ve **B** birlikte turnuva salonunda olmalı: **A** 4. satırda bir halıda, **B** 2. satırda bir sandalyede. Diğer halıları ele; bu, **C**'yi 3. satırda bulur.",
+      "**F**, **D**'nin doğusunda; o halde **F** 8. satırda olmalı.",
+      "Bu, **D**'yi 1. sütunda bulur.",
+      "Bu, **A**'yı 6. sütundaki son boş karede, sonra **B**'yi bulur.",
+      "Bu, **G**'yi 4. sütundaki son boş karede, sonra **F**'yi 3. sütundaki son boş karede bulur.",
       "Bu, **E**'yi (**B** ile aynı çapraz hatta), sonra **O**'yu bulur. Katil Efim!"]
  },
  murderer:"efim"
@@ -7647,10 +7647,10 @@ const LEVELS=[
       "Das lokalisiert **C**, dann **B**.",
       "Das lokalisiert **H** im letzten Teppichfeld.",
       "Das lokalisiert **D** und **O**. Doris ist die Mörderin!"],
-  tr:["**F**, **E**'nin batısında; **E** de **A**'nın batısında olduğundan **A** S1'de olamaz. O halde Z2'de, S3 ya da S4'te olmalı.",
-      "**G** ve başka biri Tribün (Doğu)'daki televizyonun yanında olsaydı, Z1'de kimse olamazdı. O halde **G**, **A**, **E** ve **F** ile birlikte Tribün (Batı)'da.",
-      "**G** ve **E**, S2 ve S3'te televizyonun yanında olmalı (hangisi nerede olursa olsun). Bu, **A**'yı S4'te bulur ve **F**'yi S1'e koyar; orada yalnızca Z3'te olabilir.",
-      "**E** oturuyor, o halde Z6 S2'de olmalı; bu da **G**'yi bulur.",
+  tr:["**F**, **E**'nin batısında; **E** de **A**'nın batısında olduğundan **A** 1. sütunda olamaz. O halde 2. satırda, 3. sütun ya da 4. sütunda olmalı.",
+      "**G** ve başka biri Tribün (Doğu)'daki televizyonun yanında olsaydı, 1. satırda kimse olamazdı. O halde **G**, **A**, **E** ve **F** ile birlikte Tribün (Batı)'da.",
+      "**G** ve **E**, 2. sütun ve 3. sütunda televizyonun yanında olmalı (hangisi nerede olursa olsun). Bu, **A**'yı 4. sütunda bulur ve **F**'yi 1. sütuna koyar; orada yalnızca 3. satırda olabilir.",
+      "**E** oturuyor, o halde 6. satır 2. sütunda olmalı; bu da **G**'yi bulur.",
       "Bu, **C**'yi, sonra **B**'yi bulur.",
       "Bu, **H**'yi son halı karesinde bulur.",
       "Bu, **D**'yi ve **O**'yu bulur. Katil Doris!"]
@@ -7724,11 +7724,11 @@ const LEVELS=[
       "**H** ist nicht in der Lobby (wo **A** allein ist), also kann sie nur in der Ecke des Speiseraums sein, in Z7 S1.",
       "Das lokalisiert **B** im letzten verfügbaren Teppichfeld.",
       "Das lokalisiert **C** auf dem letzten Stuhl, was **A** in der Lobby lokalisiert, dann das Opfer. Bowei ist der Mörder!"],
-  tr:["**E** S9'daki pencerenin önünde olmalı, ama **C**'nin ipucuna göre sandalyede olamaz. Bu, **E**'yi bulur.",
+  tr:["**E** 9. sütundaki pencerenin önünde olmalı, ama **C**'nin ipucuna göre sandalyede olamaz. Bu, **E**'yi bulur.",
       "**D** ancak koridorda yalnız olabilir (çünkü **A**, **F** ve **G** bitkili diğer odalarda).",
-      "**G** kadınlar tuvaletinde, S8'de. Bu, **D**'yi bulur.",
+      "**G** kadınlar tuvaletinde, 8. sütunda. Bu, **D**'yi bulur.",
       "Bu, sandalyede olmayan **F**'yi, sonra **G**'yi bulur.",
-      "**H** lobide değil (orada **A** yalnız), o halde yalnızca yemek salonunun köşesinde, Z7 S1'de olabilir.",
+      "**H** lobide değil (orada **A** yalnız), o halde yalnızca yemek salonunun köşesinde, 7. satır 1. sütunda olabilir.",
       "Bu, **B**'yi son boş halı karesinde bulur.",
       "Bu, **C**'yi son sandalyede bulur; bu da **A**'yı lobide, sonra kurbanı bulur. Katil Bowei!"]
  },
@@ -7811,12 +7811,12 @@ const LEVELS=[
       "Das lokalisiert **C** im Schlafzimmer. **E** ist nicht bei **H** (der nicht neben einem Tisch ist), also muss **E** im Schlafzimmer mit **C** sein. Das lokalisiert **C** in Z8 S4.",
       "Jemand muss in Z6 S9 sein. Das lokalisiert **A**, dann **B** im letzten Feld in S7.",
       "Das lokalisiert **H** in Z9 S2. Das lokalisiert **F** und **O**. Felipe ist der Mörder!"],
-  tr:["Z1'deki tek boş karede birinin olması gerekir.",
-      "Tüm sandalyeler Z4 S4'te kesişir ve Z4'te Z4 S4 dışındaki her kalan karede bir sandalye var. **B** sandalyedeki tek kişi olduğundan Z4'te olmalı.",
-      "Z4'teki sandalyelerin hiçbiri köşede değil ve **A** yalnız; o halde **G** ancak **D** ile birlikte olabilir. Yalnızca misafir odasında olabilirler: **G** Z1'de, **D** Z2'de.",
-      "Bu, **C**'yi yatak odasında bulur. **E**, **H** ile birlikte değil (o bir masanın yanında değil); o halde **E**, **C** ile yatak odasında olmalı. Bu, **C**'yi Z8 S4'te bulur.",
-      "Z6 S9'da birinin olması gerekir. Bu, **A**'yı, sonra **B**'yi S7'deki son karede bulur.",
-      "Bu, **H**'yi Z9 S2'de bulur. Bu da **F**'yi ve **O**'yu bulur. Katil Felipe!"]
+  tr:["1. satırdaki tek boş karede birinin olması gerekir.",
+      "Tüm sandalyeler 4. satır 4. sütunda kesişir ve 4. satırda 4. satır 4. sütun dışındaki her kalan karede bir sandalye var. **B** sandalyedeki tek kişi olduğundan 4. satırda olmalı.",
+      "4. satırdaki sandalyelerin hiçbiri köşede değil ve **A** yalnız; o halde **G** ancak **D** ile birlikte olabilir. Yalnızca misafir odasında olabilirler: **G** 1. satırda, **D** 2. satırda.",
+      "Bu, **C**'yi yatak odasında bulur. **E**, **H** ile birlikte değil (o bir masanın yanında değil); o halde **E**, **C** ile yatak odasında olmalı. Bu, **C**'yi 8. satır 4. sütunda bulur.",
+      "6. satır 9. sütunda birinin olması gerekir. Bu, **A**'yı, sonra **B**'yi 7. sütundaki son karede bulur.",
+      "Bu, **H**'yi 9. satır 2. sütunda bulur. Bu da **F**'yi ve **O**'yu bulur. Katil Felipe!"]
  },
  murderer:"felipe"
 },
@@ -7884,11 +7884,11 @@ const LEVELS=[
       "Das lokalisiert **A** in Z1 und lokalisiert auch **E** in Z3 (da alle verbleibenden Felder in Z3 Teppich haben, kann niemand sonst sie besetzen).",
       "Das lokalisiert **O**. Emil ist der Mörder!"],
   tr:["**D** iki sandalyeden birinde. Kesişen iki kare elenebilir.",
-      "Z2 ve Z5'i **C** ve **D** (hangi sırayla olursa olsun) doldurur. **B** ya S6, S7, S8 ya da S9'da.",
-      "**E**, **B**'nin doğusunda. Yalnızca S9'da olabilir.",
-      "Bu, Z2'de **C**'nin olabileceği tek kareyi eler (halıda yalnızca **E** var); bu da **D**'yi Z2'de, **C**'yi Z5'te bulur.",
-      "Bu, **B**'yi Z6 S6'da, bir yatakta bulur. Genel ipucuna göre diğer tüm yatak kareleri elenebilir.",
-      "Bu, **A**'yı Z1'de bulur ve **E**'yi de Z3'te bulur (Z3'teki kalan tüm karelerde halı var, oraya başka kimse giremez).",
+      "2. satır ve 5. satırı **C** ve **D** (hangi sırayla olursa olsun) doldurur. **B** ya 6. sütun, 7. sütun, 8. sütun ya da 9. sütunda.",
+      "**E**, **B**'nin doğusunda. Yalnızca 9. sütunda olabilir.",
+      "Bu, 2. satırda **C**'nin olabileceği tek kareyi eler (halıda yalnızca **E** var); bu da **D**'yi 2. satırda, **C**'yi 5. satırda bulur.",
+      "Bu, **B**'yi 6. satır 6. sütunda, bir yatakta bulur. Genel ipucuna göre diğer tüm yatak kareleri elenebilir.",
+      "Bu, **A**'yı 1. satırda bulur ve **E**'yi de 3. satırda bulur (3. satırdaki kalan tüm karelerde halı var, oraya başka kimse giremez).",
       "Bu, **O**'yu bulur. Katil Emil!"]
  },
  murderer:"emil"
@@ -7956,12 +7956,12 @@ const LEVELS=[
       "Das lässt nur ein verfügbares Feld in Z9, das nur **E** besetzen kann, was ihn in S1 lokalisiert.",
       "Das lokalisiert **G**, was **B** lokalisiert, was **C** lokalisiert.",
       "**C** ist der einzige Verdächtige, der in Zelle A sein kann, in Z4 S2. Das lokalisiert **A**, dann **F** und **O**. Derek ist der Mörder!"],
-  tr:["Ortak alanda üç kişi var ve bunlar **B**, **E** ve **G** olmalı; **G** Z7'de.",
+  tr:["Ortak alanda üç kişi var ve bunlar **B**, **E** ve **G** olmalı; **G** 7. satırda.",
       "Her oda dolu olduğundan diğer beş şüpheli kalan beş odanın her birinde birer kişi olmalı.",
-      "Hücre D ve Hücre E'de olabilecek tek şüpheliler **F** ve **H**. **H** oturduğuna göre Hücre E'deki sandalyede olmalı (**F** de Hücre D'de, S7'de). Diğer tüm sandalyeleri ve S7'nin geri kalanını ele.",
-      "Bu, Z9'da yalnızca **E**'nin girebileceği tek bir boş kare bırakır; bu da onu S1'de bulur.",
+      "Hücre D ve Hücre E'de olabilecek tek şüpheliler **F** ve **H**. **H** oturduğuna göre Hücre E'deki sandalyede olmalı (**F** de Hücre D'de, 7. sütunda). Diğer tüm sandalyeleri ve 7. sütunun geri kalanını ele.",
+      "Bu, 9. satırda yalnızca **E**'nin girebileceği tek bir boş kare bırakır; bu da onu 1. sütunda bulur.",
       "Bu, **G**'yi bulur; bu da **B**'yi, o da **C**'yi bulur.",
-      "Hücre A'da olabilecek tek şüpheli **C**, Z4 S2'de. Bu, **A**'yı, sonra **F**'yi ve **O**'yu bulur. Katil Derek!"]
+      "Hücre A'da olabilecek tek şüpheli **C**, 4. satır 2. sütunda. Bu, **A**'yı, sonra **F**'yi ve **O**'yu bulur. Katil Derek!"]
  },
  murderer:"derek"
 },
@@ -8022,13 +8022,13 @@ const LEVELS=[
       "**E** muss am Fenster in Z1 oder S1 sein (nicht S9, die von **B** besetzt ist). So oder so ist der Stuhl in Z1 S1 leer, also muss **A** in Z8 sein.",
       "**E** kann nicht in Z1 S6 sein, da er jedes Teppichfeld blockieren würde, auf dem **H** sein könnte. Es ist also unmöglich, dass drei Männer im Schlafzimmer sind, also kann der Raum mit **G** und zwei anderen Männern nur der Keller sein. **A** in Z8 ist einer der anderen Männer, und nur **B** kann der andere sein, in Z6 S9. (Es kann nicht **F** sein, da jedes Feld neben dem Keller-Fernseher blockiert ist.)",
       "Das lokalisiert **D**, dann **F**, dann **H**. Das setzt **E** in S1, was **A** lokalisiert, dann **G**. **C**, neben einer Pflanze, ist nicht in S1, also muss sie auf dem Bett sein. Das lokalisiert **E** und **O**. Cosima ist die Mörderin!"],
-  tr:["Z2'deki yatakta biri var. Satırın geri kalanını ele.",
-      "Hiçbir oda boş değil, o halde banyoda biri var; Z4'ün geri kalanını ele.",
-      "**D** mutfakta, ama **H**'nin ipucuna göre halıda değil; bu onu S7'ye koyar.",
-      "Yataktaki kişi o halde S8'de olmalı. Sütunun geri kalanını ele.",
-      "**E**, Z1'deki ya da S1'deki pencerenin yanında olmalı (S9 değil, orada **B** var). Her iki durumda da Z1 S1'deki sandalye boş, o halde **A** Z8'de olmalı.",
-      "**E**, Z1 S6'da olamaz, çünkü **H**'nin olabileceği tüm halı karelerini kapatırdı. Yani yatak odasında üç erkek olması imkânsız; **G** ve iki erkeğin olduğu oda ancak bodrum olabilir. Z8'deki **A** erkeklerden biri, diğeri ancak **B** olabilir, Z6 S9'da. (**F** olamaz, çünkü bodrumdaki televizyonun yanındaki tüm kareler kapalı.)",
-      "Bu, **D**'yi, sonra **F**'yi, sonra **H**'yi bulur. Bu, **E**'yi S1'e koyar; bu da **A**'yı, sonra **G**'yi bulur. Bitkinin yanındaki **C** S1'de değil, o halde yatakta olmalı. Bu, **E**'yi ve **O**'yu bulur. Katil Cosima!"]
+  tr:["2. satırdaki yatakta biri var. Satırın geri kalanını ele.",
+      "Hiçbir oda boş değil, o halde banyoda biri var; 4. satırın geri kalanını ele.",
+      "**D** mutfakta, ama **H**'nin ipucuna göre halıda değil; bu onu 7. sütuna koyar.",
+      "Yataktaki kişi o halde 8. sütunda olmalı. Sütunun geri kalanını ele.",
+      "**E**, 1. satırdaki ya da 1. sütundaki pencerenin yanında olmalı (9. sütun değil, orada **B** var). Her iki durumda da 1. satır 1. sütundaki sandalye boş, o halde **A** 8. satırda olmalı.",
+      "**E**, 1. satır 6. sütunda olamaz, çünkü **H**'nin olabileceği tüm halı karelerini kapatırdı. Yani yatak odasında üç erkek olması imkânsız; **G** ve iki erkeğin olduğu oda ancak bodrum olabilir. 8. satırdaki **A** erkeklerden biri, diğeri ancak **B** olabilir, 6. satır 9. sütunda. (**F** olamaz, çünkü bodrumdaki televizyonun yanındaki tüm kareler kapalı.)",
+      "Bu, **D**'yi, sonra **F**'yi, sonra **H**'yi bulur. Bu, **E**'yi 1. sütuna koyar; bu da **A**'yı, sonra **G**'yi bulur. Bitkinin yanındaki **C** 1. sütunda değil, o halde yatakta olmalı. Bu, **E**'yi ve **O**'yu bulur. Katil Cosima!"]
  },
  murderer:"cosima"
 },
@@ -8105,11 +8105,11 @@ const LEVELS=[
       "Kein Raum ist leer, also sind **C**, **D** und **F** in der Lounge, im Sicherheitsraum und im Spielautomatenraum in irgendeiner Reihenfolge. Nur **C** kann in der Lounge sein. Das lässt **D** bei den Spielautomaten und **F** im Sicherheitsraum in S1 oder S2.",
       "Die beiden Personen neben einer Pflanze sind nicht in S1/S2 (**F** ist in S1 oder S2) oder S6/S7 (**D** ist auf einem Stuhl in S6 oder S7), also müssen sie S5 und S6 besetzen. Das lässt einen Stuhl für **D**, in Z8 S7.",
       "Weil **A** östlich von **E** ist, muss **E** in S4 sein. Das lokalisiert **B** und **A** in Z4 und Z5, dann **H** und **G**, dann **C** und **F**. **O** muss im Sicherheitsraum mit **F** sein. Francis ist der Mörder!"],
-  tr:["**E** en üst satırda olduğundan **H** lobi pencerelerinden birinin önünde olmalı, Z4 ya da Z6. **D** ve **H**'nin ipuçlarına göre **E** ne sandalyede ne pencere önünde; o halde S4 ya da S6'da.",
+  tr:["**E** en üst satırda olduğundan **H** lobi pencerelerinden birinin önünde olmalı, 4. satır ya da 6. satır. **D** ve **H**'nin ipuçlarına göre **E** ne sandalyede ne pencere önünde; o halde 4. sütun ya da 6. sütunda.",
       "**A** oyun salonunda; **B** de öyle (lounge bitkisinin yanında iki kişi olamaz, güvenlik odası da fazla güneyde) ve masanın yanındaki **G** de.",
-      "Hiçbir oda boş değil; o halde **C**, **D** ve **F** (hangi sırayla olursa olsun) lounge'da, güvenlik odasında ve slot makineleri odasında. Lounge'da yalnızca **C** olabilir. Bu, **D**'yi slot makinelerinde, **F**'yi güvenlik odasında S1 ya da S2'de bırakır.",
-      "Bitkinin yanındaki iki kişi S1/S2'de (**F** S1 ya da S2'de) ya da S6/S7'de (**D** S6 ya da S7'de bir sandalyede) değil; o halde S5 ve S6'yı doldurmalılar. Bu, **D**'ye Z8 S7'deki sandalyeyi bırakır.",
-      "**A**, **E**'nin doğusunda olduğundan **E** S4'te olmalı. Bu, **B**'yi ve **A**'yı Z4 ve Z5'te, sonra **H**'yi ve **G**'yi, sonra **C**'yi ve **F**'yi bulur. **O**, **F** ile güvenlik odasında olmalı. Katil Francis!"]
+      "Hiçbir oda boş değil; o halde **C**, **D** ve **F** (hangi sırayla olursa olsun) lounge'da, güvenlik odasında ve slot makineleri odasında. Lounge'da yalnızca **C** olabilir. Bu, **D**'yi slot makinelerinde, **F**'yi güvenlik odasında 1. sütun ya da 2. sütunda bırakır.",
+      "Bitkinin yanındaki iki kişi 1. sütun/2. sütunda (**F** 1. sütun ya da 2. sütunda) ya da 6. sütun/7. sütunda (**D** 6. sütun ya da 7. sütunda bir sandalyede) değil; o halde 5. sütun ve 6. sütunu doldurmalılar. Bu, **D**'ye 8. satır 7. sütundaki sandalyeyi bırakır.",
+      "**A**, **E**'nin doğusunda olduğundan **E** 4. sütunda olmalı. Bu, **B**'yi ve **A**'yı 4. satır ve 5. satırda, sonra **H**'yi ve **G**'yi, sonra **C**'yi ve **F**'yi bulur. **O**, **F** ile güvenlik odasında olmalı. Katil Francis!"]
  },
  murderer:"francis"
 },
@@ -8171,10 +8171,10 @@ const LEVELS=[
       "Nur **D** kann am Fenster sein, was ihn in Z7 S1 lokalisiert. Das Eliminieren aller anderen Teppichfelder lässt ein verfügbares Feld in Z5: den Stuhl, auf dem **C** sein muss.",
       "**F** muss neben dem Tisch in der Toilette mit **O** in Z9 S4 sein. Das lokalisiert **A** in Schlafzimmer 2, dann **G**. Fletcher ist der Mörder!"],
   tr:["Her yatak odasında farklı sayıda kişi var. **A** birinde yalnız olduğundan diğer yatak odalarında sıfır ve üç kişi var.",
-      "Yataktaki **B** üçlü gruptan biri. Yatak odası 1'de S1'deki yatakta değil (**G**'nin ipucuna göre S1'de pencere önünde biri var), o halde **C** ya da **D** ile değil; ancak **E** ve **H** ile olabilir. Yatak odası 3'te olmalılar (Yatak odası 2'de **H** duvarın yanında kalmak zorunda kalırdı). Bu, **H**'yi, **B**'yi ve **E**'yi bulur.",
+      "Yataktaki **B** üçlü gruptan biri. Yatak odası 1'de 1. sütundaki yatakta değil (**G**'nin ipucuna göre 1. sütunda pencere önünde biri var), o halde **C** ya da **D** ile değil; ancak **E** ve **H** ile olabilir. Yatak odası 3'te olmalılar (Yatak odası 2'de **H** duvarın yanında kalmak zorunda kalırdı). Bu, **H**'yi, **B**'yi ve **E**'yi bulur.",
       "**D** ve **G** koridorda; o halde **O**, tuvalette **C** ya da **F** ile olmalı.",
-      "Pencere önünde yalnızca **D** olabilir; bu onu Z7 S1'de bulur. Diğer tüm halı karelerini elemek Z5'te tek boş kare bırakır: **C**'nin olması gereken sandalye.",
-      "**F**, tuvaletteki masanın yanında, **O** ile birlikte; **O** Z9 S4'te. Bu, **A**'yı Yatak odası 2'de, sonra **G**'yi bulur. Katil Fletcher!"]
+      "Pencere önünde yalnızca **D** olabilir; bu onu 7. satır 1. sütunda bulur. Diğer tüm halı karelerini elemek 5. satırda tek boş kare bırakır: **C**'nin olması gereken sandalye.",
+      "**F**, tuvaletteki masanın yanında, **O** ile birlikte; **O** 9. satır 4. sütunda. Bu, **A**'yı Yatak odası 2'de, sonra **G**'yi bulur. Katil Fletcher!"]
  },
  murderer:"fletcher"
 },
@@ -8234,12 +8234,12 @@ const LEVELS=[
       "Das lokalisiert **F** (allein im Badezimmer) und **A**, dann **B**.",
       "**C** muss im letzten Feld in S3 sein.",
       "Das lokalisiert **D**, was bedeutet, dass **E** nicht auf dem Wohnzimmerstuhl ist, also ist das **G**. Die letzten beiden Felder sind Z1 S8 und Z3 S9, im Schlafzimmer. **E**, allein, muss auf dem Esszimmerstuhl sein. **H** ist neben der Pflanze; **O** ist im verbleibenden Feld. Heidi ist die Mörderin!"],
-  tr:["**D** S5'te olduğundan **B** Z8 ya da Z9'da olmalı, **A** da öyle. Z8 ve Z9'da mutfak masasının ya da bir rafın yanında olmayan (veya S5'teki) tüm kareleri ele.",
+  tr:["**D** 5. sütunda olduğundan **B** 8. satır ya da 9. satırda olmalı, **A** da öyle. 8. satır ve 9. satırda mutfak masasının ya da bir rafın yanında olmayan (veya 5. sütundaki) tüm kareleri ele.",
       "Yataklardan biri dolu, o halde yatak odasındaki sandalye elenebilir.",
-      "**G** ve sandalyedeki kadın için kalan sandalyeler Z5 ve Z6'da: biri yemek odasında, diğeri oturma odasında. Hiçbiri S5'te (**D**'nin sütunu) oturamaz; bu yalnızca oturma odasında Z6 S6'daki sandalyeyi, o da yemek odasında yalnızca Z5 S2'yi bırakır. Bu satırları ve sütunları ele.",
+      "**G** ve sandalyedeki kadın için kalan sandalyeler 5. satır ve 6. satırda: biri yemek odasında, diğeri oturma odasında. Hiçbiri 5. sütunda (**D**'nin sütunu) oturamaz; bu yalnızca oturma odasında 6. satır 6. sütundaki sandalyeyi, o da yemek odasında yalnızca 5. satır 2. sütunu bırakır. Bu satırları ve sütunları ele.",
       "Bu, **F**'yi (banyoda yalnız) ve **A**'yı, sonra **B**'yi bulur.",
-      "**C**, S3'teki son karede olmalı.",
-      "Bu, **D**'yi bulur; yani oturma odası sandalyesinde **E** değil **G** var. Son iki kare yatak odasında Z1 S8 ve Z3 S9. Yalnız olan **E** yemek odası sandalyesinde olmalı. **H** bitkinin yanında; **O** kalan karede. Katil Heidi!"]
+      "**C**, 3. sütundaki son karede olmalı.",
+      "Bu, **D**'yi bulur; yani oturma odası sandalyesinde **E** değil **G** var. Son iki kare yatak odasında 1. satır 8. sütun ve 3. satır 9. sütun. Yalnız olan **E** yemek odası sandalyesinde olmalı. **H** bitkinin yanında; **O** kalan karede. Katil Heidi!"]
  },
  murderer:"heidi"
 },
@@ -8299,12 +8299,12 @@ const LEVELS=[
       "**D** kann nur in Z9 sein. Das lokalisiert **E**.",
       "Der einzige Raum, wo **H** allein sein kann, ist der Flur. Da Z5 und S5 besetzt sein müssen, lokalisiert das **H** in der Mitte.",
       "**A** ist im letzten verfügbaren Feld ohne Teppich, Z3 S9. Das lokalisiert **G** und **D**, dann **C** und **O**. Dagmar ist die Mörderin!"],
-  tr:["Dört kişi S2, S3, S7 ve S8'deki halıları doldurur. Bu sütunlardaki diğer kareleri ele. O halde **F**, S1'deki pencerenin önünde olmalı; bu sütundaki diğer kareleri ele.",
-      "Z1–Z4 satırlarında dört kişi var. İkisi Ofis C'de (**G** ve bir kişi daha). **F** ya Ofis A'da ya B'de, **B** de öyle (**F**'nin olmadığı ofiste). Bu ofisler arasındaki koridoru ele. Z4'teki kalan tüm kareler Ofis B'de; bu **B**'yi Z4'e, **F**'yi Ofis A'daki pencereye koyar.",
+  tr:["Dört kişi 2. sütun, 3. sütun, 7. sütun ve 8. sütundaki halıları doldurur. Bu sütunlardaki diğer kareleri ele. O halde **F**, 1. sütundaki pencerenin önünde olmalı; bu sütundaki diğer kareleri ele.",
+      "1. satır–4. satır satırlarında dört kişi var. İkisi Ofis C'de (**G** ve bir kişi daha). **F** ya Ofis A'da ya B'de, **B** de öyle (**F**'nin olmadığı ofiste). Bu ofisler arasındaki koridoru ele. 4. satırdaki kalan tüm kareler Ofis B'de; bu **B**'yi 4. satıra, **F**'yi Ofis A'daki pencereye koyar.",
       "Geriye yalnızca Ofis B'de bir sandalye kalır; genel ipucuna göre dolu olması gerektiğinden **B** onun üzerinde oturuyor.",
-      "**D** ancak Z9'da olabilir. Bu, **E**'yi bulur.",
-      "**H**'nin yalnız olabileceği tek oda koridor. Z5 ve S5 dolu olmak zorunda olduğundan **H** tam ortada.",
-      "**A**, halısız son boş karede, Z3 S9'da. Bu, **G**'yi ve **D**'yi, sonra **C**'yi ve **O**'yu bulur. Katil Dagmar!"]
+      "**D** ancak 9. satırda olabilir. Bu, **E**'yi bulur.",
+      "**H**'nin yalnız olabileceği tek oda koridor. 5. satır ve 5. sütun dolu olmak zorunda olduğundan **H** tam ortada.",
+      "**A**, halısız son boş karede, 3. satır 9. sütunda. Bu, **G**'yi ve **D**'yi, sonra **C**'yi ve **O**'yu bulur. Katil Dagmar!"]
  },
  murderer:"dagmar"
 },
@@ -8400,12 +8400,12 @@ const LEVELS=[
       "Alle verbleibenden Felder neben einem Tisch enthalten einen Stuhl, also sitzt **A** auf einem Stuhl und niemand sonst. Das lokalisiert **H**, dann **E**, dann **D**, dann **B**.",
       "Z1 S2 ist das letzte Feld in Z1, also muss es besetzt sein (entweder von **G** oder **O**). Das lokalisiert **F**. **A** kann jetzt in Z2 S5 oder Z9 S4 sein; wir können die beiden sich überschneidenden Felder ausschließen. Das lässt nur ein verfügbares Feld in S5: den Stuhl, den **A** besetzen muss.",
       "**C** kann nur in Z5 S4 sein. Das lokalisiert **G** in Z1 S2, dann **O** in der unteren rechten Ecke. Flora ist die Mörderin!"],
-  tr:["**H** ve **E** (hangi sırayla olursa olsun) S7 ve S8'de; hiçbir oda boş olmadığından farklı odalarda olmalılar. **H**, **E**'nin kuzeyinde; o halde **H** misafir odasında, **E** yatak odasında.",
-      "**B** mutfakta, **G** oturma odasında ve ormanda en az iki kişi var (S1 ve S9'da); o halde **D** ancak banyoda yalnız olabilir.",
-      "**D**, **B** ve **E**, Z6/Z7/Z8'i doldurur.",
+  tr:["**H** ve **E** (hangi sırayla olursa olsun) 7. sütun ve 8. sütunda; hiçbir oda boş olmadığından farklı odalarda olmalılar. **H**, **E**'nin kuzeyinde; o halde **H** misafir odasında, **E** yatak odasında.",
+      "**B** mutfakta, **G** oturma odasında ve ormanda en az iki kişi var (1. sütun ve 9. sütunda); o halde **D** ancak banyoda yalnız olabilir.",
+      "**D**, **B** ve **E**, 6. satır/7. satır/8. satırı doldurur.",
       "Bir masanın yanındaki kalan tüm karelerde sandalye var; o halde **A** bir sandalyede oturuyor, başka kimse oturmuyor. Bu, **H**'yi, sonra **E**'yi, sonra **D**'yi, sonra **B**'yi bulur.",
-      "Z1 S2, Z1'deki son kare; dolu olmalı (ya **G** ya **O**). Bu, **F**'yi bulur. **A** artık Z2 S5'te ya da Z9 S4'te olabilir; kesişen iki kareyi ele. Bu, S5'te tek boş kare bırakır: **A**'nın oturması gereken sandalye.",
-      "**C** ancak Z5 S4'te olabilir. Bu, **G**'yi Z1 S2'de, sonra **O**'yu sağ alt köşede bulur. Katil Flora!"]
+      "1. satır 2. sütun, 1. satırdaki son kare; dolu olmalı (ya **G** ya **O**). Bu, **F**'yi bulur. **A** artık 2. satır 5. sütunda ya da 9. satır 4. sütunda olabilir; kesişen iki kareyi ele. Bu, 5. sütunda tek boş kare bırakır: **A**'nın oturması gereken sandalye.",
+      "**C** ancak 5. satır 4. sütunda olabilir. Bu, **G**'yi 1. satır 2. sütunda, sonra **O**'yu sağ alt köşede bulur. Katil Flora!"]
  },
  murderer:"flora"
 },
@@ -8463,11 +8463,11 @@ const LEVELS=[
       "Jemand muss im Wohnzimmer in Z2 sein, also kann **C** nur allein in der Küche sein. Sie und **D** im Esszimmer besetzen Z6 und Z7 in irgendeiner Reihenfolge. Nur ein Feld bleibt in S9, also muss **D** darin sein, was **C** lokalisiert.",
       "**G** ist in einer Ecke, aber nicht in Z1, da er südlich von **A** ist, also ist er in Z9. **A** ist östlich von **O**, was beide lokalisiert. Amos ist der Mörder!"],
   tr:["**D** ile birlikte halıda olabilecek tek kadın **H**. Bu, **H**'yi masanın yanındaki tek halı karesinde bulur. **D** onunla birlikte, yemek odasının başka bir yerinde.",
-      "S6'da bir sandalyede biri olmalı. Sütunun geri kalanını ele.",
-      "**B**, Z3'teki kalan iki halı karesinden birinde. **B**, **F**'nin doğusunda olduğundan S1'de olamaz; o halde Z3 S3'te.",
-      "Z9'da tek bir kare kalıyor, dolu olmalı; S4'ün geri kalanını ele. Bu, **E**'yi, sonra **F**'yi (**B**'nin batısında) bulur.",
-      "Oturma odasında Z2'de biri olmalı; o halde **C** ancak mutfakta yalnız olabilir. O ve yemek odasındaki **D**, Z6 ve Z7'yi (hangi sırayla olursa olsun) doldurur. S9'da tek kare kalıyor; **D** orada olmalı, bu da **C**'yi bulur.",
-      "**G** bir köşede, ama **A**'nın güneyinde olduğundan Z1'de değil; o halde Z9'da. **A**, **O**'nun doğusunda; bu ikisini de bulur. Katil Amos!"]
+      "6. sütunda bir sandalyede biri olmalı. Sütunun geri kalanını ele.",
+      "**B**, 3. satırdaki kalan iki halı karesinden birinde. **B**, **F**'nin doğusunda olduğundan 1. sütunda olamaz; o halde 3. satır 3. sütunda.",
+      "9. satırda tek bir kare kalıyor, dolu olmalı; 4. sütunun geri kalanını ele. Bu, **E**'yi, sonra **F**'yi (**B**'nin batısında) bulur.",
+      "Oturma odasında 2. satırda biri olmalı; o halde **C** ancak mutfakta yalnız olabilir. O ve yemek odasındaki **D**, 6. satır ve 7. satırı (hangi sırayla olursa olsun) doldurur. 9. sütunda tek kare kalıyor; **D** orada olmalı, bu da **C**'yi bulur.",
+      "**G** bir köşede, ama **A**'nın güneyinde olduğundan 1. satırda değil; o halde 9. satırda. **A**, **O**'nun doğusunda; bu ikisini de bulur. Katil Amos!"]
  },
  murderer:"amos"
 },
@@ -8538,8 +8538,8 @@ const LEVELS=[
   tr:["**B** ve **D** ayrı odalarda olmalı; biri girişte, diğeri koridorda. **A** kasaların yanında, masanın yanında.",
       "Halıdaki **C**, **D** ile (o yalnız) ya da **B** ile olamaz (**C** bir kadınla birlikte ve **B**'nin odasında yalnızca iki kişi olabilir). **A** ile gişede ya da **G** ile makine dairesinde olmalı.",
       "**A**, **C** ve **G** birlikte son üç satırı doldurur; o halde Salon B'nin en alt satırını eleyebiliriz.",
-      "**F**, Salon A'da, Z4'te olmalı. Bu, **H**'yi Z1'e koyar; Z1'deki pencere kapanır, **D** girişte, **B** koridorda bulunur. Bu, **F**'yi bulur.",
-      "Z8 S7'de biri olmalı; bu ancak **G** olabilir. Bu, **H**'yi bulur ve makine dairesindeki halıyı da kapatır; bu **C**'yi S5'e koyar, bu da **B**'yi bulur.",
+      "**F**, Salon A'da, 4. satırda olmalı. Bu, **H**'yi 1. satıra koyar; 1. satırdaki pencere kapanır, **D** girişte, **B** koridorda bulunur. Bu, **F**'yi bulur.",
+      "8. satır 7. sütunda biri olmalı; bu ancak **G** olabilir. Bu, **H**'yi bulur ve makine dairesindeki halıyı da kapatır; bu **C**'yi 5. sütuna koyar, bu da **B**'yi bulur.",
       "Bu, **A**'yı, sonra **C**'yi, sonra sandalyesiz son karede **E**'yi, sonra **O**'yu bulur. Katil Fred!"]
  },
  murderer:"fred"
@@ -8610,11 +8610,11 @@ const LEVELS=[
       "Da nur das Wohnzimmer ein verfügbares Feld neben einem Fernseher hat, muss die Person auf einem Stuhl **H** sein, was **B** und **H** lokalisiert.",
       "Es gibt nur ein verfügbares Feld in Z8; **E** muss es besetzen.",
       "**C**, südlich von **B** aber nördlich von **G**, muss in Zeile 6 im letzten verfügbaren Feld sein. Das lokalisiert **G** in Z9, dann **O** in Z4. Conrad ist der Mörder!"],
-  tr:["**E** banyoda yalnız olduğundan **A** ancak yemek odasında olabilir. Yemek odası halısındaki kadın ancak **F** olabilir. (**G**, **C**'nin güneyinde, o halde Z1'de olamaz.)",
-      "Bu, **A**'yı odanın güneybatı köşesinde bulur. **B**, oturma odasında S1'de sandalyedeki biriyle birlikte olmalı. Bu, **D**'yi bulur.",
+  tr:["**E** banyoda yalnız olduğundan **A** ancak yemek odasında olabilir. Yemek odası halısındaki kadın ancak **F** olabilir. (**G**, **C**'nin güneyinde, o halde 1. satırda olamaz.)",
+      "Bu, **A**'yı odanın güneybatı köşesinde bulur. **B**, oturma odasında 1. sütunda sandalyedeki biriyle birlikte olmalı. Bu, **D**'yi bulur.",
       "Televizyonun yanında boş kare yalnızca oturma odasında olduğundan sandalyedeki kişi **H** olmalı; bu **B**'yi ve **H**'yi bulur.",
-      "Z8'de tek boş kare var; **E** orada olmalı.",
-      "**B**'nin güneyinde ama **G**'nin kuzeyinde olan **C**, 6. satırdaki son boş karede olmalı. Bu, **G**'yi Z9'da, sonra **O**'yu Z4'te bulur. Katil Conrad!"]
+      "8. satırda tek boş kare var; **E** orada olmalı.",
+      "**B**'nin güneyinde ama **G**'nin kuzeyinde olan **C**, 6. satırdaki son boş karede olmalı. Bu, **G**'yi 9. satırda, sonra **O**'yu 4. satırda bulur. Katil Conrad!"]
  },
  murderer:"conrad"
 },
@@ -8704,10 +8704,10 @@ const LEVELS=[
       "Das lokalisiert **E** in S3. Alle verbleibenden Felder in der Toilette haben Stühle, und **F** sitzt auf einem Stuhl, also machen **A**, **E**, **F** und **H** die vier Personen auf Stühlen aus.",
       "**B**, nicht neben einer Wand, kann nur in Z2 S2 sein. (Andere solche Felder enthalten einen Stuhl oder Teppich, und nur **G** ist auf einem Teppich.) **D** ist in S1, in Kabine 3 oder 4; die andere ist leer. **C** ist allein neben einem Fernseher in Kabine 5 oder 6, die andere muss die zweite leere Kabine sein. **F** ist daher nicht in diesen Kabinen (noch mit **H** in der Toilette) und kann nur in Z6 S9 sitzen. Das lokalisiert **C**, dann **D** in Z9.",
       "**H** muss im letzten verfügbaren Feld in Z4 sein. Das lokalisiert **G** in Z3, dann **O**. Fabian ist der Mörder!"],
-  tr:["Z1 S4'te biri olmalı. Bu ancak **A** olabilir. (**F**, **A**'nın doğusunda; **A** da dinlenme odasındaki **E**'nin doğusunda, o halde **F** S5'ten daha batıda değil; ve Z1'de **O** ile Kabin 2'ye hiçbir şüpheli sığmaz.)",
-      "Bu, **E**'yi S3'te bulur. Tuvaletteki kalan tüm karelerde sandalye var ve **F** bir sandalyede oturuyor; o halde sandalyedeki dört kişi **A**, **E**, **F** ve **H**.",
-      "Duvarın yanında olmayan **B** ancak Z2 S2'de olabilir. (Bu tür diğer karelerde sandalye ya da halı var ve halıda yalnızca **G** var.) **D**, S1'de, Kabin 3 ya da 4'te; diğeri boş. **C**, Kabin 5 ya da 6'da televizyonun yanında yalnız; diğeri ikinci boş kabin olmalı. Bu yüzden **F** bu kabinlerde değil (tuvalette **H** ile de değil) ve ancak Z6 S9'da oturabilir. Bu, **C**'yi, sonra **D**'yi Z9'da bulur.",
-      "**H**, Z4'teki son boş karede olmalı. Bu, **G**'yi Z3'te, sonra **O**'yu bulur. Katil Fabian!"]
+  tr:["1. satır 4. sütunda biri olmalı. Bu ancak **A** olabilir. (**F**, **A**'nın doğusunda; **A** da dinlenme odasındaki **E**'nin doğusunda, o halde **F** 5. sütundan daha batıda değil; ve 1. satırda **O** ile Kabin 2'ye hiçbir şüpheli sığmaz.)",
+      "Bu, **E**'yi 3. sütunda bulur. Tuvaletteki kalan tüm karelerde sandalye var ve **F** bir sandalyede oturuyor; o halde sandalyedeki dört kişi **A**, **E**, **F** ve **H**.",
+      "Duvarın yanında olmayan **B** ancak 2. satır 2. sütunda olabilir. (Bu tür diğer karelerde sandalye ya da halı var ve halıda yalnızca **G** var.) **D**, 1. sütunda, Kabin 3 ya da 4'te; diğeri boş. **C**, Kabin 5 ya da 6'da televizyonun yanında yalnız; diğeri ikinci boş kabin olmalı. Bu yüzden **F** bu kabinlerde değil (tuvalette **H** ile de değil) ve ancak 6. satır 9. sütunda oturabilir. Bu, **C**'yi, sonra **D**'yi 9. satırda bulur.",
+      "**H**, 4. satırdaki son boş karede olmalı. Bu, **G**'yi 3. satırda, sonra **O**'yu bulur. Katil Fabian!"]
  },
  murderer:"fabian"
 },
@@ -8782,11 +8782,11 @@ const LEVELS=[
       "Laut dem ersten allgemeinen Hinweis ist **E** nicht neben einem Tisch, also muss sie in S4 im Esszimmer sein, in Z1 oder Z2.",
       "Keine Frau ist neben dem Tisch in der Küche, also kann nur **A** dort sein. Die andere Person mit **D** und **G** im Schlafzimmer kann nur **F** sein. (Nicht **H**, da **D** in S6 ist.) Das lokalisiert **F**, dann **A**, dann **E** und **G** (in S9, aber nicht neben einem Tisch).",
       "**B** und **C** sind in Z8/Z9, was **D** lokalisiert, und lokalisiert auch **H** in der Südwestecke des Gästezimmers. Das lokalisiert **B**, dann **C**, dann **O**. Ellie ist die Mörderin!"],
-  tr:["**D**, S6'da, yatak odasında. Z1 S6'yı ele.",
+  tr:["**D**, 6. sütunda, yatak odasında. 1. satır 6. sütunu ele.",
       "Hiçbir oda boş değil ve **G** iki başka şüpheliyle aynı odada. Yani **G**'nin odası dışındaki her odada tam bir şüpheli olmalı; bu oda yatak odası olmalı. (Misafir odası, yemek odası, oturma odası ve banyoda birer şüpheliyle ilk beş sütunda yalnızca bir kişilik yer kalır.)",
-      "Birinci genel ipucuna göre **E** bir masanın yanında değil; o halde yemek odasında S4'te, Z1 ya da Z2'de olmalı.",
-      "Mutfaktaki masanın yanında hiçbir kadın yok; o halde orada ancak **A** olabilir. Yatak odasında **D** ve **G** ile birlikte olan diğer kişi ancak **F** olabilir. (**H** değil, çünkü **D** S6'da.) Bu, **F**'yi, sonra **A**'yı, sonra **E**'yi ve **G**'yi (S9'da, ama masanın yanında değil) bulur.",
-      "**B** ve **C**, Z8/Z9'da; bu **D**'yi bulur ve **H**'yi misafir odasının güneybatı köşesinde bulur. Bu, **B**'yi, sonra **C**'yi, sonra **O**'yu bulur. Katil Ellie!"]
+      "Birinci genel ipucuna göre **E** bir masanın yanında değil; o halde yemek odasında 4. sütunda, 1. satır ya da 2. satırda olmalı.",
+      "Mutfaktaki masanın yanında hiçbir kadın yok; o halde orada ancak **A** olabilir. Yatak odasında **D** ve **G** ile birlikte olan diğer kişi ancak **F** olabilir. (**H** değil, çünkü **D** 6. sütunda.) Bu, **F**'yi, sonra **A**'yı, sonra **E**'yi ve **G**'yi (9. sütunda, ama masanın yanında değil) bulur.",
+      "**B** ve **C**, 8. satır/9. satırda; bu **D**'yi bulur ve **H**'yi misafir odasının güneybatı köşesinde bulur. Bu, **B**'yi, sonra **C**'yi, sonra **O**'yu bulur. Katil Ellie!"]
  },
  murderer:"ellie"
 },
@@ -8869,11 +8869,11 @@ const LEVELS=[
       "Das lässt ein verfügbares Feld in S8 (in Z3), das **F** besetzen muss. Das lokalisiert **B**, dann **E** auf dem letzten Stuhl nicht in S9.",
       "**D** muss in Z2 S5 sein. **A** ist nördlich von **C** und westlich von **D**, also ist sie in Z4 S4. Das lokalisiert **H**, dann **O**. Hawa ist die Mörderin!"],
   tr:["**F** VIP alanında olduğundan halıdaki **A** ve **B** ancak dans pistinde ikisi yalnız olabilir.",
-      "**G** S3'te (tuvalette) olduğundan **B** S7'de, köşelerden birinde olmalı.",
-      "**F** ve **H** (hangi sırayla olursa olsun) S8 ve S9'da. S9'daki kim olursa sandalyede olmalı. **E** de sandalyede – genel ipucuna göre başka kimse değil.",
-      "Bu, S8'deki tüm sandalyeleri eler ve **G**'yi Z8'de, **C**'yi barda bulur.",
-      "Bu, S8'de (Z3'te) tek boş kare bırakır; **F** orada olmalı. Bu, **B**'yi, sonra **E**'yi S9'da olmayan son sandalyede bulur.",
-      "**D** Z2 S5'te olmalı. **A**, **C**'nin kuzeyinde ve **D**'nin batısında; o halde Z4 S4'te. Bu, **H**'yi, sonra **O**'yu bulur. Katil Hawa!"]
+      "**G** 3. sütunda (tuvalette) olduğundan **B** 7. sütunda, köşelerden birinde olmalı.",
+      "**F** ve **H** (hangi sırayla olursa olsun) 8. sütun ve 9. sütunda. 9. sütundaki kim olursa sandalyede olmalı. **E** de sandalyede – genel ipucuna göre başka kimse değil.",
+      "Bu, 8. sütundaki tüm sandalyeleri eler ve **G**'yi 8. satırda, **C**'yi barda bulur.",
+      "Bu, 8. sütunda (3. satırda) tek boş kare bırakır; **F** orada olmalı. Bu, **B**'yi, sonra **E**'yi 9. sütunda olmayan son sandalyede bulur.",
+      "**D** 2. satır 5. sütunda olmalı. **A**, **C**'nin kuzeyinde ve **D**'nin batısında; o halde 4. satır 4. sütunda. Bu, **H**'yi, sonra **O**'yu bulur. Katil Hawa!"]
  },
  murderer:"hawa"
 },
@@ -8936,14 +8936,14 @@ const LEVELS=[
       "Das lokalisiert **G** bei Z4 S2, also ist das besetzte Teppichfeld in der Toilette Z3 S7. Das muss **A** sein (der nördlich von **G** ist), da **F** nur in Z1 S1 sein kann, was **E** in Z2 S6 lokalisiert.",
       "Niemand kann in Z7 S4 sein, da dies alle Stühle für **D** blockieren würde. Das lässt nur ein Feld in S4, in der untersten Zeile, in dem **D** sein muss. Schließe die anderen Stühle aus.",
       "**B** ist in S3 der Lobby, neben dem Stuhl. Das lokalisiert **C** im letzten verbleibenden Feld in Z7, dann **O** (südlich von **C**), dann **B** und **H**. Harold ist der Mörder!"],
-  tr:["Genel ipucuna göre tuvaletteki halıda biri var. S7'nin geri kalanını ele.",
-      "**H** artık yalnızca iki karede olabilir. Z6 S8'deki kesişen kareyi ele.",
-      "Bu, hediyelik eşya dükkânındaki halıda tek boş kare bırakır: Z5 S8. Bu kare dolu olmalı.",
-      "Lobi halısındaki kalan karelerin hepsi S5'te. Halıda biri var, o halde S5'in geri kalanını ele.",
-      "Bu, en üst satırda S1'de tek boş kare bırakır. Dolu olmalı.",
-      "Bu, **G**'yi Z4 S2'de bulur; o halde tuvaletteki dolu halı karesi Z3 S7. Bu **A** olmalı (**G**'nin kuzeyinde), çünkü **F** yalnızca Z1 S1'de olabilir; bu da **E**'yi Z2 S6'da bulur.",
-      "Z7 S4'te kimse olamaz, çünkü **D** için tüm sandalyeleri kapatırdı. Bu, S4'te en alt satırda tek kare bırakır; **D** orada olmalı. Diğer sandalyeleri ele.",
-      "**B**, lobide S3'te, sandalyenin yanında. Bu, **C**'yi Z7'deki son boş karede, sonra **O**'yu (**C**'nin güneyinde), sonra **B**'yi ve **H**'yi bulur. Katil Harold!"]
+  tr:["Genel ipucuna göre tuvaletteki halıda biri var. 7. sütunun geri kalanını ele.",
+      "**H** artık yalnızca iki karede olabilir. 6. satır 8. sütundaki kesişen kareyi ele.",
+      "Bu, hediyelik eşya dükkânındaki halıda tek boş kare bırakır: 5. satır 8. sütun. Bu kare dolu olmalı.",
+      "Lobi halısındaki kalan karelerin hepsi 5. sütunda. Halıda biri var, o halde 5. sütunun geri kalanını ele.",
+      "Bu, en üst satırda 1. sütunda tek boş kare bırakır. Dolu olmalı.",
+      "Bu, **G**'yi 4. satır 2. sütunda bulur; o halde tuvaletteki dolu halı karesi 3. satır 7. sütun. Bu **A** olmalı (**G**'nin kuzeyinde), çünkü **F** yalnızca 1. satır 1. sütunda olabilir; bu da **E**'yi 2. satır 6. sütunda bulur.",
+      "7. satır 4. sütunda kimse olamaz, çünkü **D** için tüm sandalyeleri kapatırdı. Bu, 4. sütunda en alt satırda tek kare bırakır; **D** orada olmalı. Diğer sandalyeleri ele.",
+      "**B**, lobide 3. sütunda, sandalyenin yanında. Bu, **C**'yi 7. satırdaki son boş karede, sonra **O**'yu (**C**'nin güneyinde), sonra **B**'yi ve **H**'yi bulur. Katil Harold!"]
  },
  murderer:"harold"
 },
@@ -9023,13 +9023,13 @@ const LEVELS=[
       "Alle verbleibenden Stühle schneiden sich bei Z8 S6; schließe dieses Feld aus. Das lokalisiert **D** im letzten Feld neben einer Pflanze, auf dem Stuhl in Z8. Schließe die anderen Stühle aus.",
       "Das lokalisiert **F** und **G**.",
       "Jemand muss in Z2 S8 sein. Das lokalisiert **H**, dann **B**, dann **O**. Ava ist die Mörderin!"],
-  tr:["**G**, **H**'nin (dinlenme odasında) doğusunda; o halde ancak S9'da olabilir.",
-      "**F** Z1'de; bu **C**'yi mutfağın güneybatı köşesinde bulur.",
-      "Z5'teki kalan tüm kareler halı; o halde **A** Z5'te olmalı. Diğer tüm halı karelerini ele.",
-      "Z9 S5'te biri olmalı. Bu, **A**'yı bulur, o da **E**'yi bulur.",
-      "Kalan tüm sandalyeler Z8 S6'da kesişir; bu kareyi ele. Bu, **D**'yi bitkinin yanındaki son karede, Z8'deki sandalyede bulur. Diğer sandalyeleri ele.",
+  tr:["**G**, **H**'nin (dinlenme odasında) doğusunda; o halde ancak 9. sütunda olabilir.",
+      "**F** 1. satırda; bu **C**'yi mutfağın güneybatı köşesinde bulur.",
+      "5. satırdaki kalan tüm kareler halı; o halde **A** 5. satırda olmalı. Diğer tüm halı karelerini ele.",
+      "9. satır 5. sütunda biri olmalı. Bu, **A**'yı bulur, o da **E**'yi bulur.",
+      "Kalan tüm sandalyeler 8. satır 6. sütunda kesişir; bu kareyi ele. Bu, **D**'yi bitkinin yanındaki son karede, 8. satırdaki sandalyede bulur. Diğer sandalyeleri ele.",
       "Bu, **F**'yi ve **G**'yi bulur.",
-      "Z2 S8'de biri olmalı. Bu, **H**'yi, sonra **B**'yi, sonra **O**'yu bulur. Katil Ava!"]
+      "2. satır 8. sütunda biri olmalı. Bu, **H**'yi, sonra **B**'yi, sonra **O**'yu bulur. Katil Ava!"]
  },
  murderer:"ava"
 },
@@ -9097,8 +9097,8 @@ const LEVELS=[
       "Das eliminiert alle Stühle im Esszimmer bis auf einen. Er muss auch besetzt sein, was **E** im Esszimmer lokalisiert. Sie ist mit einem Mann zusammen, also ist entweder **A** oder **B** auf dem Stuhl.",
       "Das lokalisiert **G** im letzten Feld in der Küche, was **D** im Gästezimmer lokalisiert.",
       "Das lässt einen Stuhl im Wohnzimmer. **A**, der nördlich von **G** ist, muss darauf sitzen. Das identifiziert **B** im Esszimmer, dann **C** im Schlafzimmer und lokalisiert auch **O**. Henry ist der Mörder!"],
-  tr:["**D** misafir odasında yalnız; o halde **F**, S1'deki yatakta olmalı.",
-      "Artık **H**'nin rafın yanında olabileceği tek kare var: Z8 S9.",
+  tr:["**D** misafir odasında yalnız; o halde **F**, 1. sütundaki yatakta olmalı.",
+      "Artık **H**'nin rafın yanında olabileceği tek kare var: 8. satır 9. sütun.",
       "Genel ipucuna göre farklı odalarda oturan **A**, **B** ve **C**, (hangi sırayla olursa olsun) oturma odası, yemek odası ve yatak odasında olmalı.",
       "Bu, yatak odasındaki sandalyenin dolu olduğu anlamına gelir; bu da **F**'yi bulur.",
       "Bu, yemek odasındaki sandalyelerden biri dışında hepsini eler. O da dolu olmalı; bu **E**'yi yemek odasında bulur. O bir erkekle birlikte, o halde sandalyede ya **A** ya **B** var.",
@@ -9172,11 +9172,11 @@ const LEVELS=[
       "Die einzige Zeile, in der **H** möglicherweise sein könnte, ist Z3, mit **A** sitzend in Z4. In welchem Raum auch immer **H** ist, es muss eine andere Frau in der Galerie sitzen, die nur **B** sein kann, in Z1.",
       "Das lokalisiert **G**, dann **B** (der nicht in S5 sein kann, weil **C** in dieser Spalte ist), dann **A** im Parkett und **E** auf dem Balkonstuhl in Z5. Das lokalisiert auch **H** in Z3 S4, dann **D** in Z8 S6. (Wieder eliminieren wir S5 laut **C**s Hinweis.)",
       "**F** muss in S3 sein. Wenn sie auf der Bühne wäre, wäre **O** allein in seinem Raum, also ist **F** im Orchester mit **O**, und **C** ist allein hinter der Bühne in Z9. Freya ist die Mörderin!"],
-  tr:["**G** odasında yalnız değil, o halde balkonda değil; galeri masasının yanında, Z1 ya da Z2'de ayakta olmalı.",
-      "Üç kişi sandalyede oturuyor ve tam dört satırda sandalye var. **G** orada olduğundan üstteki iki satırın ikisinde birden oturan biri olamaz; o halde Z4'te bir sandalye ve Z5'te bir başka sandalye dolu olmalı.",
-      "**H**'nin olabileceği tek satır Z3; **A** da Z4'te oturuyor. **H** hangi odada olursa olsun galeride başka bir kadın oturmalı; bu ancak **B** olabilir, Z1'de.",
-      "Bu, **G**'yi, sonra **B**'yi (S5'te olamaz, çünkü **C** o sütunda), sonra **A**'yı parterde ve **E**'yi Z5'teki balkon sandalyesinde bulur. Bu, **H**'yi Z3 S4'te, sonra **D**'yi Z8 S6'da bulur. (Yine **C**'nin ipucuna göre S5'i eleriz.)",
-      "**F** S3'te olmalı. Sahnede olsaydı **O** odasında yalnız kalırdı; o halde **F** orkestrada **O** ile, **C** de Z9'da kulisde yalnız. Katil Freya!"]
+  tr:["**G** odasında yalnız değil, o halde balkonda değil; galeri masasının yanında, 1. satır ya da 2. satırda ayakta olmalı.",
+      "Üç kişi sandalyede oturuyor ve tam dört satırda sandalye var. **G** orada olduğundan üstteki iki satırın ikisinde birden oturan biri olamaz; o halde 4. satırda bir sandalye ve 5. satırda bir başka sandalye dolu olmalı.",
+      "**H**'nin olabileceği tek satır 3. satır; **A** da 4. satırda oturuyor. **H** hangi odada olursa olsun galeride başka bir kadın oturmalı; bu ancak **B** olabilir, 1. satırda.",
+      "Bu, **G**'yi, sonra **B**'yi (5. sütunda olamaz, çünkü **C** o sütunda), sonra **A**'yı parterde ve **E**'yi 5. satırdaki balkon sandalyesinde bulur. Bu, **H**'yi 3. satır 4. sütunda, sonra **D**'yi 8. satır 6. sütunda bulur. (Yine **C**'nin ipucuna göre 5. sütunu eleriz.)",
+      "**F** 3. sütunda olmalı. Sahnede olsaydı **O** odasında yalnız kalırdı; o halde **F** orkestrada **O** ile, **C** de 9. satırda kulisde yalnız. Katil Freya!"]
  },
  murderer:"freya"
 },
@@ -9271,12 +9271,12 @@ const LEVELS=[
       "Das lokalisiert **F** in der Küche.",
       "Z5 S9, das letzte Feld in Z5, muss besetzt sein, was **A** in Z6 S3 lokalisiert. (Nicht Z7 S3, weil ein anderer Verdächtiger nicht passen würde.) **G** muss mit ihr in Z4 S4 sein. Es gibt jetzt ein Feld in S2; nur **D** kann darin sein.",
       "**C** muss im letzten verbleibenden Feld in S5 sein. **O** kann nicht allein im Wohnzimmer sein, also ist **E** dort und **O** ist in der Küche. Franzi ist die Mörderin!"],
-  tr:["**F**'nin olabileceği üç kare var, hepsi Z8 ya da Z9'da.",
-      "**B**, pencerenin yanındaki bir erkek şüpheliyle birlikte. Bu **E** (mutfakta) ya da **H** (üç kişilik yer olan yatak odasında) olabilir. **E** ile mutfakta olsaydı Z8 ve Z9'u doldururlardı; **F** bu satırlardan birinde olduğundan bu imkânsız, o halde **B**, **H** ile; **H** de Z1'deki pencerede.",
-      "Yatak odasının üç satırı da dolu ve Z3'teki kişi yatakta; o halde bu **C**. Diğer yatakları eleyebiliriz. **B**, Z2 S1'de, son sandalyede olmalı (dolu olması gerekir).",
+  tr:["**F**'nin olabileceği üç kare var, hepsi 8. satır ya da 9. satırda.",
+      "**B**, pencerenin yanındaki bir erkek şüpheliyle birlikte. Bu **E** (mutfakta) ya da **H** (üç kişilik yer olan yatak odasında) olabilir. **E** ile mutfakta olsaydı 8. satır ve 9. satırı doldururlardı; **F** bu satırlardan birinde olduğundan bu imkânsız, o halde **B**, **H** ile; **H** de 1. satırdaki pencerede.",
+      "Yatak odasının üç satırı da dolu ve 3. satırdaki kişi yatakta; o halde bu **C**. Diğer yatakları eleyebiliriz. **B**, 2. satır 1. sütunda, son sandalyede olmalı (dolu olması gerekir).",
       "Bu, **F**'yi mutfakta bulur.",
-      "Z5'teki son kare olan Z5 S9 dolu olmalı; bu **A**'yı Z6 S3'te bulur. (Z7 S3 değil, çünkü başka bir şüpheli sığmazdı.) **G** onunla Z4 S4'te olmalı. S2'de artık bir kare var; orada yalnızca **D** olabilir.",
-      "**C**, S5'teki son karede olmalı. **O** oturma odasında yalnız olamaz; o halde orada **E** var ve **O** mutfakta. Katil Franzi!"]
+      "5. satırdaki son kare olan 5. satır 9. sütun dolu olmalı; bu **A**'yı 6. satır 3. sütunda bulur. (7. satır 3. sütun değil, çünkü başka bir şüpheli sığmazdı.) **G** onunla 4. satır 4. sütunda olmalı. 2. sütunda artık bir kare var; orada yalnızca **D** olabilir.",
+      "**C**, 5. sütundaki son karede olmalı. **O** oturma odasında yalnız olamaz; o halde orada **E** var ve **O** mutfakta. Katil Franzi!"]
  },
  murderer:"franzi"
 },
@@ -9346,12 +9346,12 @@ const LEVELS=[
       "**H** und eine Frau sind auf den Handtüchern in Z7 und Z9. Einer von ihnen muss in Z7 S8 sein.",
       "In Z5 befindet sich die Frau, die **C**s Raum teilt, also ist Z5 S5 besetzt. Das lokalisiert das andere Handtuchfeld in Z9, das von **F** besetzt sein muss, was **H** lokalisiert. **D** wurde auch in Z4 S1 lokalisiert, was **C** lokalisiert.",
       "**A** muss die Frau im Wohnzimmer sein. Das lokalisiert **E** und **O**. Edith ist die Mörderin!"],
-  tr:["Mutfakta yalnız olan **B**, **G**'nin ipucuna göre masanın yanında değil; o halde Z3 S3'te olmalı.",
-      "**C** o halde oturma odasında Z5'te bir kadınla birlikte olmalı. Yemek odasında Z5'teki sandalyeleri ele.",
-      "**G** bir masanın yanında, **D** de üç sütun batısında. **F** S2'de, **B** S3'te olduğundan **G** S5 ya da S6'da olamaz; o halde Z8 S4'te, **D** de S1'de.",
+  tr:["Mutfakta yalnız olan **B**, **G**'nin ipucuna göre masanın yanında değil; o halde 3. satır 3. sütunda olmalı.",
+      "**C** o halde oturma odasında 5. satırda bir kadınla birlikte olmalı. Yemek odasında 5. satırdaki sandalyeleri ele.",
+      "**G** bir masanın yanında, **D** de üç sütun batısında. **F** 2. sütunda, **B** 3. sütunda olduğundan **G** 5. sütun ya da 6. sütunda olamaz; o halde 8. satır 4. sütunda, **D** de 1. sütunda.",
       "Genel ipucuna göre diğer sandalyeleri ele. Bu, **E**'yi yatağa koyar.",
-      "**H** ve bir kadın Z7 ve Z9'daki havlularda. Biri Z7 S8'de olmalı.",
-      "**C**'nin odasını paylaşan kadın Z5'te; o halde Z5 S5 dolu. Bu, Z9'daki diğer havlu karesini bulur; orada **F** olmalı, bu da **H**'yi bulur. **D** de Z4 S1'de bulunur; bu **C**'yi bulur.",
+      "**H** ve bir kadın 7. satır ve 9. satırdaki havlularda. Biri 7. satır 8. sütunda olmalı.",
+      "**C**'nin odasını paylaşan kadın 5. satırda; o halde 5. satır 5. sütun dolu. Bu, 9. satırdaki diğer havlu karesini bulur; orada **F** olmalı, bu da **H**'yi bulur. **D** de 4. satır 1. sütunda bulunur; bu **C**'yi bulur.",
       "**A**, oturma odasındaki kadın olmalı. Bu, **E**'yi ve **O**'yu bulur. Katil Edith!"]
  },
  murderer:"edith"
@@ -9437,10 +9437,10 @@ const LEVELS=[
       "Das lokalisiert **A** auf dem Bett in Z2 S3, und jemand ist auf jedem verbleibenden Bettfeld (Z1 S8 und Z4 S2). Das lokalisiert **F** auf dem Bett in S2 und lokalisiert **D** in der Toilette.",
       "**E** ist irgendwo in S4 in Zimmer 1. Das lokalisiert **G** auf dem Empfangsteppich, was **C** auf dem Bett in Zimmer 3 lokalisiert.",
       "Das lokalisiert **H** in Zimmer 2, was **E** in Zimmer 1 lokalisiert und **O** auf dem verbleibenden Bett. Hiltrud ist die Mörderin!"],
-  tr:["Z1/Z2'deki üç yatağın hepsinin dolu olması imkânsız; o halde boş yatak bunlardan biri. Z4'teki ve S9'daki yataklar dolu olmalı. Z4'ün ve S9'un geri kalanını ele. Z1 ve Z2'deki yatak olmayan tüm kareleri de ele.",
-      "**D** tuvalette yalnız olduğundan **B** için tek boş sandalye kalır. Bu onu resepsiyonda bulur ve Z7 S9'daki yatakta birini bulur.",
-      "Bu, **A**'yı Z2 S3'teki yatakta bulur; kalan her yatak karesinde (Z1 S8 ve Z4 S2) biri var. Bu, **F**'yi S2'deki yatakta, **D**'yi tuvalette bulur.",
-      "**E**, Oda 1'de S4'te bir yerde. Bu, **G**'yi resepsiyon halısında bulur; bu da **C**'yi Oda 3'teki yatakta bulur.",
+  tr:["1. satır/2. satırdaki üç yatağın hepsinin dolu olması imkânsız; o halde boş yatak bunlardan biri. 4. satırdaki ve 9. sütundaki yataklar dolu olmalı. 4. satırın ve 9. sütunun geri kalanını ele. 1. satır ve 2. satırdaki yatak olmayan tüm kareleri de ele.",
+      "**D** tuvalette yalnız olduğundan **B** için tek boş sandalye kalır. Bu onu resepsiyonda bulur ve 7. satır 9. sütundaki yatakta birini bulur.",
+      "Bu, **A**'yı 2. satır 3. sütundaki yatakta bulur; kalan her yatak karesinde (1. satır 8. sütun ve 4. satır 2. sütun) biri var. Bu, **F**'yi 2. sütundaki yatakta, **D**'yi tuvalette bulur.",
+      "**E**, Oda 1'de 4. sütunda bir yerde. Bu, **G**'yi resepsiyon halısında bulur; bu da **C**'yi Oda 3'teki yatakta bulur.",
       "Bu, **H**'yi Oda 2'de bulur; bu da **E**'yi Oda 1'de ve **O**'yu kalan yatakta bulur. Katil Hiltrud!"]
  },
  murderer:"hiltrud"
@@ -9545,10 +9545,10 @@ const LEVELS=[
       "Das lokalisiert **C** im Wohnzimmer, dann **D** in der Küche.",
       "Das lokalisiert **F** und **O**. Felicia ist die Mörderin!"],
   tr:["Hiçbir oda boş değil; o halde ızgaranın alt kenarındaki dört odanın hepsi dolu. İçlerindeki dört kişi alt dört satırın tamamını oluşturur ve her odada yalnızca bir şüpheli var.",
-      "Garajdaki kişi Z6'da olmalı; satırın geri kalanını ve diğer garaj karelerini ele.",
-      "Girişte ya da yemek odasında yalnızca iki kişi olabilir: **A** ve **H**. Biri Z8'de olmalı; bu ancak **H** olabilir, o da onu S9'da bulur. Diğer tüm sandalyeleri ele.",
-      "**B** ya da **C**, S4'te, son rafın yanında. Bu, **E**'yi lounge'da, sonra **A**'yı girişte bulur. Garajdaki şüpheli ancak halıdaki **G** olabilir.",
-      "**B** bir televizyonla aynı satırda; bu onu Z3 S4'te bulur, bu da **F**'yi Z2'de pencerenin önüne koyar.",
+      "Garajdaki kişi 6. satırda olmalı; satırın geri kalanını ve diğer garaj karelerini ele.",
+      "Girişte ya da yemek odasında yalnızca iki kişi olabilir: **A** ve **H**. Biri 8. satırda olmalı; bu ancak **H** olabilir, o da onu 9. sütunda bulur. Diğer tüm sandalyeleri ele.",
+      "**B** ya da **C**, 4. sütunda, son rafın yanında. Bu, **E**'yi lounge'da, sonra **A**'yı girişte bulur. Garajdaki şüpheli ancak halıdaki **G** olabilir.",
+      "**B** bir televizyonla aynı satırda; bu onu 3. satır 4. sütunda bulur, bu da **F**'yi 2. satırda pencerenin önüne koyar.",
       "Bu, **C**'yi oturma odasında, sonra **D**'yi mutfakta bulur.",
       "Bu, **F**'yi ve **O**'yu bulur. Katil Felicia!"]
  },
@@ -9629,12 +9629,12 @@ const LEVELS=[
       "**D** ist nicht auf einem Stuhl, also muss sie in Z1 S3 sein. Das, plus dass **F** in S2 ist, lokalisiert **C** in Z8 S5.",
       "Das lokalisiert **B** auf dem letzten Stuhl, was **F** in Z9 S2 lokalisiert.",
       "Das lokalisiert **H**, **A** und **O**. Brock ist der Mörder!"],
-  tr:["**E** ancak **C** ile yalnız olabilir; çünkü **D** Z1'de nereye konursa konsun, odasındaki sandalyenin yanındaki tüm kareleri kapatır. (Bu, **E**'nin resepsiyonda ya da koridorda olmadığı anlamına da gelir.)",
-      "Tüm odalar dolu; o halde ön odada bir şüpheli var. Bu ancak **G** ya da **H** olabilir; her iki durumda da Z7 S7'de biri var.",
+  tr:["**E** ancak **C** ile yalnız olabilir; çünkü **D** 1. satırda nereye konursa konsun, odasındaki sandalyenin yanındaki tüm kareleri kapatır. (Bu, **E**'nin resepsiyonda ya da koridorda olmadığı anlamına da gelir.)",
+      "Tüm odalar dolu; o halde ön odada bir şüpheli var. Bu ancak **G** ya da **H** olabilir; her iki durumda da 7. satır 7. sütunda biri var.",
       "**A** ve **B**'nin ipuçlarına göre **C** halıda ya da sandalyede değil; o halde toplantı odasında değil, **C** ve **E** güvenlik kontrolünde olmalı. Bu, **E**'yi bulur.",
-      "Kalan karelerin hepsi iki halı karesi ve Z7 S7 dışında bir duvarın yanında; o halde **G** ön odada. Bu, **A**'yı S9'a koyar (S8 değil, çünkü **D** Z1'de). Diğer tüm halıları ele.",
-      "**D** sandalyede değil; o halde Z1 S3'te olmalı. Bu ve **F**'nin S2'de olması, **C**'yi Z8 S5'te bulur.",
-      "Bu, **B**'yi son sandalyede bulur; bu da **F**'yi Z9 S2'de bulur.",
+      "Kalan karelerin hepsi iki halı karesi ve 7. satır 7. sütun dışında bir duvarın yanında; o halde **G** ön odada. Bu, **A**'yı 9. sütuna koyar (8. sütun değil, çünkü **D** 1. satırda). Diğer tüm halıları ele.",
+      "**D** sandalyede değil; o halde 1. satır 3. sütunda olmalı. Bu ve **F**'nin 2. sütunda olması, **C**'yi 8. satır 5. sütunda bulur.",
+      "Bu, **B**'yi son sandalyede bulur; bu da **F**'yi 9. satır 2. sütunda bulur.",
       "Bu, **H**'yi, **A**'yı ve **O**'yu bulur. Katil Brock!"]
  },
  murderer:"brock"
@@ -9719,12 +9719,12 @@ const LEVELS=[
       "Z1 und Z2 sind von **B** und jemandem im Flur besetzt, der nur **A** auf dem Teppich in Z2 S6 sein kann. Das lokalisiert **B**.",
       "**G** muss in S8 Z8 sein. Entweder **D** oder **E** ist in Z6 S7, was **F** lokalisiert.",
       "Nur **D** und **O** können in Zimmer 2 passen. Das lokalisiert **D**, **E** und **O**. Dean ist der Mörder!"],
-  tr:["**G**'ye göre koridorda üç kişi var. İkisi Z8 ve Z9'da olmalı. Oda 2 de Oda 3 de boş olamaz; yoksa koridorda bu satırlarda iki kişi olması gerekirdi.",
+  tr:["**G**'ye göre koridorda üç kişi var. İkisi 8. satır ve 9. satırda olmalı. Oda 2 de Oda 3 de boş olamaz; yoksa koridorda bu satırlarda iki kişi olması gerekirdi.",
       "**A**'nın ipucuna göre boş oda bir halının yanında; o halde Oda 1 dolu ve boş oda Oda 4.",
-      "Bu, **C**'yi S1'de bir sandalyeye koyar; bu da **H**'yi Z9 S9'da bulur.",
-      "Koridordaki üçlü **A**, **G** ve **H**: **A** Oda 4'ün yanında bir halıda, **G** Z8'de bir yerde. Bu, **F**'yi diğer tek masanın olduğu Oda 3'e koyar. Bu, **C**'yi Oda 1'de **B** ile yalnız bulur.",
-      "Z1 ve Z2'yi **B** ve koridordaki biri doldurur; bu ancak Z2 S6'daki halıda **A** olabilir. Bu, **B**'yi bulur.",
-      "**G**, Z8 S8'de olmalı. **D** ya da **E**, Z6 S7'de; bu **F**'yi bulur.",
+      "Bu, **C**'yi 1. sütunda bir sandalyeye koyar; bu da **H**'yi 9. satır 9. sütunda bulur.",
+      "Koridordaki üçlü **A**, **G** ve **H**: **A** Oda 4'ün yanında bir halıda, **G** 8. satırda bir yerde. Bu, **F**'yi diğer tek masanın olduğu Oda 3'e koyar. Bu, **C**'yi Oda 1'de **B** ile yalnız bulur.",
+      "1. satır ve 2. satırı **B** ve koridordaki biri doldurur; bu ancak 2. satır 6. sütundaki halıda **A** olabilir. Bu, **B**'yi bulur.",
+      "**G**, 8. satır 8. sütunda olmalı. **D** ya da **E**, 6. satır 7. sütunda; bu **F**'yi bulur.",
       "Oda 2'ye yalnızca **D** ve **O** sığabilir. Bu, **D**'yi, **E**'yi ve **O**'yu bulur. Katil Dean!"]
  },
  murderer:"dean"
@@ -9807,12 +9807,12 @@ const LEVELS=[
       "**F** kann nicht in S5 sein (wo **B** ist) oder Z4 (wo **E** ist) oder auf einem Bett (laut **C**s Hinweis), was nur ein Feld neben einer Pflanze für sie lässt: Z2 S6. Das lokalisiert **A** in Z5 S4.",
       "**C** muss auf einem Bett in S3 sein, was **E** lokalisiert.",
       "Kein Raum ist leer, also muss ein Verdächtiger im Gästezimmer sein. Das kann nur **B** sein, in Z8 S5. Das lokalisiert **C**, dann **D**, dann **O**. Elfriede ist die Mörderin!"],
-  tr:["**E**, Z4'te yatak odasında ya da oturma odasında olmalı. Z4'ün geri kalanını ele.",
-      "**A**, yemek odasında başka bir kadınla yalnız. İkisi de Z5'te değilse, üstteki üç satırda yalnızca bir kişi daha olabilir. Ama hiçbir oda boş değil, o halde bu imkânsız.",
-      "Yani yemek odasında Z5 dolu. Z5'in geri kalanını ele. Z1/Z2/Z3'te mutfakta, yemek odasında ve banyoda birer kişi olmalı. Mutfakta ya da banyoda yalnız olabilecek yalnızca iki kişi var: **G** ve **H**. Bu, **H**'yi mutfak sandalyesinde bulur, bu da **G**'yi bulur. Diğer tüm sandalyeleri ele.",
-      "**F**, S5'te (**B** orada), Z4'te (**E** orada) ya da yatakta (**C**'nin ipucuna göre) olamaz; bu ona bitkinin yanında tek kare bırakır: Z2 S6. Bu, **A**'yı Z5 S4'te bulur.",
-      "**C**, S3'te bir yatakta olmalı; bu **E**'yi bulur.",
-      "Hiçbir oda boş değil; o halde misafir odasında bir şüpheli olmalı. Bu ancak Z8 S5'te **B** olabilir. Bu, **C**'yi, sonra **D**'yi, sonra **O**'yu bulur. Katil Elfriede!"]
+  tr:["**E**, 4. satırda yatak odasında ya da oturma odasında olmalı. 4. satırın geri kalanını ele.",
+      "**A**, yemek odasında başka bir kadınla yalnız. İkisi de 5. satırda değilse, üstteki üç satırda yalnızca bir kişi daha olabilir. Ama hiçbir oda boş değil, o halde bu imkânsız.",
+      "Yani yemek odasında 5. satır dolu. 5. satırın geri kalanını ele. 1. satır/2. satır/3. satırda mutfakta, yemek odasında ve banyoda birer kişi olmalı. Mutfakta ya da banyoda yalnız olabilecek yalnızca iki kişi var: **G** ve **H**. Bu, **H**'yi mutfak sandalyesinde bulur, bu da **G**'yi bulur. Diğer tüm sandalyeleri ele.",
+      "**F**, 5. sütunda (**B** orada), 4. satırda (**E** orada) ya da yatakta (**C**'nin ipucuna göre) olamaz; bu ona bitkinin yanında tek kare bırakır: 2. satır 6. sütun. Bu, **A**'yı 5. satır 4. sütunda bulur.",
+      "**C**, 3. sütunda bir yatakta olmalı; bu **E**'yi bulur.",
+      "Hiçbir oda boş değil; o halde misafir odasında bir şüpheli olmalı. Bu ancak 8. satır 5. sütunda **B** olabilir. Bu, **C**'yi, sonra **D**'yi, sonra **O**'yu bulur. Katil Elfriede!"]
  },
  murderer:"elfriede"
 },
@@ -9879,8 +9879,8 @@ const LEVELS=[
       "Das lokalisiert **H** und **D** im Großraumbüro. Das lokalisiert **B** im verbleibenden Feld neben einem Fernseher, dann **A** auf dem verbleibenden Stuhl, dann **O**. Clyde ist der Mörder!"],
   tr:["**G**, **D** ile aynı odada olamaz, çünkü oturmuyor (hiçbir sandalye bitkinin yanında değil).",
       "**G** başka bir odada **D**'nin doğusunda olduğundan **D** ancak açık ofiste olabilir (**F**'nin yalnız olduğu dinlenme odasında değil). Açık ofiste sandalyesi olmayan tüm kareleri ele.",
-      "Dinlenme odasında S2'de biri olmalı; bu ancak **F** olabilir. Odanın geri kalanını ele. Bu, Z7 S3'teki sandalyede birini bulur.",
-      "Z5 S9'daki sandalyede de birini bulabiliriz. Bu, **C**'yi Z1'e koyar; bu da **F**'yi bulur. Bu, **G**'yi son bitkinin yanında bulur; bu **E**'yi, sonra **C**'yi bulur.",
+      "Dinlenme odasında 2. sütunda biri olmalı; bu ancak **F** olabilir. Odanın geri kalanını ele. Bu, 7. satır 3. sütundaki sandalyede birini bulur.",
+      "5. satır 9. sütundaki sandalyede de birini bulabiliriz. Bu, **C**'yi 1. satıra koyar; bu da **F**'yi bulur. Bu, **G**'yi son bitkinin yanında bulur; bu **E**'yi, sonra **C**'yi bulur.",
       "Bu, **H**'yi ve **D**'yi açık ofiste bulur. Bu, **B**'yi televizyonun yanındaki kalan karede, sonra **A**'yı kalan sandalyede, sonra **O**'yu bulur. Katil Clyde!"]
  },
  murderer:"clyde"
@@ -9943,11 +9943,11 @@ const LEVELS=[
       "**A** ist in einem Raum mit zwei Personen. Wo auch immer dieser Raum ist, jeder Raum in einer horizontalen oder vertikalen Linie damit muss leer sein. Also, da **D** im Eingang ist, kann das Trio nicht im Badezimmer, Arbeitszimmer, Küche oder Schlafzimmer sein. Sie können auch nicht im Eingangsbereich, Wohnzimmer oder Keller sein (jemand ist im Schlafzimmer) oder im Gästezimmer (jemand ist in Z1 S7). Sie sind im Esszimmer.",
       "**E** muss die Frau in **A**s Raum sein, in Z1 S7, und **F** ist am Fenster, was **A** lokalisiert.",
       "Das lokalisiert **C**, dann **D**. **G** muss in Z9 S6 sein (nicht Z5 S5, sonst gibt es keinen Platz für **H**), was **H** im Arbeitszimmer lokalisiert und **B** im Schlafzimmer, dann **O**. Genji ist der Mörder!"],
-  tr:["**F**'nin ipucuna göre pencerenin yanında olabilecek tek kadın S1'deki **C**. Bu, **F**'yi S9'a koyar ve S3'teki yatağa birini yerleştirir. S3'ün geri kalanını ele.",
-      "**C**'nin ipucuna göre bu yataktaki tek kişi; diğer yatakları ele. Bu, Z1 S7'de birini bulur. Bu, **D**'yi girişte S2'ye koyar.",
-      "**A** iki kişiyle aynı odada. Bu oda neresi olursa olsun, onunla aynı yatay ya da dikey hattaki her oda boş olmalı. **D** girişte olduğundan üçlü banyoda, çalışma odasında, mutfakta ya da yatak odasında olamaz. Girişte, oturma odasında ya da bodrumda (yatak odasında biri var) veya misafir odasında (Z1 S7'de biri var) da olamazlar. Yemek odasındalar.",
-      "**E**, **A**'nın odasındaki kadın olmalı, Z1 S7'de; **F** de pencerede; bu **A**'yı bulur.",
-      "Bu, **C**'yi, sonra **D**'yi bulur. **G** Z9 S6'da olmalı (Z5 S5 değil, yoksa **H**'ye yer kalmaz); bu **H**'yi çalışma odasında, **B**'yi yatak odasında, sonra **O**'yu bulur. Katil Genji!"]
+  tr:["**F**'nin ipucuna göre pencerenin yanında olabilecek tek kadın 1. sütundaki **C**. Bu, **F**'yi 9. sütuna koyar ve 3. sütundaki yatağa birini yerleştirir. 3. sütunun geri kalanını ele.",
+      "**C**'nin ipucuna göre bu yataktaki tek kişi; diğer yatakları ele. Bu, 1. satır 7. sütunda birini bulur. Bu, **D**'yi girişte 2. sütuna koyar.",
+      "**A** iki kişiyle aynı odada. Bu oda neresi olursa olsun, onunla aynı yatay ya da dikey hattaki her oda boş olmalı. **D** girişte olduğundan üçlü banyoda, çalışma odasında, mutfakta ya da yatak odasında olamaz. Girişte, oturma odasında ya da bodrumda (yatak odasında biri var) veya misafir odasında (1. satır 7. sütunda biri var) da olamazlar. Yemek odasındalar.",
+      "**E**, **A**'nın odasındaki kadın olmalı, 1. satır 7. sütunda; **F** de pencerede; bu **A**'yı bulur.",
+      "Bu, **C**'yi, sonra **D**'yi bulur. **G** 9. satır 6. sütunda olmalı (5. satır 5. sütun değil, yoksa **H**'ye yer kalmaz); bu **H**'yi çalışma odasında, **B**'yi yatak odasında, sonra **O**'yu bulur. Katil Genji!"]
  },
  murderer:"genji"
 },
@@ -10032,10 +10032,10 @@ const LEVELS=[
       "Nur **F** kann jetzt im Eingang sein, in S2 oder S4. **D** muss die Frau mit **C** sein, und da weder **G** noch **H** im Tresor sein können, müssen **C** und **D** dort sein.",
       "Das lokalisiert **D** auf dem Teppich, dann **B**. **H** muss in S7 sein, was **C** lokalisiert.",
       "Das lokalisiert **G** im letzten Feld neben einem Tisch, dann **F**, dann **H**, dann **E**, dann **O**. Gavin ist der Mörder!"],
-  tr:["Hiçbir oda boş değil. S1–S4'te **E** başka bir şüpheliyle bir odayı paylaşmalı. Diğer iki odada yalnızca bir kişi var; o halde **B** tuvalette yalnız.",
+  tr:["Hiçbir oda boş değil. 1. sütun–4. sütunda **E** başka bir şüpheliyle bir odayı paylaşmalı. Diğer iki odada yalnızca bir kişi var; o halde **B** tuvalette yalnız.",
       "**E** bir şüpheliyle birlikte: ya **A** ya **C**. **E** ve **C** girişte olsaydı, dinlenme odasında kimse yalnız olamazdı (**E** halıda olur ve **A**'nın oturabileceği sandalyeleri kapatırdı). O halde tek ihtimal **E**'nin **A** ile dinlenme odasında olması. Bu, **A**'yı televizyonun yanındaki sandalyede bulur. Diğer tüm sandalyeleri ele.",
-      "Girişte artık yalnızca **F** olabilir, S2 ya da S4'te. **D**, **C** ile birlikte olan kadın olmalı; **G** ve **H** kasa dairesinde olamayacağından **C** ve **D** orada olmalı.",
-      "Bu, **D**'yi halıda, sonra **B**'yi bulur. **H** S7'de olmalı; bu **C**'yi bulur.",
+      "Girişte artık yalnızca **F** olabilir, 2. sütun ya da 4. sütunda. **D**, **C** ile birlikte olan kadın olmalı; **G** ve **H** kasa dairesinde olamayacağından **C** ve **D** orada olmalı.",
+      "Bu, **D**'yi halıda, sonra **B**'yi bulur. **H** 7. sütunda olmalı; bu **C**'yi bulur.",
       "Bu, **G**'yi masanın yanındaki son karede, sonra **F**'yi, sonra **H**'yi, sonra **E**'yi, sonra **O**'yu bulur. Katil Gavin!"]
  },
  murderer:"gavin"
@@ -10097,10 +10097,10 @@ const LEVELS=[
       "Das Arbeitszimmer unter **D** ist besetzt. **E** kann nicht darin sein, also ist **B** und/oder **G** dort. So oder so sitzt jemand auf dem Stuhl. Das lässt zwei Felder in Z3, im Gästezimmer; eines muss besetzt sein. Also sind Badezimmer, Küche, Esszimmer und Schlafzimmer die leeren Räume.",
       "Das lokalisiert **A** in S1. **E** muss in Z2 sein (in S4 oder S8), **C** in Z1, **D** in Z4. Das lokalisiert **B** und **G** im Arbeitszimmer, dann **C**, **G**, dann **D**, dann **E**, dann **O**. Evan ist der Mörder!"],
   tr:["**F** iki kadınla yalnız. **A** ve **B** farklı odalarda (hiçbir odada hem televizyon hem sandalye yok); o halde **H**, **F** ile birlikte olan kadınlardan biri ve bodrumda olmalılar (**A** da onlarla).",
-      "**A** Z9'da; bu **H**'yi, sonra **F**'yi bulur. Yatak odasında Z9'u ele.",
-      "**C**, **D** ile birlikte olmalı. Altlarındaki oda dolu; o halde misafir odasında ya da çalışma odasında olamazlar (alttaki odanın tüm yerlerini kapatırlardı), yemek odasında da olamazlar (Z4/Z6'yı doldururlar ve Z5'te mutfakta ya da çalışma odasında yalnız olabilecek kimse kalmazdı). Oturma odasındalar.",
-      "**D**'nin altındaki çalışma odası dolu. **E** orada olamaz; o halde **B** ve/veya **G** orada. Her iki durumda da sandalyede biri oturuyor. Bu, Z3'te misafir odasında iki kare bırakır; biri dolu olmalı. O halde boş odalar banyo, mutfak, yemek odası ve yatak odası.",
-      "Bu, **A**'yı S1'de bulur. **E** Z2'de (S4 ya da S8'de), **C** Z1'de, **D** Z4'te olmalı. Bu, **B**'yi ve **G**'yi çalışma odasında, sonra **C**'yi, **G**'yi, sonra **D**'yi, sonra **E**'yi, sonra **O**'yu bulur. Katil Evan!"]
+      "**A** 9. satırda; bu **H**'yi, sonra **F**'yi bulur. Yatak odasında 9. satırı ele.",
+      "**C**, **D** ile birlikte olmalı. Altlarındaki oda dolu; o halde misafir odasında ya da çalışma odasında olamazlar (alttaki odanın tüm yerlerini kapatırlardı), yemek odasında da olamazlar (4. satır/6. satırı doldururlar ve 5. satırda mutfakta ya da çalışma odasında yalnız olabilecek kimse kalmazdı). Oturma odasındalar.",
+      "**D**'nin altındaki çalışma odası dolu. **E** orada olamaz; o halde **B** ve/veya **G** orada. Her iki durumda da sandalyede biri oturuyor. Bu, 3. satırda misafir odasında iki kare bırakır; biri dolu olmalı. O halde boş odalar banyo, mutfak, yemek odası ve yatak odası.",
+      "Bu, **A**'yı 1. sütunda bulur. **E** 2. satırda (4. sütun ya da 8. sütunda), **C** 1. satırda, **D** 4. satırda olmalı. Bu, **B**'yi ve **G**'yi çalışma odasında, sonra **C**'yi, **G**'yi, sonra **D**'yi, sonra **E**'yi, sonra **O**'yu bulur. Katil Evan!"]
  },
  murderer:"evan"
 },
@@ -10162,12 +10162,12 @@ const LEVELS=[
       "Nur **G** kann im Badezimmer sein, in S2, neben dem Stuhl. Schließe den Rest von S2 aus. Das lokalisiert **F** auf dem letzten Bettfeld.",
       "Da eine Person sitzt, muss jemand auf dem letzten Stuhl sein, in Z1 S4.",
       "Das lokalisiert **C** (am Wohnzimmerfenster) und **E**, was **D** lokalisiert und **B** als die Person auf dem Stuhl identifiziert und **A** als die Person in S9 (da er allein mit einem Mann ist), dann **G** und **O**. Grace ist die Mörderin!"],
-  tr:["Bodrumda olabilecek tek şüpheli **G** (**A** orada olamaz, çünkü diğer erkeklerin hiçbiri olamaz); ama **G** bodrumdaysa S9'a kimse sığmaz. O halde boş oda bodrum olmalı.",
-      "O zaman mutfakta iki kişi olmalı. Tek ihtimal Z4 S8'de **H** ve Z3 S9'da ya **A** ya **O**.",
-      "Diğer tüm odalar dolu olmalı. Çalışma odasında olabilecek tek kişi halıdaki **E**. Z8'in geri kalanını ve diğer tüm halı karelerini ele.",
-      "Banyoda yalnızca **G** olabilir, S2'de, sandalyenin yanında. S2'nin geri kalanını ele. Bu, **F**'yi son yatak karesinde bulur.",
-      "Bir kişi oturduğuna göre son sandalyede, Z1 S4'te biri olmalı.",
-      "Bu, **C**'yi (oturma odası penceresinde) ve **E**'yi bulur; bu **D**'yi bulur, sandalyedeki kişinin **B** olduğunu ve S9'daki kişinin **A** olduğunu (bir erkekle yalnız) gösterir; sonra **G** ve **O**. Katil Grace!"]
+  tr:["Bodrumda olabilecek tek şüpheli **G** (**A** orada olamaz, çünkü diğer erkeklerin hiçbiri olamaz); ama **G** bodrumdaysa 9. sütuna kimse sığmaz. O halde boş oda bodrum olmalı.",
+      "O zaman mutfakta iki kişi olmalı. Tek ihtimal 4. satır 8. sütunda **H** ve 3. satır 9. sütunda ya **A** ya **O**.",
+      "Diğer tüm odalar dolu olmalı. Çalışma odasında olabilecek tek kişi halıdaki **E**. 8. satırın geri kalanını ve diğer tüm halı karelerini ele.",
+      "Banyoda yalnızca **G** olabilir, 2. sütunda, sandalyenin yanında. 2. sütunun geri kalanını ele. Bu, **F**'yi son yatak karesinde bulur.",
+      "Bir kişi oturduğuna göre son sandalyede, 1. satır 4. sütunda biri olmalı.",
+      "Bu, **C**'yi (oturma odası penceresinde) ve **E**'yi bulur; bu **D**'yi bulur, sandalyedeki kişinin **B** olduğunu ve 9. sütundaki kişinin **A** olduğunu (bir erkekle yalnız) gösterir; sonra **G** ve **O**. Katil Grace!"]
  },
  murderer:"grace"
 },
@@ -10230,12 +10230,12 @@ const LEVELS=[
       "Jemand ist im letzten leeren Feld in Z6; da das Wohnzimmer der einzige Raum ist, wo **C** allein sein kann, ist es **C**. Schließe den Rest des Wohnzimmers aus. **G** und **A** müssen in den letzten leeren Feldern in Z2 und S3 sein. Schließe das letzte leere Feld im Versammlungsraum aus.",
       "Das lokalisiert **B** (einziges Feld in Z3), dann **H** (einziges Feld in Z7), dann **O**. Bjarne ist der Mörder!"],
   tr:["**E** ne sandalyede ne de (**B**'nin ipucuna göre) halıda. Bu onu lounge'da bulur.",
-      "Z4'te bir sandalyede biri olmalı. Z4'ün geri kalanını ele.",
-      "Hiçbir oda boş değil; o halde yemek odasında biri olmalı. Bu kişi ve sandalyedeki kişi S5 ve S6'yı doldurur; bu sütunların geri kalanını ele.",
-      "**F** iki erkekle aynı odada. Bu erkeklerin hiçbiri **O** değil (o katille yalnız). **F** gizli geçitte değil (orada S9'daki **H** dışında kimse onunla olamazdı); o halde toplantı salonunda.",
-      "**F** ancak **A** ve **G** ile birlikte olabilir. **B**, S1'de son iki halı karesinden birinde olmalı. Bu, **D**'yi Z1'de pencerede, sonra **F**'yi son sandalyede bulur.",
-      "Z6'daki son boş karede biri var; **C**'nin yalnız olabileceği tek oda oturma odası olduğundan bu **C**. Oturma odasının geri kalanını ele. **G** ve **A**, Z2 ve S3'teki son boş karelerde olmalı. Toplantı salonundaki son boş kareyi ele.",
-      "Bu, **B**'yi (Z3'teki tek kare), sonra **H**'yi (Z7'deki tek kare), sonra **O**'yu bulur. Katil Bjarne!"]
+      "4. satırda bir sandalyede biri olmalı. 4. satırın geri kalanını ele.",
+      "Hiçbir oda boş değil; o halde yemek odasında biri olmalı. Bu kişi ve sandalyedeki kişi 5. sütun ve 6. sütunu doldurur; bu sütunların geri kalanını ele.",
+      "**F** iki erkekle aynı odada. Bu erkeklerin hiçbiri **O** değil (o katille yalnız). **F** gizli geçitte değil (orada 9. sütundaki **H** dışında kimse onunla olamazdı); o halde toplantı salonunda.",
+      "**F** ancak **A** ve **G** ile birlikte olabilir. **B**, 1. sütunda son iki halı karesinden birinde olmalı. Bu, **D**'yi 1. satırda pencerede, sonra **F**'yi son sandalyede bulur.",
+      "6. satırdaki son boş karede biri var; **C**'nin yalnız olabileceği tek oda oturma odası olduğundan bu **C**. Oturma odasının geri kalanını ele. **G** ve **A**, 2. satır ve 3. sütundaki son boş karelerde olmalı. Toplantı salonundaki son boş kareyi ele.",
+      "Bu, **B**'yi (3. satırdaki tek kare), sonra **H**'yi (7. satırdaki tek kare), sonra **O**'yu bulur. Katil Bjarne!"]
  },
  murderer:"bjarne"
 },
@@ -10310,13 +10310,13 @@ const LEVELS=[
       "**A** ist der höchste Mann und die Zeile unter ihm ist leer: Er ist auf dem Gipfelgrat in Z2 S3, und Z3 bleibt leer.",
       "**H** liegt auf einem Bett; nur das Bett im Mittellager in Z5 S4 ist noch frei. **C** ist allein auf der Hochebene – nur Z7 S9 bleibt.",
       "**O** kann nicht allein auf dem Gipfelplateau sein, also ist er im Mittellager in Z4 S2, und **D** ist in Z6 S8. Hardin ist der Mörder!"],
-  tr:["**E** ve **G** zirvedeki kişiye atıfta bulunuyor – yani orada biri var. **G** onun dört sütun batısında olduğundan zirve S5 veya S6'da, **G** S1 veya S2'de, **E** S6 veya S7'de.",
-      "**F** ana kampta kutunun yanında. Yatak **H**'nin (yatakta bulunan tek kişi); o halde **F**, Z9 S6'daki sandalyede veya Z10 S7'de.",
-      "**E** S6 veya S7'de daha aşağıda olmalı. Bu durumda **F** için yalnızca Z10 S7 kalır ve **E** Z9 S6'daki sandalyede oturur – sandalyedeki tek kişi. O halde zirve S5'te, **G** S1'de.",
-      "Zirvede yalnızca **A** veya **B** olabilir. **A** olsaydı Z2 boş kalırdı ve **B** ile **D** (5 satır aşağıda) için yer kalmazdı. O halde **B** zirvede (Z1 S5), **D** Z6'da. **G**, S1'de Z8'deki buz duvarında.",
-      "**A** en yukarıdaki erkek ve altındaki satır boş: Z2 S3'te zirve sırtında; Z3 boş kalır.",
-      "**H** bir yatakta; yalnızca orta kamptaki Z5 S4 yatağı boş. **C** yaylada yalnız – yalnızca Z7 S9 kalır.",
-      "**O** zirve platosunda yalnız olamaz; o halde orta kampta Z4 S2'de, **D** ise Z6 S8'de. Katil Hardin!"]
+  tr:["**E** ve **G** zirvedeki kişiye atıfta bulunuyor – yani orada biri var. **G** onun dört sütun batısında olduğundan zirve 5. sütun veya 6. sütunda, **G** 1. sütun veya 2. sütunda, **E** 6. sütun veya 7. sütunda.",
+      "**F** ana kampta kutunun yanında. Yatak **H**'nin (yatakta bulunan tek kişi); o halde **F**, 9. satır 6. sütundaki sandalyede veya 10. satır 7. sütunda.",
+      "**E** 6. sütun veya 7. sütunda daha aşağıda olmalı. Bu durumda **F** için yalnızca 10. satır 7. sütun kalır ve **E** 9. satır 6. sütundaki sandalyede oturur – sandalyedeki tek kişi. O halde zirve 5. sütunda, **G** 1. sütunda.",
+      "Zirvede yalnızca **A** veya **B** olabilir. **A** olsaydı 2. satır boş kalırdı ve **B** ile **D** (5 satır aşağıda) için yer kalmazdı. O halde **B** zirvede (1. satır 5. sütun), **D** 6. satırda. **G**, 1. sütunda 8. satırdaki buz duvarında.",
+      "**A** en yukarıdaki erkek ve altındaki satır boş: 2. satır 3. sütunda zirve sırtında; 3. satır boş kalır.",
+      "**H** bir yatakta; yalnızca orta kamptaki 5. satır 4. sütun yatağı boş. **C** yaylada yalnız – yalnızca 7. satır 9. sütun kalır.",
+      "**O** zirve platosunda yalnız olamaz; o halde orta kampta 4. satır 2. sütunda, **D** ise 6. satır 8. sütunda. Katil Hardin!"]
  },
  murderer:"hardin"
 },
@@ -10391,15 +10391,15 @@ const LEVELS=[
       "**H** muss in S2 oder S3 sein, da jede andere Spalte einen anderen Verdächtigen blockieren würde. (In S8 würde er **F** blockieren.) **C**, auf der Brücke eine Zeile südlich von **H**, muss in Z4 S11 sein mit **H** in Z3. Schließe den Rest von Z3 aus und den Rest von S2 und S3. **G** muss in einem der letzten beiden Felder in Z9 sein.",
       "Nur zwei Stühle sind in S6, in Z2 und Z7. Wenn Z2 S6 besetzt ist, ist **E** in Z6 S5, was keinen Platz für jemanden in S9 lässt. Das lokalisiert **E** in Z7 S6 (und wir können Z6 S5 ausschließen), dann **A** in Z8 S8 im letzten Feld neben einer Pflanze, dann **F** auf dem letzten Bett.",
       "Das lokalisiert **B** in Z6 S1 neben einem Stuhl, dann **H**, dann **G**, dann **O**. Fernando ist der Mörder!"],
-  tr:["S12 hariç tam iki sütun boş; **H** bunların arasında. **H** S5'te olamaz (**G**'yi engellerdi), S7'de de olamaz (**F**'yi engellerdi). O halde S6 dolu olmalı.",
-      "Sandalyedeki tek kişi S6'da olmalı. Diğer tüm sandalyeleri ele.",
-      "İki halıdan birinde biri var; Z5 S5'teki kesişen kareyi ele.",
-      "**D**, Z5'teki iki raftan birinin yanında olmalı. Z5'in geri kalanını ele.",
-      "Televizyonun yanındaki **E**, büyük salonda **G** ile birlikte olan kadın olmalı; Z6 S5 veya Z7 S6'da. Z7 S5'teki kesişen kareyi ele.",
-      "**G** Z8 S5'teki halıda olsaydı, **E** ve **G** bitkilerin yanındaki tüm kareleri engellerdi ve **A** hiçbir yerde olamazdı. O halde bu kare boş ve **D**, Z5 S10'daki son halı karesinde.",
-      "**H** S2 veya S3'te olmalı, çünkü diğer her sütun başka bir şüpheliyi engellerdi. (S8'de **F**'yi engellerdi.) Köprüüstünde **H**'nin bir satır güneyindeki **C**, Z4 S11'de olmalı; **H** Z3'te. Z3'ün ve S2 ile S3'ün geri kalanını ele. **G**, Z9'daki son iki kareden birinde olmalı.",
-      "S6'da yalnızca iki sandalye var: Z2 ve Z7. Z2 S6 dolu olsaydı **E** Z6 S5'te olurdu ve S9'da kimseye yer kalmazdı. Bu, **E**'yi Z7 S6'da bulur (Z6 S5'i eleyebiliriz), sonra **A**'yı Z8 S8'de bir bitkinin yanındaki son karede, sonra **F**'yi son yatakta.",
-      "Bu, **B**'yi Z6 S1'de bir sandalyenin yanında, sonra **H**'yi, sonra **G**'yi, sonra **O**'yu bulur. Katil Fernando!"]
+  tr:["12. sütun hariç tam iki sütun boş; **H** bunların arasında. **H** 5. sütunda olamaz (**G**'yi engellerdi), 7. sütunda de olamaz (**F**'yi engellerdi). O halde 6. sütun dolu olmalı.",
+      "Sandalyedeki tek kişi 6. sütunda olmalı. Diğer tüm sandalyeleri ele.",
+      "İki halıdan birinde biri var; 5. satır 5. sütundaki kesişen kareyi ele.",
+      "**D**, 5. satırdaki iki raftan birinin yanında olmalı. 5. satırın geri kalanını ele.",
+      "Televizyonun yanındaki **E**, büyük salonda **G** ile birlikte olan kadın olmalı; 6. satır 5. sütun veya 7. satır 6. sütunda. 7. satır 5. sütundaki kesişen kareyi ele.",
+      "**G** 8. satır 5. sütundaki halıda olsaydı, **E** ve **G** bitkilerin yanındaki tüm kareleri engellerdi ve **A** hiçbir yerde olamazdı. O halde bu kare boş ve **D**, 5. satır 10. sütundaki son halı karesinde.",
+      "**H** 2. sütun veya 3. sütunda olmalı, çünkü diğer her sütun başka bir şüpheliyi engellerdi. (8. sütunda **F**'yi engellerdi.) Köprüüstünde **H**'nin bir satır güneyindeki **C**, 4. satır 11. sütunda olmalı; **H** 3. satırda. 3. satırın ve 2. sütun ile 3. sütunun geri kalanını ele. **G**, 9. satırdaki son iki kareden birinde olmalı.",
+      "6. sütunda yalnızca iki sandalye var: 2. satır ve 7. satır. 2. satır 6. sütun dolu olsaydı **E** 6. satır 5. sütunda olurdu ve 9. sütunda kimseye yer kalmazdı. Bu, **E**'yi 7. satır 6. sütunda bulur (6. satır 5. sütunu eleyebiliriz), sonra **A**'yı 8. satır 8. sütunda bir bitkinin yanındaki son karede, sonra **F**'yi son yatakta.",
+      "Bu, **B**'yi 6. satır 1. sütunda bir sandalyenin yanında, sonra **H**'yi, sonra **G**'yi, sonra **O**'yu bulur. Katil Fernando!"]
  },
  murderer:"fernando"
 },
@@ -10467,11 +10467,11 @@ const LEVELS=[
       "Der Löwenbändiger kann nur in S6 oder S7 sein; **G** ist auf einem Stuhl östlich des Löwenbändigers, also ist der Löwenbändiger in S6 und **G** in S7. **B** ist dann der Ringakrobat (und S5 ist leer) und **C** ist der Löwenbändiger.",
       "Das lokalisiert **C** in Z5. **E** ist vier Zeilen darüber, was ihn in Z1 S2 lokalisiert; S3 ist leer.",
       "Das lokalisiert **A** auf dem letzten Pferd, dann **G**. Das lokalisiert **F** in der Garderobe, dann **O**. Arnold ist der Mörder!"],
-  tr:["Dört sütunda fıçı var; **E** bunlardan birinde, diğerleri boş. Diğer her sütun dolu. S1'de olabilecek tek kişi **H**; Z4'te oturuyor. (**B**, **C** ve **D** S1'de olamaz, çünkü atanmamış üç sirk rolünden hiçbiri orada olamaz.)",
-      "**H**'nin üç sütun doğusundaki halka akrobatı S4'te, halının üzerinde. Aslan terbiyecisi aynı odada; o halde yalnız olan **D** bıçak atıcısı olmalı.",
-      "Attaki **A** S4'te değil ve ahırda olmalı; **F**'nin kuliste olduğunu biliyoruz; o halde **D** ancak girişte Z6'da yalnız olabilir, S12'deki silah sehpasının bir satır kuzeyinde. Boş sütunların hepsinde fıçı var; bu **D**'yi S9'da bulur, S8 boş.",
-      "Aslan terbiyecisi yalnızca S6 veya S7'de olabilir; **G** aslan terbiyecisinin doğusunda bir sandalyede, o halde aslan terbiyecisi S6'da, **G** S7'de. Böylece **B** halka akrobatı (S5 boş), **C** aslan terbiyecisi.",
-      "Bu, **C**'yi Z5'te bulur. **E** dört satır yukarıda; bu onu Z1 S2'de bulur; S3 boş.",
+  tr:["Dört sütunda fıçı var; **E** bunlardan birinde, diğerleri boş. Diğer her sütun dolu. 1. sütunda olabilecek tek kişi **H**; 4. satırda oturuyor. (**B**, **C** ve **D** 1. sütunda olamaz, çünkü atanmamış üç sirk rolünden hiçbiri orada olamaz.)",
+      "**H**'nin üç sütun doğusundaki halka akrobatı 4. sütunda, halının üzerinde. Aslan terbiyecisi aynı odada; o halde yalnız olan **D** bıçak atıcısı olmalı.",
+      "Attaki **A** 4. sütunda değil ve ahırda olmalı; **F**'nin kuliste olduğunu biliyoruz; o halde **D** ancak girişte 6. satırda yalnız olabilir, 12. sütundaki silah sehpasının bir satır kuzeyinde. Boş sütunların hepsinde fıçı var; bu **D**'yi 9. sütunda bulur, 8. sütun boş.",
+      "Aslan terbiyecisi yalnızca 6. sütun veya 7. sütunda olabilir; **G** aslan terbiyecisinin doğusunda bir sandalyede, o halde aslan terbiyecisi 6. sütunda, **G** 7. sütunda. Böylece **B** halka akrobatı (5. sütun boş), **C** aslan terbiyecisi.",
+      "Bu, **C**'yi 5. satırda bulur. **E** dört satır yukarıda; bu onu 1. satır 2. sütunda bulur; 3. sütun boş.",
       "Bu, **A**'yı son atta, sonra **G**'yi bulur. Bu da **F**'yi kuliste, sonra **O**'yu bulur. Katil Arnold!"]
  },
  murderer:"arnold"
@@ -10548,13 +10548,13 @@ const LEVELS=[
       "Die verbleibenden Stühle sind beide in S3. Einer ist besetzt; schließe den Rest von S3 aus. Das lokalisiert **B**.",
       "Das Wohnzimmer macht zwei Personen in S9–S12 aus; die anderen zwei müssen im Esszimmer sein, also kann **C** nur allein im Lagerraum sein. Das lokalisiert **C** neben der Lagertür, dann **H** auf dem letzten Stuhl (vier Zeilen nördlich von **K**), dann **J**.",
       "**D** muss neben dem Stuhl im Esszimmer sein. Das lokalisiert **F**, dann **A**, dann **O**. Dexter ist der Mörder!"],
-  tr:["**J** S12'de, o halde **G** S1'de, köşelerden birinde. S1'in geri kalanını ele.",
-      "**E** bir yatakta; yatakların kesiştiği Z9 S7'yi ele. **H**'nin ipucunda geçen holdeki erkek şüpheli ancak **K** olabilir; bu **K**'yı S8'de, Z8 veya Z10'da bulur.",
-      "Bu, **I**'yı bulur (**E**'nin ipucuna göre yatakta değil); bu **B**'yi Z10'da yatağın yanına koyar, bu da **K**'yı bulur ve **E**'yi S7'deki yatağa koyar. Z9'daki yatağı ele.",
-      "**F** oturma odasında başka biriyle birlikte. Z11 ve Z12'yi dolduruyorlar; bu satırlarda oturma odası dışındaki tüm kareleri ele. Bu, **G**'yi, sonra **E**'yi bulur.",
-      "Kullanılabilir iki halı karesi kalıyor. Z7 S11'deki kesişen kareyi ele.",
-      "Kalan iki sandalyenin ikisi de S3'te. Biri dolu; S3'ün geri kalanını ele. Bu, **B**'yi bulur.",
-      "Oturma odası S9–S12'de iki kişiyi oluşturuyor; diğer ikisi yemek odasında olmalı; o halde **C** ancak depoda yalnız olabilir. Bu, **C**'yi depo kapısının yanında bulur, sonra **H**'yi son sandalyede (**K**'nın dört satır kuzeyinde), sonra **J**'yi.",
+  tr:["**J** 12. sütunda, o halde **G** 1. sütunda, köşelerden birinde. 1. sütunun geri kalanını ele.",
+      "**E** bir yatakta; yatakların kesiştiği 9. satır 7. sütunu ele. **H**'nin ipucunda geçen holdeki erkek şüpheli ancak **K** olabilir; bu **K**'yı 8. sütunda, 8. satır veya 10. satırda bulur.",
+      "Bu, **I**'yı bulur (**E**'nin ipucuna göre yatakta değil); bu **B**'yi 10. satırda yatağın yanına koyar, bu da **K**'yı bulur ve **E**'yi 7. sütundaki yatağa koyar. 9. satırdaki yatağı ele.",
+      "**F** oturma odasında başka biriyle birlikte. 11. satır ve 12. satırı dolduruyorlar; bu satırlarda oturma odası dışındaki tüm kareleri ele. Bu, **G**'yi, sonra **E**'yi bulur.",
+      "Kullanılabilir iki halı karesi kalıyor. 7. satır 11. sütundaki kesişen kareyi ele.",
+      "Kalan iki sandalyenin ikisi de 3. sütunda. Biri dolu; 3. sütunun geri kalanını ele. Bu, **B**'yi bulur.",
+      "Oturma odası 9. sütun–12. sütunda iki kişiyi oluşturuyor; diğer ikisi yemek odasında olmalı; o halde **C** ancak depoda yalnız olabilir. Bu, **C**'yi depo kapısının yanında bulur, sonra **H**'yi son sandalyede (**K**'nın dört satır kuzeyinde), sonra **J**'yi.",
       "**D** yemek odasındaki sandalyenin yanında olmalı. Bu, **F**'yi, sonra **A**'yı, sonra **O**'yu bulur. Katil Dexter!"]
  },
  murderer:"dexter"
@@ -10655,10 +10655,10 @@ const LEVELS=[
       "Das lokalisiert **E**, dann **I**, **B** und **D**, dann **G**. **H** muss mit **C** zusammen sein, auf dem Teppich. **O** kann nicht allein im Wohnzimmer sein, also ist **K** dort, und **O** ist in Z3 S1. Jeremy ist der Mörder!"],
   tr:["**B** yalnızca bahçede olabilir, ya **D** ya da **K** ile. (Arka bahçede ağaçların yanındaki hiçbir kare balkabağı olan sütunlarda değil.) Antre halısını ele.",
       "Yalnızca iki halı kalıyor. **C**'nin ipucuna göre biri halıda; garajdaki kesişen kareyi ele.",
-      "Bu, **A**'yı kulübede rafın yanında bulur (**G**'nin ipucuna göre yemek odasında değil). Z2 S10'da **A** ile biri var; bu **F** olmalı.",
-      "Bu, **J**'yi arka bahçede, mutfak duvarının yanındaki son karede bulur. (**J** yemek odasında da olamaz.) **C**, S2'de halıdaki biriyle olmalı; S3'ün geri kalanını ele. **I**'nın ipucuna göre **C** sandalyede olamaz; bu **C**'yi Z5 S2'de bulur.",
-      "Z11'de kalan son karede biri olmalı; S9'un geri kalanını ele. **I**, yemek odasında **G** ile Z6'da oturmalı. Bu, halıdaki kişiyi bulur. Z7'nin geri kalanını ele.",
-      "Bu, **E**'yi, sonra **I**, **B** ve **D**'yi, sonra **G**'yi bulur. **H**, halının üzerinde **C** ile birlikte olmalı. **O** oturma odasında yalnız olamaz; o halde **K** orada, **O** ise Z3 S1'de. Katil Jeremy!"]
+      "Bu, **A**'yı kulübede rafın yanında bulur (**G**'nin ipucuna göre yemek odasında değil). 2. satır 10. sütunda **A** ile biri var; bu **F** olmalı.",
+      "Bu, **J**'yi arka bahçede, mutfak duvarının yanındaki son karede bulur. (**J** yemek odasında da olamaz.) **C**, 2. sütunda halıdaki biriyle olmalı; 3. sütunun geri kalanını ele. **I**'nın ipucuna göre **C** sandalyede olamaz; bu **C**'yi 5. satır 2. sütunda bulur.",
+      "11. satırda kalan son karede biri olmalı; 9. sütunun geri kalanını ele. **I**, yemek odasında **G** ile 6. satırda oturmalı. Bu, halıdaki kişiyi bulur. 7. satırın geri kalanını ele.",
+      "Bu, **E**'yi, sonra **I**, **B** ve **D**'yi, sonra **G**'yi bulur. **H**, halının üzerinde **C** ile birlikte olmalı. **O** oturma odasında yalnız olamaz; o halde **K** orada, **O** ise 3. satır 1. sütunda. Katil Jeremy!"]
  },
  murderer:"jeremy"
 },
@@ -10738,12 +10738,12 @@ const LEVELS=[
       "Das lokalisiert **C** (auch neben einem Tisch), dann **E** im Drive-in. Jemand muss im einzigen Feld sein, das in Z7 übrig ist; schließe den Rest von S12 aus. Alle Stühle bis auf einen sind blockiert, also muss **K** die Person auf dem Stuhl in Z10 S4 sein.",
       "**I** kann nur in S11 sein (in Z12, dem einzigen übrigen Feld), um einen Mann eine Spalte östlich von ihr zu haben. Dieser Mann muss **J** sein (was ihn im Hinterhof lokalisiert), was **D** lokalisiert, nordwestlich von **J** im Lager.",
       "Das lokalisiert **O** im Essbereich. Kai ist der Mörder!"],
-  tr:["**E** ve bir erkek arabalı servisteyse **H** S1'de olmalı.",
-      "Boş bir arabanın yanındaki **G** ancak Z11 S2'de olabilir. **G**'nin yanındaki araba boş olduğundan bu **H**'yi bulur.",
-      "**E** ile birlikte olan erkek **F** olmalı; **H**'nin ipucuna göre ikisi de bir arabanın ön koltuğundaydı. **F**, bir sütun batısında sandalye olan tek ön koltuk Z1 S5'te olmalı. Bu sandalye (Z10 S4) dolu. Z10'un ve S4'ün geri kalanını ele.",
+  tr:["**E** ve bir erkek arabalı servisteyse **H** 1. sütunda olmalı.",
+      "Boş bir arabanın yanındaki **G** ancak 11. satır 2. sütunda olabilir. **G**'nin yanındaki araba boş olduğundan bu **H**'yi bulur.",
+      "**E** ile birlikte olan erkek **F** olmalı; **H**'nin ipucuna göre ikisi de bir arabanın ön koltuğundaydı. **F**, bir sütun batısında sandalye olan tek ön koltuk 1. satır 5. sütunda olmalı. Bu sandalye (10. satır 4. sütun) dolu. 10. satırın ve 4. sütunun geri kalanını ele.",
       "Bu, **D**'nin ipucuna göre masaların yanında olması gereken **A**'yı ve **B**'yi bulur.",
-      "Bu, **C**'yi (o da bir masanın yanında), sonra **E**'yi arabalı serviste bulur. Z7'de kalan tek karede biri olmalı; S12'nin geri kalanını ele. Bir sandalye hariç hepsi engelli; o halde Z10 S4'teki sandalyedeki kişi **K** olmalı.",
-      "**I**, bir sütun doğusunda bir erkek olması için yalnızca S11'de (Z12'deki kalan tek kare) olabilir. Bu erkek **J** olmalı (bu onu arka avluda bulur); bu da **D**'yi **J**'nin kuzeybatısında, depoda bulur.",
+      "Bu, **C**'yi (o da bir masanın yanında), sonra **E**'yi arabalı serviste bulur. 7. satırda kalan tek karede biri olmalı; 12. sütunun geri kalanını ele. Bir sandalye hariç hepsi engelli; o halde 10. satır 4. sütundaki sandalyedeki kişi **K** olmalı.",
+      "**I**, bir sütun doğusunda bir erkek olması için yalnızca 11. sütunda (12. satırdaki kalan tek kare) olabilir. Bu erkek **J** olmalı (bu onu arka avluda bulur); bu da **D**'yi **J**'nin kuzeybatısında, depoda bulur.",
       "Bu, **O**'yu yemek alanında bulur. Katil Kai!"]
  },
  murderer:"kai"
@@ -10819,14 +10819,14 @@ const LEVELS=[
       "Nur **K** kann im Garten in S1 sein (nicht **O**; niemand sonst könnte im Raum sein, und **O** ist nicht allein), also kann die Person in S12 mit **J** und **B** nur **I** sein. Das lokalisiert **I**, dann **K**.",
       "Alle übrigen Felder in Z7 sind im Hof, also ist **B** in Z7. Schließe die anderen Felder im Hof aus.",
       "**E** ist nicht allein, also wenn er im Kuhstall ist, ist er in Z6 S2 mit jemandem in Z5 S4, und **C** ist allein im Schweinestall. Aber dann wäre entweder Z10 oder Z11 leer, also ist **E** in Z1 S4. Das lokalisiert **C** im letzten Feld in Z6. Jemand muss Z5 S10 besetzen (das letzte Feld in Z5), was **B** lokalisiert, dann **A**, dann **G** und **O**. Gina ist die Mörderin!"],
-  tr:["**F** Z2 veya Z3'te bir rafın yanında, **D** ise Z2 veya Z4'te. Bu yüzden **J**'nin Z1'de **B** ve başka bir kadınla yalnız olması imkânsız, çünkü merada yalnızca iki kişiye yer var; o halde **J** Z12'de.",
-      "**H** için iki at kalıyor. Kesişen kareleri ele: Z4 S10, Z6 S5.",
+  tr:["**F** 2. satır veya 3. satırda bir rafın yanında, **D** ise 2. satır veya 4. satırda. Bu yüzden **J**'nin 1. satırda **B** ve başka bir kadınla yalnız olması imkânsız, çünkü merada yalnızca iki kişiye yer var; o halde **J** 12. satırda.",
+      "**H** için iki at kalıyor. Kesişen kareleri ele: 4. satır 10. sütun, 6. satır 5. sütun.",
       "**D** son sandalyede; bu **F**'yi bulur.",
       "**K** ancak dışarıda olabilir; o halde **C** içeride, inek ahırında veya domuz ahırında yalnız.",
-      "**E** ve **I** ikisi birden içeride olamaz, yoksa **C** yalnız olamaz. O halde ya **E** merada (Z1 S4) veya avluda (Z8 S8), ya da **I** avluda Z8'de. Her durumda tüm olasılıkların kesiştiği Z8 S4'ü ele. Bu, **J**'yi son çamur birikintisinde (avluda iki kadınla), sonra **H**'yi meradaki atta bulur.",
-      "Bahçede S1'de yalnızca **K** olabilir (**O** değil; odada başka kimse olamazdı ve **O** yalnız değil); o halde S12'de **J** ve **B** ile olan kişi ancak **I** olabilir. Bu, **I**'yı, sonra **K**'yı bulur.",
-      "Z7'de kalan tüm kareler avluda; o halde **B** Z7'de. Avludaki diğer kareleri ele.",
-      "**E** yalnız değil; inek ahırındaysa Z6 S2'de, Z5 S4'teki biriyle birlikte olur ve **C** domuz ahırında yalnız kalır. Ama o zaman Z10 veya Z11 boş kalırdı; o halde **E** Z1 S4'te. Bu, **C**'yi Z6'daki son karede bulur. Biri Z5 S10'u (Z5'teki son kare) doldurmalı; bu **B**'yi, sonra **A**'yı, sonra **G** ve **O**'yu bulur. Katil Gina!"]
+      "**E** ve **I** ikisi birden içeride olamaz, yoksa **C** yalnız olamaz. O halde ya **E** merada (1. satır 4. sütun) veya avluda (8. satır 8. sütun), ya da **I** avluda 8. satırda. Her durumda tüm olasılıkların kesiştiği 8. satır 4. sütunu ele. Bu, **J**'yi son çamur birikintisinde (avluda iki kadınla), sonra **H**'yi meradaki atta bulur.",
+      "Bahçede 1. sütunda yalnızca **K** olabilir (**O** değil; odada başka kimse olamazdı ve **O** yalnız değil); o halde 12. sütunda **J** ve **B** ile olan kişi ancak **I** olabilir. Bu, **I**'yı, sonra **K**'yı bulur.",
+      "7. satırda kalan tüm kareler avluda; o halde **B** 7. satırda. Avludaki diğer kareleri ele.",
+      "**E** yalnız değil; inek ahırındaysa 6. satır 2. sütunda, 5. satır 4. sütundaki biriyle birlikte olur ve **C** domuz ahırında yalnız kalır. Ama o zaman 10. satır veya 11. satır boş kalırdı; o halde **E** 1. satır 4. sütunda. Bu, **C**'yi 6. satırdaki son karede bulur. Biri 5. satır 10. sütunu (5. satırdaki son kare) doldurmalı; bu **B**'yi, sonra **A**'yı, sonra **G** ve **O**'yu bulur. Katil Gina!"]
  },
  murderer:"gina"
 },
@@ -10920,12 +10920,12 @@ const LEVELS=[
       "**E**, vier Spalten westlich von **H**, ist in S3–S6, beim Team Yetis. **F** ist auch ein Yeti (alle Felder neben Fernsehern sind in S1–S6). Wir kennen fünf Yetis (**A**, **B**, **E**, **F**, **G**); nur einer fehlt. **J** und **K**, im selben Team, müssen Wölfe sein, also ist **K** in S7. Die einzigen stuhllosen Ecken, in denen ein Wolf sein kann, sind in S11 & S12, die von **I** und der Person in Z4 besetzt sind, die **J** sein muss (in S12).",
       "Die andere Frau mit **D** ist ein Yeti, also ist **I** nicht auf Tribüne (N), was **I** im Fanshop lokalisiert. Das setzt **F** in S2 (in Z1 oder Z11), was **B** lokalisiert.",
       "Yeti **A**, nicht auf einem Stuhl, kann nur auf Tribüne (N) sein. Das lokalisiert **A** und **D**, dann **F** in Z11, dann **K** in Z8. **E** und **H** müssen in S4 und S8 sein; das lokalisiert **H**, **C** und **G**, dann **E** und **O**. Isabella ist die Mörderin!"],
-  tr:["Her iki takımdan kadınlarla birlikte olan **D** tribünde (K veya G) olmalı. Tribün (G)'de **D**, **A** ile olamaz (yalnızca Z8 ve Z9'da sandalyesiz kare var) ya da **I** ile (raf yok); **F**, **J** ve **K** ise yalnızca Z9'da olabilir. **D** ve kadınlar tribün (K)'de olmalı.",
-      "**C** Z3'te oturuyor; Z3'ün geri kalanını ele. Tribün (K) üçlüsü Z1/Z2/Z4'te; Z4'ün geri kalanını ele. **I** (S11 veya S12'de bir rafın yanında) ve Z4'teki kişi S11 ve S12'yi dolduruyor. **B** Yetiler soyunma odasında olmalı.",
-      "**H**'nin kuzeybatısındaki **G** de Z5 veya Z6'da olmalı. Bu **H**'yi Z7'ye koyar. **G** bir Yeti, **H** bir Kurt olmalı. Z5 ve Z6'da Kurt tarafını, Z7'de Yeti tarafını (ve Kurtlar soyunma odasını) ele.",
-      "**H**'nin dört sütun batısındaki **E**, S3–S6'da, Yetiler takımında. **F** de bir Yeti (televizyonların yanındaki tüm kareler S1–S6'da). Beş Yeti biliyoruz (**A**, **B**, **E**, **F**, **G**); yalnızca biri eksik. Aynı takımdaki **J** ve **K** Kurt olmalı; o halde **K** S7'de. Bir Kurdun olabileceği sandalyesiz köşeler yalnızca S11 ve S12'de; bunları **I** ve Z4'teki kişi dolduruyor, bu da **J** olmalı (S12'de).",
-      "**D**'nin yanındaki diğer kadın bir Yeti; o halde **I** tribün (K)'de değil, bu **I**'yı taraftar mağazasında bulur. Bu **F**'yi S2'ye koyar (Z1 veya Z11'de), bu da **B**'yi bulur.",
-      "Sandalyede olmayan Yeti **A** ancak tribün (K)'de olabilir. Bu, **A** ve **D**'yi, sonra **F**'yi Z11'de, sonra **K**'yı Z8'de bulur. **E** ve **H** S4 ve S8'de olmalı; bu **H**, **C** ve **G**'yi, sonra **E** ve **O**'yu bulur. Katil Isabella!"]
+  tr:["Her iki takımdan kadınlarla birlikte olan **D** tribünde (K veya G) olmalı. Tribün (G)'de **D**, **A** ile olamaz (yalnızca 8. satır ve 9. satırda sandalyesiz kare var) ya da **I** ile (raf yok); **F**, **J** ve **K** ise yalnızca 9. satırda olabilir. **D** ve kadınlar tribün (K)'de olmalı.",
+      "**C** 3. satırda oturuyor; 3. satırın geri kalanını ele. Tribün (K) üçlüsü 1. satır/2. satır/4. satırda; 4. satırın geri kalanını ele. **I** (11. sütun veya 12. sütunda bir rafın yanında) ve 4. satırdaki kişi 11. sütun ve 12. sütunu dolduruyor. **B** Yetiler soyunma odasında olmalı.",
+      "**H**'nin kuzeybatısındaki **G** de 5. satır veya 6. satırda olmalı. Bu **H**'yi 7. satıra koyar. **G** bir Yeti, **H** bir Kurt olmalı. 5. satır ve 6. satırda Kurt tarafını, 7. satırda Yeti tarafını (ve Kurtlar soyunma odasını) ele.",
+      "**H**'nin dört sütun batısındaki **E**, 3. sütun–6. sütunda, Yetiler takımında. **F** de bir Yeti (televizyonların yanındaki tüm kareler 1. sütun–6. sütunda). Beş Yeti biliyoruz (**A**, **B**, **E**, **F**, **G**); yalnızca biri eksik. Aynı takımdaki **J** ve **K** Kurt olmalı; o halde **K** 7. sütunda. Bir Kurdun olabileceği sandalyesiz köşeler yalnızca 11. sütun ve 12. sütunda; bunları **I** ve 4. satırdaki kişi dolduruyor, bu da **J** olmalı (12. sütunda).",
+      "**D**'nin yanındaki diğer kadın bir Yeti; o halde **I** tribün (K)'de değil, bu **I**'yı taraftar mağazasında bulur. Bu **F**'yi 2. sütuna koyar (1. satır veya 11. satırda), bu da **B**'yi bulur.",
+      "Sandalyede olmayan Yeti **A** ancak tribün (K)'de olabilir. Bu, **A** ve **D**'yi, sonra **F**'yi 11. satırda, sonra **K**'yı 8. satırda bulur. **E** ve **H** 4. sütun ve 8. sütunda olmalı; bu **H**, **C** ve **G**'yi, sonra **E** ve **O**'yu bulur. Katil Isabella!"]
  },
  murderer:"isabella"
 },
