@@ -441,7 +441,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 12:25</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 14:45</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -24949,7 +24949,7 @@ function renderGame(){applyHow();requestAnimationFrame(fitBoardOverflow);request
       d.appendChild(ob);}
     {const terms=hlTerms(p.de||"");const cells=[];const seenC=new Set();hlCollect(terms).forEach(([r,c2])=>cells.push([r,c2]));
      if(cells.length){const hb=document.createElement("button");hb.className="hlBtn";hb.innerHTML="🔍";hb.title=A("Auf dem Plan zeigen","Planda göster");
-       hb.onclick=ev=>{ev.stopPropagation();const bdx=$("board");if(window._hlSrc===p.id&&bdx&&bdx.querySelector(".hlx")){bdx.querySelectorAll(".hlx").forEach(e=>e.remove());clearTimeout(window._hlT);window._hlSrc=null;window._hlState=null;return;}window._hlSrc=p.id;hlShow(cells);hb.classList.add("on");setTimeout(()=>hb.classList.remove("on"),2600);const sb=$("stickB");if(sb&&sb.getBoundingClientRect().top>innerHeight*.3)sb.scrollIntoView({block:"start",behavior:"smooth"});};
+       hb.onclick=ev=>{ev.stopPropagation();const bdx=$("board");if(window._hlSrc===p.id&&bdx&&bdx.querySelector(".hlx")){bdx.querySelectorAll(".hlx").forEach(e=>e.remove());clearTimeout(window._hlT);window._hlSrc=null;window._hlState=null;return;}if(sel!==p.id){sel=p.id;tool="place";renderGame();}window._hlSrc=p.id;hlShow(cells);{const nb=$("suspects").children[L.people.indexOf(p)];const hb2=nb&&nb.querySelector(".hlBtn")||hb;hb2.classList.add("on");setTimeout(()=>hb2.classList.remove("on"),2600);}const sb=$("stickB");if(sb&&sb.getBoundingClientRect().top>innerHeight*.3)sb.scrollIntoView({block:"start",behavior:"smooth"});};
        d.appendChild(hb);}}
     if(L.absentPool&&L.absentPool.includes(p.id)){d.style.paddingBottom="30px";const ob=document.createElement("span");ob.className="outb"+(isOut?" on":"");ob.innerHTML=isOut?(lang==="tr"?"↩ Geri al":"↩ Zurück"):(lang==="tr"?"🚫 Olay yerinde değil":"🚫 Nicht am Tatort");ob.onclick=ev=>{ev.stopPropagation();snap();if(isOut)delete board.pos[p.id];else{delete board.pos[p.id];board.pos[p.id]=[-1,-1];}sel=L.people.find(q=>!board.pos[q.id])?.id||null;showErr=false;accused=null;saveBoard();renderGame();};d.appendChild(ob);}
     d.onclick=()=>{if(d._lp){d._lp=0;return;}sel=p.id;tool="place";renderGame();};
