@@ -440,7 +440,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 02:25</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 08:20</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -5353,6 +5353,30 @@ const LEVELS=[
  title:{de:"Das Familienanwesen",tr:"Aile Malikânesi"},
  intro:{de:"Nichts bringt das Schlechteste in Menschen so gut zum Vorschein wie der Streit ums Testament.",tr:"İnsanlardaki en kötüyü hiçbir şey vasiyet kavgası kadar iyi ortaya çıkaramaz."},
  rooms:["GGGGGBBBB","GGGGGBBBB","EEEGGSSSS","EEEEESSSS","EEEECCSSS","EEEECCSSS","KKKKKKKLL","KKKKKKKLL","KKKKKKKLL"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*13.7)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7,cx=NC/2;
+  s+=`<defs><linearGradient id="sk112" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a080"/><stop offset="1" stop-color="#fce8d0"/></linearGradient><linearGradient id="wl112" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8dcc8"/><stop offset=".5" stop-color="#fbf4e8"/><stop offset="1" stop-color="#d8ccb4"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk112)"/>`;
+  s+=`<rect x="${W(X0)}" y="${W(-2.2)}" width="${W(X1-X0)}" height="${W(2.2)}" fill="#6a9a4a"/>`;
+  const O=`stroke="#8a7a60" stroke-width="${W(.025)}"`;const by=-2.2;
+  const win=(x,y,w,h,k)=>`<rect x="${W(x)}" y="${W(y)}" width="${W(w)}" height="${W(h)}" fill="${k%3?"#ffe8a8":"#5a6a7a"}" stroke="#fff" stroke-width="${W(.04)}"><animate attributeName="fill" values="${k%3?"#ffe8a8;#ffd880;#ffe8a8":"#5a6a7a;#5a6a7a;#ffe0a0;#5a6a7a"}" dur="${6+k%5}s" repeatCount="indefinite"/></rect><path d="M${W(x+w/2)} ${W(y)}V${W(y+h)}M${W(x)} ${W(y+h/2)}H${W(x+w)}" stroke="#fff" stroke-width="${W(.025)}"/>`;
+  // Seitenflügel
+  [-1,1].forEach(d=>{const x0=d<0?cx-5.2:cx+2.2;s+=`<rect x="${W(x0)}" y="${W(by-2.6)}" width="${W(3)}" height="${W(2.6)}" fill="url(#wl112)" ${O}/><path d="M${W(x0-.15)} ${W(by-2.6)}L${W(x0+.4)} ${W(by-3.4)}H${W(x0+2.6)}L${W(x0+3.15)} ${W(by-2.6)}Z" fill="#5a6a7a" ${O}/>`;for(let r=0;r<2;r++)for(let c=0;c<4;c++)s+=win(x0+.25+c*.7,by-2.3+r*1.2,.4,.75,r*4+c+(d>0?9:0));});
+  // Hauptbau
+  s+=`<rect x="${W(cx-2.3)}" y="${W(by-4.2)}" width="${W(4.6)}" height="${W(4.2)}" fill="url(#wl112)" ${O}/><path d="M${W(cx-2.5)} ${W(by-4.2)}L${W(cx-1.9)} ${W(by-5.2)}H${W(cx+1.9)}L${W(cx+2.5)} ${W(by-4.2)}Z" fill="#4a5a6a" ${O}/>`;
+  [cx-1.5,cx+1.5].forEach(x=>s+=`<rect x="${W(x-.15)}" y="${W(by-5.9)}" width="${W(.3)}" height="${W(.8)}" fill="#a87a5a" ${O}/>`);
+  for(let r=0;r<3;r++)for(let c=0;c<5;c++)if(!(r==2&&c==2))s+=win(cx-2+c*.85,by-3.9+r*1.25,.45,.8,r*5+c+30);
+  // Portikus mit Säulen + Giebel
+  s+=`<path d="M${W(cx-1.4)} ${W(by-3.1)}L${W(cx)} ${W(by-4)}L${W(cx+1.4)} ${W(by-3.1)}Z" fill="#fbf4e8" ${O}/><circle cx="${W(cx)}" cy="${W(by-3.4)}" r="${W(.18)}" fill="none" ${O}/>`;
+  for(let i=0;i<4;i++)s+=`<rect x="${W(cx-1.25+i*.8)}" y="${W(by-3.1)}" width="${W(.18)}" height="${W(2.9)}" fill="#fff" ${O}/>`;
+  s+=`<path d="M${W(cx-.3)} ${W(by)}V${W(by-.9)}Q${W(cx)} ${W(by-1.2)} ${W(cx+.3)} ${W(by-.9)}V${W(by)}Z" fill="#6a3a1a"/><rect x="${W(cx-1.5)}" y="${W(by-.2)}" width="${W(3)}" height="${W(.2)}" fill="#e8dcc8" ${O}/>`;
+  // Springbrunnen + Hecken + Zypressen
+  s+=`<ellipse cx="${W(cx)}" cy="${W(-.9)}" rx="${W(1.2)}" ry="${W(.3)}" fill="#a8a098"/><ellipse cx="${W(cx)}" cy="${W(-.95)}" rx="${W(1)}" ry="${W(.2)}" fill="#7ac0e0"/><rect x="${W(cx-.08)}" y="${W(-1.8)}" width="${W(.16)}" height="${W(.85)}" fill="#a8a098"/>${[-1,1].map(d=>`<path d="M${W(cx)} ${W(-1.8)}q${W(.4*d)} ${W(-.35)} ${W(.7*d)} ${W(.75)}" stroke="#bfe8ff" stroke-width="${W(.05)}" fill="none" stroke-dasharray="${W(.1)} ${W(.06)}"><animate attributeName="stroke-dashoffset" values="${W(.16)};0" dur=".4s" repeatCount="indefinite"/></path>`).join("")}`;
+  for(let i=0;i<14;i++){const x=X0+2+i*(X1-X0-4)/13;if(Math.abs(x-cx)<1.5)continue;s+=`<ellipse cx="${W(x)}" cy="${W(-1.8)}" rx="${W(.5)}" ry="${W(.3)}" fill="#3a7a3a"/>`;}
+  [cx-5.8,cx-5.4,cx+5.4,cx+5.8].forEach(x=>s+=`<path d="M${W(x)} ${W(-1.8)}Q${W(x-.35)} ${W(-3)} ${W(x)} ${W(-4.6)}Q${W(x+.35)} ${W(-3)} ${W(x)} ${W(-1.8)}Z" fill="#2a5a2a"/>`);
+  // Tor
+  [cx-2.4,cx+2.4].forEach(x=>s+=`<rect x="${W(x-.15)}" y="${W(-1.3)}" width="${W(.3)}" height="${W(1.3)}" fill="#e8dcc8" ${O}/><circle cx="${W(x)}" cy="${W(-1.4)}" r="${W(.15)}" fill="#e8dcc8" ${O}/>`);
+  for(let x=cx-2.2;x<cx+2.3;x+=.2)if(Math.abs(x-cx)>.01)s+=`<path d="M${W(x)} 0V${W(-.7-Math.cos((x-cx)/2.3*1.5)*.3)}" stroke="#2a2a2a" stroke-width="${W(.03)}"/>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.42">${s}</svg>`;},
  roomNames:{
   G:{de:"Gästezimmer",tr:"Misafir odası",floor:"fleur",a:"#e8e0c8",b:"#8a7050",row:1},
   B:{de:"Badezimmer",tr:"Banyo",floor:"marbleV",a:"#e4e6ea",b:"#b8bcc4"},
@@ -5416,6 +5440,23 @@ const LEVELS=[
  title:{de:"Die alte Taverne",tr:"Eski Meyhane"},
  intro:{de:"Seit 1987 ist nichts passiert, was annähernd so aufregend war.",tr:"1987'den beri bu kadar heyecan verici bir şey olmamıştı."},
  rooms:["AAAATTTT","AAAAATTT","AAAAATTT","AAAAAAAA","AAAAAAAA","KKKKKKLL","KKKKKKLL","KKKKKLLL"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*41.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="br113" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3418"/><stop offset=".45" stop-color="#a8703a"/><stop offset="1" stop-color="#4a2a12"/></linearGradient><linearGradient id="bt113" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a08"/><stop offset=".4" stop-color="#a86a1a"/><stop offset="1" stop-color="#3a1e06"/></linearGradient><linearGradient id="gb113" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a4a1a"/><stop offset=".4" stop-color="#4a8a3a"/><stop offset="1" stop-color="#0e300e"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#3a2414"/>`;
+  for(let x=X0;x<X1;x+=.7)s+=`<rect x="${W(x)}" y="${W(-13)}" width="${W(.66)}" height="${W(13)}" fill="${rnd(x*3+50)>.5?"#4a2e1a":"#42281a"}"/>`;
+  // Regalbretter mit Flaschen
+  const bottle=(x,y,k)=>{const g=k%3==0?"url(#gb113)":"url(#bt113)",lbl=["#e8d8a0","#f0f0f0","#e8a040","#c8302a"][k%4];return `<path d="M${W(x-.15)} ${W(y)}V${W(y-.62)}Q${W(x-.15)} ${W(y-.8)} ${W(x-.06)} ${W(y-.9)}V${W(y-1.12)}H${W(x+.06)}V${W(y-.9)}Q${W(x+.15)} ${W(y-.8)} ${W(x+.15)} ${W(y-.62)}V${W(y)}Z" fill="${g}" stroke="#1a0e04" stroke-width="${W(.02)}"/><rect x="${W(x-.13)}" y="${W(y-.5)}" width="${W(.26)}" height="${W(.28)}" fill="${lbl}"/><rect x="${W(x-.065)}" y="${W(y-1.16)}" width="${W(.13)}" height="${W(.06)}" fill="#c8a040"/><path d="M${W(x-.08)} ${W(y-.7)}V${W(y-.1)}" stroke="#fff" stroke-width="${W(.025)}" opacity=".4"/>`;};
+  [-7.2,-5.4].forEach((y,r)=>{s+=`<rect x="${W(X0)}" y="${W(y)}" width="${W(X1-X0)}" height="${W(.18)}" fill="#6a4424" stroke="#2a160a" stroke-width="${W(.02)}"/>`;for(let x=X0+2.2,k=r*50;x<X1-2;x+=.42,k++)if(rnd(k)>.12)s+=bottle(x,y,k);});
+  // Fässer
+  const barrel=(x,y,r,tap)=>`<ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(r*1.05)}" ry="${W(r)}" fill="url(#br113)" stroke="#2a160a" stroke-width="${W(.05)}"/><ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(r*.82)}" ry="${W(r*.78)}" fill="none" stroke="#2a2a2a" stroke-width="${W(.09)}"/><ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(r*.45)}" ry="${W(r*.42)}" fill="none" stroke="#7a4a20" stroke-width="${W(.03)}"/>${tap?`<rect x="${W(x-.06)}" y="${W(y+r*.5)}" width="${W(.12)}" height="${W(.3)}" fill="#c8a040"/><rect x="${W(x-.15)}" y="${W(y+r*.5)}" width="${W(.3)}" height="${W(.08)}" fill="#c8a040"/><circle cx="${W(x)}" cy="${W(y+r*.5+.35)}" r="${W(.04)}" fill="#e8a020"><animate attributeName="cy" values="${W(y+r*.5+.32)};${W(y+r*.5+1.2)}" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite"/></circle>`:""}`;
+  s+=`<rect x="${W(X0)}" y="${W(-1.4)}" width="${W(X1-X0)}" height="${W(1.4)}" fill="#2a160a"/>`;
+  s+=barrel(-1.6,-2.4,1,1)+barrel(.4,-2.4,1,0)+barrel(-.6,-4.2,.85,0)+barrel(NC-.4,-2.4,1,0)+barrel(NC+1.6,-2.4,1,1)+barrel(NC+.6,-4.2,.85,0);
+  // Bierkrüge auf der Theke mit Schaum
+  s+=`<rect x="${W(NC*.25)}" y="${W(-1.5)}" width="${W(NC*.5)}" height="${W(.25)}" fill="#7a4a24" stroke="#2a160a" stroke-width="${W(.03)}"/>`;
+  [NC*.35,NC*.5,NC*.65].forEach((x,k)=>s+=`<rect x="${W(x-.28)}" y="${W(-2.4)}" width="${W(.56)}" height="${W(.9)}" rx="${W(.05)}" fill="#f0b030" stroke="#8a5a10" stroke-width="${W(.03)}" opacity=".95"/><path d="M${W(x+.28)} ${W(-2.2)}q${W(.3)} 0 ${W(.3)} ${W(.3)}t${W(-.3)} ${W(.3)}" stroke="#d8d0c0" stroke-width="${W(.08)}" fill="none"/><path d="M${W(x-.32)} ${W(-2.4)}q${W(.1)} ${W(-.25)} ${W(.22)} ${W(-.05)}q${W(.1)} ${W(-.25)} ${W(.22)} ${W(-.02)}q${W(.12)} ${W(-.22)} ${W(.2)} ${W(.07)}Z" fill="#fffbe8"/>${[0,1,2].map(i=>`<circle cx="${W(x-.15+i*.15)}" r="${W(.025)}" fill="#fff8d0"><animate attributeName="cy" values="${W(-1.6)};${W(-2.35)}" dur="${1+i*.3}s" begin="${k*.2}s" repeatCount="indefinite"/></circle>`).join("")}`);
+  // Laterne
+  s+=`<g><animateTransform attributeName="transform" type="rotate" values="-3 ${W(NC/2)} ${W(-12)};3 ${W(NC/2)} ${W(-12)};-3 ${W(NC/2)} ${W(-12)}" dur="4s" repeatCount="indefinite"/><path d="M${W(NC/2)} ${W(-12)}V${W(-9.2)}" stroke="#2a1a0a" stroke-width="${W(.04)}"/><circle cx="${W(NC/2)}" cy="${W(-8.7)}" r="${W(1.4)}" fill="#ffb040" opacity=".18"/><rect x="${W(NC/2-.25)}" y="${W(-9.2)}" width="${W(.5)}" height="${W(.7)}" fill="#ffd070" stroke="#2a1a0a" stroke-width="${W(.05)}"/></g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   A:{de:"Aufenthaltsraum",tr:"Dinlenme salonu",floor:"pubCarpet",a:"#7a2a3a",b:"#3a1018",lab:[4,3.5,4]},
   T:{de:"Toilette",tr:"Tuvalet",floor:"tinTile",a:"#e6e2dc",b:"#8a8478"},
@@ -5544,6 +5585,29 @@ const LEVELS=[
  title:{de:"Der Supermarkt",tr:"Süpermarket"},
  intro:{de:"Hier wirst du immer fündig … oder ermordet.",tr:"Burada her zaman aradığını bulursun … ya da öldürülürsün."},
  rooms:["KKKKKLLLL","KKKKKLLLL","KKKKKLLRR","SSSSSGGRR","SSSSSGGRR","SSSSSGGRR","SSSSSGGRR","SSSSSGGGG","SSSSSGGGG"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*37.1)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#eef2f4"/>`;
+  for(let x=X0;x<X1;x+=2)s+=`<rect x="${W(x)}" y="${W(-12.6)}" width="${W(1.2)}" height="${W(.15)}" fill="#fff" opacity=".9"/>`;
+  const C=["#e8303a","#2a7ad0","#f0c020","#3aa04a","#ff8a20","#8a3ad0","#f0f0f0","#2ab0b0","#c8a070","#e86aa8"];
+  const prod=(x,y,k)=>{const t=k%5,c=C[Math.floor(rnd(k)*C.length)],c2=C[Math.floor(rnd(k+7)*C.length)];
+   if(t==0)return `<rect x="${W(x-.18)}" y="${W(y-.75)}" width="${W(.36)}" height="${W(.75)}" fill="${c}" stroke="#00000040" stroke-width="${W(.015)}"/><rect x="${W(x-.14)}" y="${W(y-.55)}" width="${W(.28)}" height="${W(.25)}" fill="${c2}"/>`;
+   if(t==1)return `<rect x="${W(x-.13)}" y="${W(y-.4)}" width="${W(.26)}" height="${W(.4)}" rx="${W(.03)}" fill="#c8ccd4" stroke="#00000040" stroke-width="${W(.015)}"/><rect x="${W(x-.13)}" y="${W(y-.32)}" width="${W(.26)}" height="${W(.2)}" fill="${c}"/>`;
+   if(t==2)return `<path d="M${W(x-.12)} ${W(y)}V${W(y-.5)}Q${W(x-.12)} ${W(y-.62)} ${W(x-.05)} ${W(y-.68)}V${W(y-.8)}H${W(x+.05)}V${W(y-.68)}Q${W(x+.12)} ${W(y-.62)} ${W(x+.12)} ${W(y-.5)}V${W(y)}Z" fill="${c}" opacity=".85" stroke="#00000040" stroke-width="${W(.015)}"/><rect x="${W(x-.11)}" y="${W(y-.38)}" width="${W(.22)}" height="${W(.16)}" fill="#fff"/>`;
+   if(t==3)return `<path d="M${W(x-.2)} ${W(y)}V${W(y-.45)}L${W(x-.1)} ${W(y-.55)}H${W(x+.1)}L${W(x+.2)} ${W(y-.45)}V${W(y)}Z" fill="${c}" stroke="#00000040" stroke-width="${W(.015)}"/><ellipse cx="${W(x)}" cy="${W(y-.25)}" rx="${W(.1)}" ry="${W(.08)}" fill="#fff"/>`;
+   return `<ellipse cx="${W(x)}" cy="${W(y-.2)}" rx="${W(.2)}" ry="${W(.2)}" fill="${["#f0a020","#e8302a","#8ac83a","#ffd030"][k%4]}"/><circle cx="${W(x+.25)}" cy="${W(y-.18)}" r="${W(.17)}" fill="${["#ffd030","#8ac83a","#e8302a","#f0a020"][k%4]}"/>`;};
+  // Regale
+  const shelves=[-9.2,-7.6,-6,-4.4,-2.8];
+  s+=`<rect x="${W(X0)}" y="${W(-10.3)}" width="${W(X1-X0)}" height="${W(9.3)}" fill="#d8dce4"/>`;
+  shelves.forEach((y,r)=>{let k=r*100;for(let x=X0+2.3;x<X1-2;){const t=k%5,w=[.42,.3,.3,.45,.6][t];x+=w/2;s+=prod(x,y,k);x+=w/2+.03;k++;}
+   s+=`<rect x="${W(X0)}" y="${W(y)}" width="${W(X1-X0)}" height="${W(.18)}" fill="#8a8e98"/><rect x="${W(X0)}" y="${W(y+.02)}" width="${W(X1-X0)}" height="${W(.12)}" fill="#f8f8f8"/>`;
+   for(let x=X0+2.3;x<X1-2;x+=1.3)s+=`<rect x="${W(x)}" y="${W(y+.03)}" width="${W(.35)}" height="${W(.1)}" fill="${rnd(x+r)>.8?"#ffd020":"#fff"}" stroke="#888" stroke-width="${W(.01)}"/>`;});
+  for(let x=-3.5;x<NC+4;x+=3.6)s+=`<rect x="${W(x)}" y="${W(-10.3)}" width="${W(.12)}" height="${W(9.3)}" fill="#7a7e88"/>`;
+  // Hängeschilder
+  [[NC*.2,"SALE","#e8202a"],[NC*.8,"-50%","#f0c020"]].forEach(([x,t,c],k)=>s+=`<g><animateTransform attributeName="transform" type="rotate" values="-4 ${W(x)} ${W(-12.5)};4 ${W(x)} ${W(-12.5)};-4 ${W(x)} ${W(-12.5)}" dur="${3+k}s" repeatCount="indefinite"/><path d="M${W(x)} ${W(-12.5)}V${W(-11.2)}" stroke="#888" stroke-width="${W(.02)}"/><rect x="${W(x-.7)}" y="${W(-11.2)}" width="${W(1.4)}" height="${W(.6)}" rx="${W(.08)}" fill="${c}"/><text x="${W(x)}" y="${W(-10.75)}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${W(.38)}" fill="${k?"#111":"#fff"}">${t}</text></g>`);
+  // Einkaufswagen fährt durch
+  s+=`<rect x="${W(X0)}" y="${W(-1)}" width="${W(X1-X0)}" height="${W(1)}" fill="#c8ccd0"/>`;
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(X0)} 0;${W(X1)} 0" dur="14s" repeatCount="indefinite"/><path d="M${W(-.9)} ${W(-1.9)}H${W(.6)}L${W(.4)} ${W(-.9)}H${W(-.7)}Z" fill="none" stroke="#5a6070" stroke-width="${W(.06)}"/>${[0,1,2,3].map(i=>`<path d="M${W(-.65+i*.35)} ${W(-1.9)}L${W(-.55+i*.3)} ${W(-.9)}" stroke="#5a6070" stroke-width="${W(.025)}"/>`).join("")}<path d="M${W(-.9)} ${W(-1.9)}L${W(-1.2)} ${W(-2.1)}" stroke="#e8202a" stroke-width="${W(.08)}"/><circle cx="${W(-.55)}" cy="${W(-.75)}" r="${W(.12)}" fill="#222"/><circle cx="${W(.3)}" cy="${W(-.75)}" r="${W(.12)}" fill="#222"/>${prod(-.4,-1.85,3)+prod(0,-1.85,0)+prod(.3,-1.85,4)}</g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.55">${s}</svg>`;},
  roomNames:{
   K:{de:"Kasse",tr:"Kasa",floor:"checker",a:"#fbf3e8",b:"#f4dcc0"},
   L:{de:"Lagerraum",tr:"Depo",floor:"checker",a:"#d8d2cc",b:"#c8c0b8",row:1},
@@ -5615,6 +5679,31 @@ const LEVELS=[
  title:{de:"Kingsize-Betten",tr:"King Size Yataklar"},
  intro:{de:"Das könnte unser erster Fall von Königsmord sein.",tr:"Bu, ilk kral cinayeti vakamız olabilir."},
  rooms:["BBKKKGGGG","BBKKKGGGG","BBKKKGGGG","BBKKKEEEE","SSSSEEEEE","SSSSEEEEE","SSSSWWWWW","SSSSWWWWW","SSSSWWWWW"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*11.9)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#e8e0f0"/>`;
+  for(let x=X0;x<X1;x+=1.4)s+=`<rect x="${W(x)}" y="${W(-13)}" width="${W(.7)}" height="${W(13)}" fill="#efe8f6"/>`;
+  s+=`<rect x="${W(X0)}" y="${W(-1.6)}" width="${W(X1-X0)}" height="${W(1.6)}" fill="#c8b8a0"/>`;
+  // Betten-Reihe (Seitenansicht)
+  const BC=[["#7a9ad8","#fff"],["#e8a0b8","#fff8f8"],["#8ac8a8","#fff"],["#f0c870","#fff"],["#b8a0e0","#fff"]];
+  const bed=(x,k)=>{const [q,pl]=BC[k%5];return `<rect x="${W(x-1.35)}" y="${W(-3.4)}" width="${W(.2)}" height="${W(2)}" rx="${W(.06)}" fill="#8a5a3a"/><rect x="${W(x+1.15)}" y="${W(-2.5)}" width="${W(.2)}" height="${W(1.1)}" rx="${W(.06)}" fill="#8a5a3a"/><rect x="${W(x-1.2)}" y="${W(-2.3)}" width="${W(2.4)}" height="${W(.5)}" rx="${W(.1)}" fill="#f4f0e8" stroke="#a89878" stroke-width="${W(.02)}"/><rect x="${W(x-1.15)}" y="${W(-1.85)}" width="${W(2.3)}" height="${W(.2)}" fill="#8a5a3a"/><path d="M${W(x-1.3)} ${W(-1.6)}v${W(.2)}M${W(x+1.3)} ${W(-1.6)}v${W(.2)}" stroke="#6a4028" stroke-width="${W(.1)}"/><ellipse cx="${W(x-.85)}" cy="${W(-2.45)}" rx="${W(.35)}" ry="${W(.18)}" fill="${pl}" stroke="#c8c0d0" stroke-width="${W(.02)}"/><path d="M${W(x-.5)} ${W(-2.35)}Q${W(x+.3)} ${W(-2.6)} ${W(x+1.2)} ${W(-2.35)}V${W(-1.95)}H${W(x-.5)}Z" fill="${q}" stroke="#00000030" stroke-width="${W(.02)}"/><rect x="${W(x+.2)}" y="${W(-1.6)}" width="${W(.6)}" height="${W(.35)}" fill="#fff" stroke="#c8c0b0" stroke-width="${W(.02)}"/><text x="${W(x+.5)}" y="${W(-1.36)}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${W(.16)}" fill="#c8202a">${[399,549,699,299,899][k%5]}€</text>`;};
+  for(let i=0,x=-3.6;x<NC+4;x+=2.9,i++)s+=bed(x,i);
+  // Traumblase
+  const cx=NC/2,cy=-4.9;s+=`<circle cx="${W(cx-2.4)}" cy="${W(-2.9)}" r="${W(.1)}" fill="#fff" stroke="#c8b8e0" stroke-width="${W(.03)}"/><circle cx="${W(cx-2.1)}" cy="${W(-3.3)}" r="${W(.16)}" fill="#fff" stroke="#c8b8e0" stroke-width="${W(.03)}"/>`;
+  let cl="";for(let i=0;i<14;i++){const a=i/14*6.283;cl+=`<circle cx="${W(cx+Math.cos(a)*2.4)}" cy="${W(cy+Math.sin(a)*1.25)}" r="${W(.5)}" fill="#fff"/>`;}
+  s+=`<g stroke="#c8b8e0" stroke-width="${W(.06)}">${cl.replace(/fill="#fff"/g,'fill="#fff"')}</g><ellipse cx="${W(cx)}" cy="${W(cy)}" rx="${W(2.4)}" ry="${W(1.25)}" fill="#fff"/>${cl.replace(/<circle /g,'<circle stroke="none" ').replace(/r="[^"]*"/g,m=>m)}`;
+  s+=`<defs><clipPath id="db116"><ellipse cx="${W(cx)}" cy="${W(cy)}" rx="${W(2.7)}" ry="${W(1.55)}"/></clipPath></defs><g clip-path="url(#db116)"><rect x="${W(cx-4)}" y="${W(cy+.6)}" width="${W(8)}" height="${W(2)}" fill="#a8d888"/>`;
+  // Zaun
+  s+=`<path d="M${W(cx-.35)} ${W(cy+.65)}V${W(cy-.15)}M${W(cx+.35)} ${W(cy+.65)}V${W(cy-.15)}M${W(cx-.5)} ${W(cy+.05)}H${W(cx+.5)}M${W(cx-.5)} ${W(cy+.35)}H${W(cx+.5)}" stroke="#a8784a" stroke-width="${W(.09)}"/>`;
+  // Schäfchen springen über den Zaun
+  const sheep=`<g>${[[-.18,-.05],[0,-.12],[.18,-.05],[-.1,.06],[.1,.06]].map(([a,b])=>`<circle cx="${W(a)}" cy="${W(b)}" r="${W(.16)}" fill="#fff" stroke="#b8b0c0" stroke-width="${W(.02)}"/>`).join("")}<ellipse cx="${W(.3)}" cy="${W(-.06)}" rx="${W(.11)}" ry="${W(.09)}" fill="#3a3a42"/><circle cx="${W(.33)}" cy="${W(-.08)}" r="${W(.02)}" fill="#fff"/><path d="M${W(-.12)} ${W(.15)}v${W(.18)}M${W(.12)} ${W(.15)}v${W(.18)}" stroke="#3a3a42" stroke-width="${W(.05)}"/></g>`;
+  for(let k=0;k<4;k++){s+=`<g><animateMotion path="M${W(cx-2.5)} ${W(cy+.35)}H${W(cx-1)}Q${W(cx)} ${W(cy-1.4)} ${W(cx+1)} ${W(cy+.35)}H${W(cx+2.5)}" keyPoints="0;1" keyTimes="0;1" dur="6s" begin="${-k*1.5}s" repeatCount="indefinite"/>${sheep}</g>`;}
+  // Zähler 1..∞
+  s+=`<text x="${W(cx+1.5)}" y="${W(cy-.5)}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${W(.5)}" fill="#8a7ab8">${["1","2","3","4"].map((n,i)=>`<tspan opacity="0">${n}<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.22;.25" dur="6s" begin="${i*1.5+.3}s" repeatCount="indefinite"/></tspan>`).join("")}</text></g>`;
+  // Zzz
+  for(let k=0;k<3;k++)s+=`<text x="${W(cx-2.9)}" y="${W(-2.6)}" font-family="Georgia,serif" font-weight="700" font-size="${W(.35+k*.1)}" fill="#8a7ab8" opacity="0">z<animate attributeName="opacity" values="0;1;0" dur="3s" begin="${k}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${W(-.6)} ${W(-1.2)}" dur="3s" begin="${k}s" repeatCount="indefinite"/></text>`;
+  // Sterne
+  for(let k=0;k<10;k++)s+=`<path d="M0 ${W(-.15)}L${W(.04)} 0L0 ${W(.15)}L${W(-.04)} 0ZM${W(-.15)} 0L0 ${W(.04)}L${W(.15)} 0L0 ${W(-.04)}Z" fill="#c8b0f0" transform="translate(${W(X0+3+rnd(k)*(X1-X0-6))} ${W(-12+rnd(k+5)*4)})"><animate attributeName="opacity" values="0;1;0" dur="${(2+rnd(k+8)*2).toFixed(1)}s" repeatCount="indefinite"/></path>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.65">${s}</svg>`;},
  roomNames:{
   B:{de:"Badezimmer",tr:"Banyo",floor:"plain",a:"#f2dede"},
   K:{de:"Küche",tr:"Mutfak",floor:"diamond",a:"#c8c4e0",b:"#ecebf4"},
@@ -5754,6 +5843,32 @@ const LEVELS=[
  intro:{de:"Immerhin mussten wir für die Ermittlungen nicht weit fahren.",tr:"En azından soruşturma için uzağa gitmemiz gerekmedi."},
  general:[{de:"Es gab keinen **leeren** Raum.",tr:"**Boş** oda yoktu."}],
  rooms:["XXXXGGZZZ","XXGGGGZZZ","GGGGGVZZZ","GGGGGVVVV","GGGGGVVVV","EEEEEVVVV","EEEEECCCC","EEEEECCCC","EEEEECCCC"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const x0=-.3,x1=NC+.3,yb=-1.0,L=x1-x0;
+  s+=`<defs><radialGradient id="bl118"><stop offset="0" stop-color="#9ad8ff" stop-opacity=".95"/><stop offset=".35" stop-color="#2a8aff" stop-opacity=".55"/><stop offset="1" stop-color="#2a6aff" stop-opacity="0"/></radialGradient><radialGradient id="rd118"><stop offset="0" stop-color="#ffb0b0" stop-opacity=".9"/><stop offset=".35" stop-color="#ff3a3a" stop-opacity=".5"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></radialGradient><linearGradient id="bd118" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8dee6"/></linearGradient></defs>`;
+  const X=t=>x0+t*L;
+  const flash=(x,y,b,g)=>`<circle cx="${W(x)}" cy="${W(y)}" r="${W(2.6)}" fill="url(#${g})" opacity="0"><animate attributeName="opacity" values="1;0;0;1;0;0;0;0" dur="1s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+  // Limousine
+  const yr=yb-1.5,yw=yb-2.7;
+  let v=`<path d="M${W(X(0))} ${W(yb-.25)}V${W(yr+.15)}Q${W(X(0))} ${W(yr)} ${W(X(.04))} ${W(yr)}H${W(X(.24))}L${W(X(.36))} ${W(yw)}H${W(X(.68))}L${W(X(.8))} ${W(yr)}H${W(X(.97))}Q${W(X(1))} ${W(yr)} ${W(X(1))} ${W(yr+.25)}V${W(yb-.25)}Z" fill="url(#bd118)" stroke="#1a2230" stroke-width="${W(.06)}" stroke-linejoin="round"/>`;
+  v+=`<path d="M${W(X(.27))} ${W(yr-.06)}L${W(X(.37))} ${W(yw+.15)}H${W(X(.5))}V${W(yr-.06)}Z" fill="#7ab8e0" stroke="#1a2230" stroke-width="${W(.04)}"/><path d="M${W(X(.52))} ${W(yr-.06)}V${W(yw+.15)}H${W(X(.67))}L${W(X(.77))} ${W(yr-.06)}Z" fill="#7ab8e0" stroke="#1a2230" stroke-width="${W(.04)}"/>`;
+  v+=`<path d="M${W(X(.51))} ${W(yw)}V${W(yb-.25)}M${W(X(.25))} ${W(yr)}V${W(yb-.25)}M${W(X(.78))} ${W(yr)}V${W(yb-.25)}" stroke="#1a2230" stroke-width="${W(.03)}"/>`;
+  // blaue Streifen + Schachbrett
+  v+=`<rect x="${W(X(0))}" y="${W(yr+.35)}" width="${W(L)}" height="${W(.4)}" fill="#1a4ab0"/>`;for(let i=0;i<Math.floor(L/.25);i++)v+=`<rect x="${W(X(0)+i*.25)}" y="${W(yr+.75+(i%2)*.12)}" width="${W(.25)}" height="${W(.12)}" fill="#1a4ab0"/>`;
+  v+=`<text x="${W(X(.52))}" y="${W(yr+.67)}" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="${W(.34)}" fill="#fff" letter-spacing="${W(.05)}">POLICE</text>`;
+  // Stern-Abzeichen
+  const sx=X(.39),sy=yr+1.3;let st="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?.12:.28;st+=(i?"L":"M")+W(sx+Math.cos(a)*r)+" "+W(sy+Math.sin(a)*r);}v+=`<path d="${st}Z" fill="#e8c040" stroke="#8a6a10" stroke-width="${W(.02)}"/>`;
+  v+=`<rect x="${W(X(1)-.2)}" y="${W(yr+.25)}" width="${W(.2)}" height="${W(.25)}" fill="#ffe680"/><rect x="${W(X(0))}" y="${W(yr+.25)}" width="${W(.16)}" height="${W(.25)}" fill="#e8203a"/><path d="M${W(X(.46))} ${W(yr+.95)}h${W(.3)}M${W(X(.6))} ${W(yr+.95)}h${W(.3)}" stroke="#1a2230" stroke-width="${W(.05)}" stroke-linecap="round"/>`;
+  // Lichtbalken blau/rot
+  const lx=X(.43),lw=X(.62)-lx;
+  v+=`<rect x="${W(lx)}" y="${W(yw-.3)}" width="${W(lw)}" height="${W(.3)}" rx="${W(.08)}" fill="#2a3040" stroke="#1a2230" stroke-width="${W(.04)}"/><rect x="${W(lx+.06)}" y="${W(yw-.25)}" width="${W(lw/2-.09)}" height="${W(.2)}" rx="${W(.05)}" fill="#2a7aff"><animate attributeName="fill" values="#bfe6ff;#1a4aa0;#1a4aa0;#bfe6ff;#1a4aa0;#1a4aa0;#1a4aa0;#1a4aa0" dur="1s" repeatCount="indefinite"/></rect><rect x="${W(lx+lw/2+.03)}" y="${W(yw-.25)}" width="${W(lw/2-.09)}" height="${W(.2)}" rx="${W(.05)}" fill="#e83a3a"><animate attributeName="fill" values="#801010;#801010;#801010;#801010;#ffc0c0;#801010;#801010;#ffc0c0" dur="1s" repeatCount="indefinite"/></rect>`;
+  const wheel=(x)=>`<g><circle cx="${W(x)}" cy="${W(yb)}" r="${W(.6)}" fill="#1a1c22" stroke="#0a0a10" stroke-width="${W(.05)}"/><circle cx="${W(x)}" cy="${W(yb)}" r="${W(.3)}" fill="#a8b0bc"/><g><animateTransform attributeName="transform" type="rotate" from="0 ${W(x)} ${W(yb)}" to="360 ${W(x)} ${W(yb)}" dur=".6s" repeatCount="indefinite"/>${[0,1,2,3,4].map(i=>`<path d="M${W(x)} ${W(yb)}l${W(.26*Math.cos(i*1.2566))} ${W(.26*Math.sin(i*1.2566))}" stroke="#5a6270" stroke-width="${W(.06)}"/>`).join("")}</g></g>`;
+  const wheels=wheel(X(.16))+wheel(X(.84));
+  s+=flash(lx+lw*.25,yw-.2,0,"bl118")+flash(lx+lw*.75,yw-.2,.5,"rd118");
+  s+=`<rect x="${W(-1.2)}" y="${W(-8.4)}" width="${W(NC+2.4)}" height="${W(8.4)}" fill="#2a6aff" opacity="0"><animate attributeName="opacity" values=".14;0;0;0;0;0;0;0" dur="1s" repeatCount="indefinite"/></rect><rect x="${W(-1.2)}" y="${W(-8.4)}" width="${W(NC+2.4)}" height="${W(8.4)}" fill="#ff2a2a" opacity="0"><animate attributeName="opacity" values="0;0;0;0;.12;0;0;.1" dur="1s" repeatCount="indefinite"/></rect>`;
+  s+=`<rect x="${W(-1.2)}" y="${W(yb+.55)}" width="${W(NC+2.4)}" height="${W(.25)}" fill="#3a3a44"/>`;
+  for(let i=0;i<6;i++)s+=`<rect x="${W(-1+i*2)}" y="${W(yb+.64)}" width="${W(.9)}" height="${W(.06)}" fill="#e8e8e8"><animateTransform attributeName="transform" type="translate" values="0 0;${W(-2)} 0" dur=".6s" repeatCount="indefinite"/></rect>`;
+  s+=`<g opacity=".62"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.04)};0 0;0 ${W(.02)};0 0" dur=".4s" repeatCount="indefinite"/>${v}</g>${wheels}</g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   X:{de:"Asservatenkammer",tr:"Delil odası",floor:"plain",a:"#9a98ac",top:true},
   G:{de:"Großraumbüro",tr:"Açık ofis",floor:"checker",a:"#b4b2c4",b:"#9c9aae"},
@@ -6185,6 +6300,29 @@ const LEVELS=[
  title:{de:"Elektroladen",tr:"Elektronik Mağazası"},
  intro:{de:"Hier stand wohl jemand sehr unter Spannung.",tr:"Burada biri epey gerilim altındaymış galiba."},
  rooms:["LLLLRRRR","LLLLRRRR","LLLLRRRR","CCKKKKMM","CCKKKKMM","CCCMMMMM","CCCMMMMM","CCCMMMMM"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#1e2430"/>`;
+  for(let x=X0;x<X1;x+=.6)s+=`<path d="M${W(x)} ${W(-13)}V0" stroke="#262e3c" stroke-width="${W(.02)}"/>`;
+  const O=`stroke="#0a0e14" stroke-width="${W(.03)}"`;
+  // Ausstellungstische mit Geräten
+  const shelf=y=>`<rect x="${W(X0)}" y="${W(y)}" width="${W(X1-X0)}" height="${W(.16)}" fill="#e8ecf0"/><rect x="${W(X0)}" y="${W(y+.16)}" width="${W(X1-X0)}" height="${W(.06)}" fill="#8a94a4"/>`;
+  const laptop=(x,y)=>`<path d="M${W(x-.8)} ${W(y)}L${W(x-.65)} ${W(y-1.1)}H${W(x+.65)}L${W(x+.8)} ${W(y)}Z" fill="#c8ccd4" ${O}/><rect x="${W(x-.58)}" y="${W(y-1.03)}" width="${W(1.16)}" height="${W(.95)}" fill="#2a6ad8"><animate attributeName="fill" values="#2a6ad8;#3ac0a0;#e8604a;#2a6ad8" dur="6s" repeatCount="indefinite"/></rect><rect x="${W(x-.95)}" y="${W(y-.04)}" width="${W(1.9)}" height="${W(.1)}" rx="${W(.04)}" fill="#a8acb4" ${O}/>`;
+  const phone=(x,y,c)=>`<rect x="${W(x-.2)}" y="${W(y-.8)}" width="${W(.4)}" height="${W(.8)}" rx="${W(.07)}" fill="#111" ${O}/><rect x="${W(x-.16)}" y="${W(y-.74)}" width="${W(.32)}" height="${W(.66)}" rx="${W(.04)}" fill="${c}"/>${[0,1,2].map(i=>`<rect x="${W(x-.11+i*.09)}" y="${W(y-.6)}" width="${W(.06)}" height="${W(.06)}" rx="${W(.015)}" fill="#fff" opacity=".8"/>`).join("")}`;
+  const cam=(x,y)=>`<rect x="${W(x-.5)}" y="${W(y-.65)}" width="${W(1)}" height="${W(.65)}" rx="${W(.08)}" fill="#2a2a2e" ${O}/><rect x="${W(x-.35)}" y="${W(y-.8)}" width="${W(.35)}" height="${W(.16)}" fill="#2a2a2e" ${O}/><circle cx="${W(x+.08)}" cy="${W(y-.32)}" r="${W(.25)}" fill="#4a4e58" ${O}/><circle cx="${W(x+.08)}" cy="${W(y-.32)}" r="${W(.14)}" fill="#1a2a4a"/><circle cx="${W(x+.04)}" cy="${W(y-.36)}" r="${W(.04)}" fill="#fff" opacity=".7"/><circle cx="${W(x+.38)}" cy="${W(y-.55)}" r="${W(.04)}" fill="#e83a2a"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>`;
+  const head=(x,y,c)=>`<path d="M${W(x-.4)} ${W(y-.1)}V${W(y-.45)}A${W(.4)} ${W(.45)} 0 0 1 ${W(x+.4)} ${W(y-.45)}V${W(y-.1)}" stroke="#2a2a2e" stroke-width="${W(.08)}" fill="none"/><rect x="${W(x-.5)}" y="${W(y-.45)}" width="${W(.2)}" height="${W(.45)}" rx="${W(.08)}" fill="${c}" ${O}/><rect x="${W(x+.3)}" y="${W(y-.45)}" width="${W(.2)}" height="${W(.45)}" rx="${W(.08)}" fill="${c}" ${O}/>`;
+  const kb=(x,y)=>{let g=`<rect x="${W(x-.9)}" y="${W(y-.3)}" width="${W(1.8)}" height="${W(.3)}" rx="${W(.05)}" fill="#3a3e48" ${O}/>`;for(let r=0;r<2;r++)for(let c=0;c<11;c++)g+=`<rect x="${W(x-.84+c*.155)}" y="${W(y-.26+r*.13)}" width="${W(.12)}" height="${W(.1)}" rx="${W(.015)}" fill="${["#ff4a8a","#ffb040","#4ad0ff","#7aff6a"][(c+r)%4]}" opacity=".85"><animate attributeName="opacity" values=".4;1;.4" dur="2s" begin="${(c*.1).toFixed(1)}s" repeatCount="indefinite"/></rect>`;return g;};
+  const tv=(x,y)=>`<rect x="${W(x-1.3)}" y="${W(y-1.6)}" width="${W(2.6)}" height="${W(1.5)}" rx="${W(.06)}" fill="#111" ${O}/><rect x="${W(x-1.22)}" y="${W(y-1.52)}" width="${W(2.44)}" height="${W(1.34)}" fill="#3a8ad0"><animate attributeName="fill" values="#3a8ad0;#e88a3a;#3ab070;#a84ad0;#3a8ad0" dur="8s" repeatCount="indefinite"/></rect><path d="M${W(x-1.22)} ${W(y-.5)}L${W(x-.4)} ${W(y-1)}L${W(x+.3)} ${W(y-.6)}L${W(x+1.22)} ${W(y-1.2)}V${W(y-.18)}H${W(x-1.22)}Z" fill="#00000050"/><rect x="${W(x-.1)}" y="${W(y-.1)}" width="${W(.2)}" height="${W(.1)}" fill="#333"/>`;
+  let s0=s;s='';
+  s+=shelf(-6.3)+shelf(-3.6)+shelf(-1.0);
+  s+=tv(NC/2,-6.3)+laptop(-1.4,-6.3)+laptop(NC+1.4,-6.3);
+  s+=cam(-.2,-3.6)+phone(1,-3.6,"#ff6a8a")+phone(1.6,-3.6,"#4ab0ff")+head(NC/2,-3.6,"#e8302a")+phone(NC-1.6,-3.6,"#ffd040")+cam(NC+.2,-3.6)+phone(NC-1,-3.6,"#7ad06a");
+  s+=kb(-.8,-1.0)+head(NC*.35,-1.0,"#2a2a2e")+kb(NC*.62,-1.0)+head(NC+1.1,-1.0,"#f0f0f0");
+  // Preisschilder
+  for(let x=-2;x<NC+3;x+=1.8)[-6.3,-3.6,-1].forEach((y,i)=>s+=`<rect x="${W(x)}" y="${W(y+.03)}" width="${W(.45)}" height="${W(.12)}" fill="${(x*3+i)%5<1?"#ffd020":"#fff"}"/>`);
+  // Leuchtschild
+  s+=`<text x="${W(NC/2)}" y="${W(-8.3)}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${W(.7)}" fill="#4ad0ff" opacity=".9">ELECTRONICS<animate attributeName="opacity" values=".9;.5;.9;.9" dur="3s" repeatCount="indefinite"/></text>`;
+  s=s0+`<g transform="translate(${W(NC/2)} 0) scale(.8) translate(${W(-NC/2)} 0)">${s}</g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85">${s}</svg>`;},
  roomNames:{
   L:{de:"Lager",tr:"Depo",floor:"vctStrip",a:"#c8cce8",b:"#4a4e6a"},
   R:{de:"Reparaturraum",tr:"Tamir odası",floor:"largePorc",a:"#d4c4e4",b:"#4a3a6a"},
@@ -6325,6 +6463,21 @@ const LEVELS=[
  intro:{de:"Halte Ausschau nach jemandem, der todschick angezogen ist.",tr:"Ölümüne şık giyinmiş birini gözünü dört açarak ara."},
  general:[{de:"Es gab genau **zwei leere** Umkleiden.",tr:"Tam olarak **iki boş** soyunma kabini vardı."}],
  rooms:["112233444","112233444","112233444","VVVVVVV55","VVVVVVV55","VVVVVVV55","VVVVVVV66","VVEEEVV66","VVEEEVV66"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*33.1)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  const O=`stroke="#00000045" stroke-width="${W(.025)}"`;
+  const C=["#e8303a","#2a6ad8","#f0c020","#3aa05a","#ff8ac0","#8a4ad8","#ff8a30","#2ab0b0","#f4f0e8","#3a3a42"];
+  const items=[
+   c=>`<path d="M${W(-.2)} ${W(-.45)}L${W(-.12)} ${W(-.1)}L${W(-.45)} ${W(.45)}H${W(.45)}L${W(.12)} ${W(-.1)}L${W(.2)} ${W(-.45)}Q0 ${W(-.35)} ${W(-.2)} ${W(-.45)}Z" fill="${c}" ${O}/><path d="M${W(-.12)} ${W(-.1)}H${W(.12)}" stroke="#ffffff90" stroke-width="${W(.04)}"/>`,
+   c=>`<path d="M${W(-.28)} ${W(-.4)}H${W(.28)}L${W(.32)} ${W(.45)}H${W(.06)}L0 ${W(-.1)}L${W(-.06)} ${W(.45)}H${W(-.32)}Z" fill="${c}" ${O}/><path d="M${W(-.28)} ${W(-.32)}H${W(.28)}" stroke="#00000040" stroke-width="${W(.04)}"/>`,
+   c=>`<path d="M${W(-.2)} ${W(-.42)}L${W(-.5)} ${W(-.25)}L${W(-.38)} ${W(0)}L${W(-.25)} ${W(-.08)}V${W(.42)}H${W(.25)}V${W(-.08)}L${W(.38)} 0L${W(.5)} ${W(-.25)}L${W(.2)} ${W(-.42)}Q0 ${W(-.28)} ${W(-.2)} ${W(-.42)}Z" fill="${c}" ${O}/>${[0,1,2].map(i=>`<circle cx="0" cy="${W(-.2+i*.18)}" r="${W(.025)}" fill="#fff"/>`).join("")}`,
+   c=>`<path d="M${W(-.32)} ${W(.1)}Q${W(-.32)} ${W(-.35)} 0 ${W(-.35)}Q${W(.32)} ${W(-.35)} ${W(.32)} ${W(.1)}Z" fill="${c}" ${O}/><rect x="${W(-.35)}" y="${W(.05)}" width="${W(.7)}" height="${W(.14)}" rx="${W(.04)}" fill="#fff" opacity=".8"/><circle cx="0" cy="${W(-.4)}" r="${W(.09)}" fill="#fff"/>`,
+   c=>`<path d="M${W(-.5)} ${W(-.08)}H${W(.5)}V${W(.08)}H${W(-.5)}Z" fill="${c}" ${O}/><path d="M${W(.25)} ${W(.08)}L${W(.18)} ${W(.55)}H${W(.36)}L${W(.4)} ${W(.08)}" fill="${c}" ${O}/><path d="M${W(.2)} ${W(.5)}h${W(.15)}M${W(.2)} ${W(.4)}h${W(.17)}" stroke="#fff" stroke-width="${W(.02)}"/>${[-.35,-.15,.05].map(x=>`<path d="M${W(x)} ${W(-.08)}V${W(.08)}" stroke="#ffffff70" stroke-width="${W(.03)}"/>`).join("")}`,
+   c=>`<path d="M${W(-.35)} ${W(-.1)}Q${W(-.35)} ${W(-.4)} 0 ${W(-.4)}Q${W(.35)} ${W(-.4)} ${W(.35)} ${W(-.1)}L${W(.55)} 0H${W(-.55)}Z" fill="${c}" ${O}/><path d="M${W(-.3)} ${W(-.14)}H${W(.3)}" stroke="#00000040" stroke-width="${W(.05)}"/>`,
+   c=>`<path d="M${W(-.2)} ${W(-.4)}L${W(-.45)} ${W(-.2)}L${W(-.35)} ${W(-.05)}L${W(-.22)} ${W(-.12)}V${W(.35)}H${W(.22)}V${W(-.12)}L${W(.35)} ${W(-.05)}L${W(.45)} ${W(-.2)}L${W(.2)} ${W(-.4)}Q0 ${W(-.32)} ${W(-.2)} ${W(-.4)}Z" fill="${c}" ${O}/>`,
+   c=>`<path d="M${W(-.4)} ${W(-.1)}Q${W(-.4)} ${W(-.25)} ${W(-.25)} ${W(-.25)}H${W(.4)}V${W(-.05)}H${W(-.2)}" fill="${c}" ${O}/><path d="M${W(-.4)} ${W(-.1)}V${W(.4)}H${W(-.15)}V${W(-.05)}" fill="${c}" ${O}/>`];
+  for(let k=0;k<26;k++){const x=X0+3+rnd(k)*(X1-X0-6),d=(6+rnd(k+3)*5).toFixed(1),b=(-rnd(k+6)*11).toFixed(1),dx=(rnd(k+9)-.5)*2.4,sc=(.9+rnd(k+12)*.8).toFixed(2),it=items[k%items.length],c=C[Math.floor(rnd(k+15)*C.length)];
+   s+=`<g><animateMotion path="M${W(x)} ${W(-13.5)}c${W(dx)} ${W(4)} ${W(-dx)} ${W(8)} ${W(dx*.5)} ${W(14)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-25;25;-25" dur="${(2+rnd(k+18)*1.5).toFixed(1)}s" repeatCount="indefinite"/><g transform="scale(${sc})">${it(c)}</g></g></g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   "1":{de:"Umkleide 1",tr:"Kabin 1",floor:"herring",a:"#d8b08a",b:"#a87a52"},
   "2":{de:"Umkleide 2",tr:"Kabin 2",floor:"herring",a:"#d8b08a",b:"#a87a52",top:true},
@@ -7402,6 +7555,12 @@ const LEVELS=[
  general:[],
  info:[],
  rooms:["KKKKKMMWW","KKKKKMMWW","KKKKKMMWW","KKKKKFFFF","KKKKKFFFF","SSSSSSSSS","SSSSSSSSS","LLLSSSSSS","LLLSSSSSS"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*29.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><radialGradient id="lt140" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a5a"/><stop offset=".6" stop-color="#e8302a"/><stop offset="1" stop-color="#a81a14"/></radialGradient><radialGradient id="gw140"><stop offset="0" stop-color="#ffb040" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a20" stop-opacity="0"/></radialGradient></defs>`;
+  const lan=(r)=>`<circle cx="0" cy="0" r="${W(r*2)}" fill="url(#gw140)"/><path d="M0 ${W(-r*1.6)}V${W(-r*1.05)}" stroke="#ffd24d" stroke-width="${W(.03)}"/><rect x="${W(-r*.35)}" y="${W(-r*1.05)}" width="${W(r*.7)}" height="${W(r*.18)}" rx="${W(r*.05)}" fill="#ffd24d" stroke="#8a5a10" stroke-width="${W(.015)}"/><ellipse cx="0" cy="0" rx="${W(r*1.05)}" ry="${W(r*.9)}" fill="url(#lt140)" stroke="#7a1a10" stroke-width="${W(.02)}"/>${[-.6,-.25,.25,.6].map(f=>`<path d="M${W(r*f*.7)} ${W(-r*.88)}Q${W(r*f*1.4)} 0 ${W(r*f*.7)} ${W(r*.88)}" stroke="#ffd24d" stroke-width="${W(.02)}" fill="none" opacity=".7"/>`).join("")}<rect x="${W(-r*.35)}" y="${W(r*.87)}" width="${W(r*.7)}" height="${W(r*.18)}" rx="${W(r*.05)}" fill="#ffd24d" stroke="#8a5a10" stroke-width="${W(.015)}"/><path d="M0 ${W(r*1.05)}V${W(r*1.3)}" stroke="#ffd24d" stroke-width="${W(.03)}"/><g><animateTransform attributeName="transform" type="rotate" values="-8 0 ${W(r*1.3)};8 0 ${W(r*1.3)};-8 0 ${W(r*1.3)}" dur="2s" repeatCount="indefinite"/>${[-.12,-.06,0,.06,.12].map(d=>`<path d="M${W(r*d)} ${W(r*1.3)}V${W(r*2)}" stroke="#e8302a" stroke-width="${W(.03)}"/>`).join("")}</g>`;
+  for(let k=0;k<14;k++){const x=X0+3.5+rnd(k)*(X1-X0-7),r=(.35+rnd(k+3)*.35),d=(13+rnd(k+6)*9).toFixed(1),b=(-rnd(k+9)*22).toFixed(1),sw=(rnd(k+12)-.5)*1.6;
+   s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(x)} ${W(.8)};${W(x+sw)} ${W(-5)};${W(x-sw*.6)} ${W(-13.5)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.85;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-5;5;-5" dur="${(3+rnd(k)*2).toFixed(1)}s" repeatCount="indefinite"/>${lan(r)}</g></g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.8">${s}</svg>`;},
  roomNames:{
   K:{de:"Küche",tr:"Mutfak",floor:"lattice",a:"#efe2d6",b:"#a8704a",lab:[4,0.9,1.8]},
   M:{de:"Toilette (M)",tr:"Tuvalet (E)",floor:"fret",a:"#c8d8e4",b:"#5a7a98",lab:[2,6,2]},
@@ -7473,6 +7632,23 @@ const LEVELS=[
  general:[],
  info:[],
  rooms:["....GGGG.","EEEEGGGG.","EEEEWWWW.","EEEEWWWW.","EEEEWWWW.",".KKSSSBBB",".KKSSSBBB",".KKSSSBBB",".KKSSS..."],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*21.1)*43758.5453;return x-Math.floor(x);};let s="";const cx=NC/2,cy=.6;
+  s+=`<defs><linearGradient id="pt141" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a48"/><stop offset=".6" stop-color="#121218"/><stop offset="1" stop-color="#050508"/></linearGradient><linearGradient id="pi141" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ae0c0"/><stop offset="1" stop-color="#5ae0c0" stop-opacity="0"/></linearGradient><radialGradient id="ha141"><stop offset="0" stop-color="#5ae0c0" stop-opacity=".35"/><stop offset="1" stop-color="#5ae0c0" stop-opacity="0"/></radialGradient></defs>`;
+  s+=`<ellipse cx="${W(cx)}" cy="${W(cy-3)}" rx="${W(6)}" ry="${W(5)}" fill="url(#ha141)"><animate attributeName="opacity" values=".6;1;.6" dur="5s" repeatCount="indefinite"/></ellipse>`;
+  const petal=(a,len,wd,k)=>`<g transform="rotate(${a} ${W(cx)} ${W(cy)})"><path d="M${W(cx)} ${W(cy)}C${W(cx-wd)} ${W(cy-len*.35)} ${W(cx-wd*.8)} ${W(cy-len*.8)} ${W(cx)} ${W(cy-len)}C${W(cx+wd*.8)} ${W(cy-len*.8)} ${W(cx+wd)} ${W(cy-len*.35)} ${W(cx)} ${W(cy)}Z" fill="url(#pt141)" stroke="#5ae0c0" stroke-width="${W(.04)}" stroke-opacity=".7"/><path d="M${W(cx)} ${W(cy-len*.1)}V${W(cy-len*.92)}" stroke="#5ae0c0" stroke-width="${W(.025)}" opacity=".5"/><path d="M${W(cx)} ${W(cy-len*.2)}Q${W(cx-wd*.4)} ${W(cy-len*.55)} ${W(cx)} ${W(cy-len*.88)}" stroke="#5ae0c0" stroke-width="${W(.015)}" fill="none" opacity=".35"/></g>`;
+  // äußere, mittlere, innere Blütenblätter
+  let g="";[-78,-52,-26,26,52,78].forEach((a,k)=>g+=petal(a,5.6,1.5,k));
+  [-62,-34,34,62].forEach((a,k)=>g+=petal(a,6.4,1.6,k+10));
+  [-17,17].forEach((a,k)=>g+=petal(a,7,1.5,k+20));g+=petal(0,7.4,1.5,30);
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.15)};0 0" dur="6s" repeatCount="indefinite"/>${g}`;
+  // Staubgefäße glühen
+  for(let i=0;i<9;i++){const a=(-60+i*15)*Math.PI/180,x=cx+Math.sin(a)*1.1,y=cy-1.6-Math.cos(a)*.6;s+=`<path d="M${W(cx)} ${W(cy-1)}L${W(x)} ${W(y)}" stroke="#5ae0c0" stroke-width="${W(.025)}" opacity=".6"/><circle cx="${W(x)}" cy="${W(y)}" r="${W(.08)}" fill="#bffff0"><animate attributeName="opacity" values=".3;1;.3" dur="${(1.5+i%3*.5)}s" begin="${i*.2}s" repeatCount="indefinite"/></circle>`;}
+  s+=`</g>`;
+  // Blätter (Seerosenblätter) links/rechts
+  [[-1.6,-.4,2.2],[NC+1.6,-.6,2.4]].forEach(([x,y,r])=>s+=`<path d="M${W(x)} ${W(y)}m${W(-r)} 0a${W(r)} ${W(r*.35)} 0 1 0 ${W(r*2)} 0a${W(r)} ${W(r*.35)} 0 1 0 ${W(-r*2)} 0Z" fill="#0e2a24" stroke="#5ae0c0" stroke-width="${W(.03)}" stroke-opacity=".4"/><path d="M${W(x)} ${W(y)}L${W(x+r*.9)} ${W(y-r*.12)}" stroke="#060c10" stroke-width="${W(.08)}"/>`);
+  // aufsteigende Lichtpartikel
+  for(let k=0;k<16;k++){const x=cx+(rnd(k)-.5)*8,d=(5+rnd(k+3)*5).toFixed(1),b=(-rnd(k+6)*10).toFixed(1);s+=`<circle cx="${W(x)}" r="${W(.05)}" fill="#bffff0"><animate attributeName="cy" values="${W(0)};${W(-9)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.8">${s}</svg>`;},
  roomNames:{
   G:{de:"Gästezimmer",tr:"Misafir odası",floor:"teak",a:"#c8a078",b:"#8a6440",lab:[1,6.3,2.4]},
   E:{de:"Esszimmer",tr:"Yemek odası",floor:"goldMarble",a:"#2e2c30",b:"#5a5660",lab:[4,2.3,2.4]},
@@ -8433,6 +8609,12 @@ const LEVELS=[
  general:[{de:"**Keine Frau** war **neben** einem **Tisch**.",tr:"**Hiçbir kadın** bir **masanın yanında değildi**."},{de:"Es gab **keinen leeren Raum**.",tr:"**Boş oda yoktu**."}],
  info:[],
  rooms:["GGGEEEKKK","GGGEEEKKK","GGGEEEKKK","GGGEESSSS","GGGEESSSS","WWWWWSSSS","WWWWWSSSS","WWBBBSSSS","WWBBBSSSS"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*15.1)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  const fl=(k)=>{const c=["#ff8ad0","#f0d84a","#ffffff","#ff6a6a","#b88aff","#ffb070"][k%6],n=5+(k%2);let g="";for(let i=0;i<n;i++)g+=`<ellipse cx="0" cy="${W(-.12)}" rx="${W(.07)}" ry="${W(.12)}" fill="${c}" transform="rotate(${i*360/n})"/>`;return g+`<circle r="${W(.06)}" fill="${k%6==1?"#e8902a":"#f0c020"}"/>`;};
+  for(let k=0;k<34;k++){const x=X0+3+rnd(k)*(X1-X0-6),d=(6+rnd(k+3)*6).toFixed(1),b=(-rnd(k+6)*12).toFixed(1),dx=(rnd(k+9)-.5)*2,sc=(.8+rnd(k+12)*.9).toFixed(2);
+   s+=`<g><animateMotion path="M${W(x)} ${W(-13.5)}c${W(dx)} ${W(4)} ${W(-dx)} ${W(8)} ${W(dx*.6)} ${W(14)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="${(4+rnd(k+15)*4).toFixed(1)}s" repeatCount="indefinite"/><g transform="scale(${sc})">${fl(k)}</g></g></g>`;}
+  for(let k=0;k<14;k++){const x=X0+3+rnd(k+50)*(X1-X0-6),d=(7+rnd(k+53)*5).toFixed(1),b=(-rnd(k+56)*12).toFixed(1);s+=`<g><animateMotion path="M${W(x)} ${W(-13.5)}c${W(1)} ${W(4)} ${W(-1)} ${W(8)} ${W(.6)} ${W(14)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="3s" repeatCount="indefinite"/><ellipse rx="${W(.09)}" ry="${W(.05)}" fill="${["#ff8ad0","#fff","#f0d84a"][k%3]}"/></g></g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.75">${s}</svg>`;},
  roomNames:{
   G:{de:"Gästezimmer",tr:"Misafir odası",floor:"crossT",a:"#f6f6ee",b:"#ccdcc0",lab:[4,1.6,2.4]},
   E:{de:"Esszimmer",tr:"Yemek odası",floor:"herring",a:"#efe4d2",b:"#d2bea0",lab:[4,4,1.9]},
@@ -8506,6 +8688,21 @@ const LEVELS=[
  general:[{de:"Genau **zwei** Personen saßen auf einem **Stuhl**.",tr:"Tam olarak **iki** kişi bir **sandalyede** oturuyordu."}],
  info:[],
  rooms:["WWDDDDVVV","WWDDDDVVV","WWTTTTTVV","BBTTTTTVV","BBTTTTTVV","BBTTTTTLL","BBTTTTTLL","MMMGGLLLL","MMMMGLLLL"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*45.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7,cx=NC/2;
+  s+=`<defs><radialGradient id="db155" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b8bcc8"/><stop offset="1" stop-color="#4a4e5a"/></radialGradient><clipPath id="dc155"><circle cx="0" cy="0" r="${W(1.1)}"/></clipPath></defs>`;
+  // Laser-Strahlen aus beiden Ecken unten, kreuzen sich
+  const LC=["#ff3ae8","#3ae0ff","#5aff7a","#ffd24d"];
+  for(let k=0;k<8;k++){const left=k%2==0,ox=left?-2:NC+2,oy=0,c=LC[k%4],a0=left?-70+k*4:-110-k*4,a1=left?-30+k*3:-150-k*3,d=(3+k*.4).toFixed(1);
+   s+=`<g><animateTransform attributeName="transform" type="rotate" values="${a0} ${W(ox)} ${W(oy)};${a1} ${W(ox)} ${W(oy)};${a0} ${W(ox)} ${W(oy)}" dur="${d}s" repeatCount="indefinite"/><path d="M${W(ox)} ${W(oy)}h${W(16)}" stroke="${c}" stroke-width="${W(.05)}" opacity=".85"/><path d="M${W(ox)} ${W(oy)}h${W(16)}" stroke="${c}" stroke-width="${W(.25)}" opacity=".18"/></g>`;}
+  // Discokugel hängt und dreht sich
+  const by=-5.9;s+=`<path d="M${W(cx)} ${W(-13)}V${W(by-1.1)}" stroke="#888" stroke-width="${W(.04)}"/><g transform="translate(${W(cx)} ${W(by)})"><circle r="${W(1.1)}" fill="url(#db155)"/><g clip-path="url(#dc155)"><g><animateTransform attributeName="transform" type="translate" values="0 0;${W(-.36)} 0" dur=".9s" repeatCount="indefinite"/>`;
+  for(let r=-6;r<=6;r++)for(let c=-7;c<=8;c++){const x=c*.18,y=r*.18,k=r*31+c;s+=`<rect x="${W(x-.08)}" y="${W(y-.08)}" width="${W(.16)}" height="${W(.16)}" fill="#fff" opacity="${(.1+rnd(k+500)*.5).toFixed(2)}" stroke="#3a3e48" stroke-width="${W(.01)}"><animate attributeName="opacity" values="${(.1+rnd(k+500)*.5).toFixed(2)};1;${(.1+rnd(k+500)*.5).toFixed(2)}" dur="${(1+rnd(k+600)*2).toFixed(1)}s" begin="${(-rnd(k+700)*2).toFixed(1)}s" repeatCount="indefinite"/></rect>`;}
+  s+=`</g></g><circle r="${W(1.1)}" fill="none" stroke="#2a2e38" stroke-width="${W(.04)}"/><ellipse cx="${W(-.35)}" cy="${W(-.4)}" rx="${W(.3)}" ry="${W(.18)}" fill="#fff" opacity=".6" transform="rotate(-30 ${W(-.35)} ${W(-.4)})"/></g>`;
+  // Lichtflecken, die herumwandern
+  for(let k=0;k<16;k++){const c=LC[k%4],x1=X0+3+rnd(k)*(X1-X0-6),y1=-12+rnd(k+3)*11,x2=X0+3+rnd(k+6)*(X1-X0-6),y2=-12+rnd(k+9)*11;s+=`<circle r="${W(.12)}" fill="${c}" opacity=".8"><animate attributeName="cx" values="${W(x1)};${W(x2)};${W(x1)}" dur="${(6+rnd(k+12)*4).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="cy" values="${W(y1)};${W(y2)};${W(y1)}" dur="${(6+rnd(k+12)*4).toFixed(1)}s" repeatCount="indefinite"/></circle>`;}
+  // Funkeln an der Kugel
+  [[-.6,-.7],[.5,-.3],[-.2,.5]].forEach(([dx,dy],i)=>s+=`<path d="M0 ${W(-.3)}L${W(.06)} 0L0 ${W(.3)}L${W(-.06)} 0ZM${W(-.3)} 0L0 ${W(.06)}L${W(.3)} 0L0 ${W(-.06)}Z" fill="#fff" transform="translate(${W(cx+dx)} ${W(by+dy)})" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="${i*.5}s" repeatCount="indefinite"/></path>`);
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.75">${s}</svg>`;},
  roomNames:{
   W:{de:"Toilette (W)",tr:"Tuvalet (K)",floor:"smallT",a:"#2a3a4a",b:"#4a6a80",lab:[2,1,1.9]},
   D:{de:"DJ-Pult",tr:"DJ kabini",floor:"neonZig",a:"#1e1e34",b:"#3ae0ff",lab:[1,4.6,1.6]},
@@ -9340,6 +9537,31 @@ const LEVELS=[
  general:[{de:"Genau **eine** Person war auf einem **Teppich**.",tr:"Bir **halının** üzerinde tam olarak **bir** kişi vardı."},{de:"Es gab genau **einen leeren Raum**.",tr:"Tam olarak **bir boş oda** vardı."}],
  info:[],
  rooms:["1111FF444","1111FF444","1111FF444","2222FFFFF","22222FFFF","3333333FF","3333333FF","FFFFFFFFF","FFFFFFFFF"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*51.7)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7,cx=NC/2;
+  s+=`<defs><linearGradient id="sk165" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0618"/><stop offset=".7" stop-color="#3a1a4a"/><stop offset="1" stop-color="#a84a5a"/></linearGradient><linearGradient id="gl165" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".35" stop-color="#ffe8a0"/><stop offset=".6" stop-color="#d8a840"/><stop offset="1" stop-color="#6a4a14"/></linearGradient><linearGradient id="gw165" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a4410"/><stop offset=".5" stop-color="#c8a040"/><stop offset="1" stop-color="#4a3408"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk165)"/>`;
+  // Suchscheinwerfer
+  [[-1,25],[NC+1,-25]].forEach(([x,a],k)=>s+=`<path d="M${W(x-.1)} 0L${W(x-.9)} ${W(-14)}H${W(x+.9)}Z" fill="#fff8d8" opacity=".12" transform="rotate(${a} ${W(x)} 0)"><animateTransform attributeName="transform" type="rotate" values="${a} ${W(x)} 0;${-a} ${W(x)} 0;${a} ${W(x)} 0" dur="${8+k*2}s" repeatCount="indefinite"/></path>`);
+  // Goldener geschwungener Turm (Y-Form, gold verglast)
+  const tw=(x0,w,h,flip)=>{let g=`<path d="M${W(x0)} 0V${W(-h)}Q${W(x0+w*(flip?.2:.8))} ${W(-h-.6)} ${W(x0+w)} ${W(-h+.2)}V0Z" fill="url(#gl165)" stroke="#5a4010" stroke-width="${W(.03)}"/>`;
+   for(let y=-.4;y>-h+.2;y-=.32)g+=`<path d="M${W(x0+.05)} ${W(y)}H${W(x0+w-.05)}" stroke="#5a4010" stroke-width="${W(.012)}" opacity=".6"/>`;
+   for(let i=1;i<w/.3;i++)g+=`<path d="M${W(x0+i*.3)} 0V${W(-h+.3)}" stroke="#ffffff40" stroke-width="${W(.01)}"/>`;
+   for(let k=0;k<14;k++){const xx=x0+.1+rnd(k+x0*7)*(w-.2),yy=-.4-rnd(k+x0*9)*(h-.8);g+=`<rect x="${W(xx)}" y="${W(yy)}" width="${W(.12)}" height="${W(.14)}" fill="#fff4c0"><animate attributeName="opacity" values="1;.3;1" dur="${(3+rnd(k)*4).toFixed(1)}s" repeatCount="indefinite"/></rect>`;}
+   return g;};
+  s+=tw(cx-3.6,2.2,6.2,0)+tw(cx+1.4,2.2,6.6,1)+tw(cx-1.4,2.8,8.2,0);
+  // Krone auf dem Mittelturm
+  s+=`<path d="M${W(cx-1.4)} ${W(-8.2)}L${W(cx-1.2)} ${W(-9.2)}L${W(cx-.7)} ${W(-8.6)}L${W(cx)} ${W(-9.7)}L${W(cx+.7)} ${W(-8.6)}L${W(cx+1.2)} ${W(-9.2)}L${W(cx+1.4)} ${W(-8.2)}Z" fill="url(#gw165)" stroke="#5a4010" stroke-width="${W(.03)}"/>`;
+  [cx-1.2,cx,cx+1.2].forEach((x,i)=>s+=`<circle cx="${W(x)}" cy="${W(i==1?-9.75:-9.25)}" r="${W(.1)}" fill="#ff3a6a"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" begin="${i*.3}s" repeatCount="indefinite"/></circle>`);
+  // Neonschild mit Lauflichtern
+  const sy=-2.0;s+=`<rect x="${W(cx-1.25)}" y="${W(sy-.55)}" width="${W(2.5)}" height="${W(1.1)}" rx="${W(.15)}" fill="#1a0a14" stroke="#ffd24d" stroke-width="${W(.06)}"/>`;
+  for(let i=0;i<18;i++){const t=i/18,per=2*(2.5+1.1),d=t*per;let x,y;if(d<2.5){x=cx-1.25+d;y=sy-.55;}else if(d<3.6){x=cx+1.25;y=sy-.55+(d-2.5);}else if(d<6.1){x=cx+1.25-(d-3.6);y=sy+.55;}else{x=cx-1.25;y=sy+.55-(d-6.1);}s+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.05)}" fill="#ffd24d"><animate attributeName="opacity" values="1;.15;.15;1" dur="1.2s" begin="${(t*1.2).toFixed(2)}s" repeatCount="indefinite"/></circle>`;}
+  s+=`<text x="${W(cx)}" y="${W(sy+.08)}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="${W(.5)}" fill="#ff5ac8">Grand<animate attributeName="fill" values="#ff5ac8;#ffd24d;#5ae0ff;#ff5ac8" dur="3s" repeatCount="indefinite"/></text><text x="${W(cx)}" y="${W(sy+.42)}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${W(.22)}" fill="#ffd24d" letter-spacing="${W(.08)}">HOTEL ★★★★★</text>`;
+  // Palmen + Springbrunnen-Fontänen
+  const palm=(x,h)=>`<path d="M${W(x)} 0Q${W(x+.2)} ${W(-h*.5)} ${W(x+.05)} ${W(-h)}" stroke="#1a0e14" stroke-width="${W(.12)}" fill="none"/>${[-150,-110,-70,-30,10].map(a=>{const r=a*Math.PI/180,ex=x+.05+Math.cos(r)*1,ey=-h+Math.sin(r)*.8+.35;return `<path d="M${W(x+.05)} ${W(-h)}Q${W((x+.05+ex)/2)} ${W(-h-.25)} ${W(ex)} ${W(ey)}" stroke="#1a0e14" stroke-width="${W(.14)}" fill="none" stroke-linecap="round"/>`;}).join("")}`;
+  s+=palm(-1.8,3)+palm(-.6,2.4)+palm(NC+.6,2.5)+palm(NC+1.8,3.1);
+  s+=`<rect x="${W(X0)}" y="${W(-.5)}" width="${W(X1-X0)}" height="${W(.5)}" fill="#2a5a8a"/>`;
+  for(let i=0;i<7;i++){const x=cx-3+i;s+=`<path d="M${W(x)} ${W(-.4)}Q${W(x+.05)} ${W(-1.6)} ${W(x+.1)} ${W(-.4)}" stroke="#bfe8ff" stroke-width="${W(.05)}" fill="none"><animate attributeName="d" values="M${W(x)} ${W(-.4)}Q${W(x+.05)} ${W(-1.2)} ${W(x+.1)} ${W(-.4)};M${W(x)} ${W(-.4)}Q${W(x+.05)} ${W(-2.6)} ${W(x+.1)} ${W(-.4)};M${W(x)} ${W(-.4)}Q${W(x+.05)} ${W(-1.2)} ${W(x+.1)} ${W(-.4)}" dur="${2+(i%3)*.5}s" begin="${i*.2}s" repeatCount="indefinite"/></path>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   "1":{de:"Zimmer 1",tr:"Oda 1",floor:"lilyDam",a:"#f4e0e0",b:"#c88088",lab:[2,2,1.7]},
   "2":{de:"Zimmer 2",tr:"Oda 2",floor:"lilyDam",a:"#e2e8f4",b:"#7a90c0",lab:[4,3.4,1.7]},
@@ -21071,6 +21293,30 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  id:"on-08",book:"on",chap:2,no:8,size:7,page:"#e4f0e4",glow:"#6ad88a",
  title:{de:"Das Picknick",tr:"Piknik"},
  rooms:["PPPPGGG","PPPPGGG","PPTTGGG","PPTTTGG","PPTTVVV","PPPTVVV","PPPPVVV"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*17.9)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7,cx=NC/2;
+  s+=`<defs><linearGradient id="sk08" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ac8f0"/><stop offset="1" stop-color="#e8f8f0"/></linearGradient><pattern id="ck08" width="${W(.8)}" height="${W(.8)}" patternUnits="userSpaceOnUse"><rect width="${W(.8)}" height="${W(.8)}" fill="#fff"/><rect width="${W(.4)}" height="${W(.8)}" fill="#3a7ad0" opacity=".8"/><rect width="${W(.8)}" height="${W(.4)}" fill="#3a7ad0" opacity=".5"/></pattern><pattern id="wk08" width="${W(.3)}" height="${W(.22)}" patternUnits="userSpaceOnUse"><rect width="${W(.3)}" height="${W(.22)}" fill="#c8904a"/><path d="M0 ${W(.11)}q${W(.075)} ${W(-.1)} ${W(.15)} 0t${W(.15)} 0" stroke="#8a5a24" stroke-width="${W(.03)}" fill="none"/><path d="M0 0V${W(.22)}" stroke="#a8743a" stroke-width="${W(.02)}"/></pattern></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk08)"/><circle cx="${W(NC*.85)}" cy="${W(-10.5)}" r="${W(.8)}" fill="#fff4a0"/>`;
+  for(let k=0;k<3;k++)s+=`<g opacity=".9"><animateTransform attributeName="transform" type="translate" values="${W(X0-3)} 0;${W(X1+3)} 0" dur="${50+k*15}s" begin="${-k*17}s" repeatCount="indefinite"/>${[[0,0,.7],[.6,-.2,.55],[1.15,.05,.45]].map(([dx,dy,r])=>`<circle cx="${W(dx)}" cy="${W(-11.8+k*.7+dy)}" r="${W(r)}" fill="#fff"/>`).join("")}</g>`;
+  s+=`<path d="M${W(X0)} ${W(-7)}Q${W(NC/2)} ${W(-8.2)} ${W(X1)} ${W(-7)}V0H${W(X0)}Z" fill="#8ac860"/>`;
+  // Decke in Perspektive
+  s+=`<path d="M${W(cx-2.6)} ${W(-6)}H${W(cx+2.6)}L${W(cx+4.2)} ${W(-1.2)}H${W(cx-4.2)}Z" fill="url(#ck08)" stroke="#1a4a9a" stroke-width="${W(.04)}"/>`;
+  // Korb
+  const bx=cx,by=-3.2;
+  s+=`<path d="M${W(bx-1.5)} ${W(by-1.2)}L${W(bx-1.2)} ${W(by+.2)}H${W(bx+1.2)}L${W(bx+1.5)} ${W(by-1.2)}Z" fill="url(#wk08)" stroke="#6a4018" stroke-width="${W(.05)}"/><rect x="${W(bx-1.55)}" y="${W(by-1.3)}" width="${W(3.1)}" height="${W(.18)}" rx="${W(.06)}" fill="#a8743a" stroke="#6a4018" stroke-width="${W(.03)}"/>`;
+  s+=`<path d="M${W(bx-1.1)} ${W(by-1.25)}Q${W(bx)} ${W(by-3)} ${W(bx+1.1)} ${W(by-1.25)}" stroke="#8a5a24" stroke-width="${W(.14)}" fill="none"/>`;
+  // Inhalt: Baguette, Weinflasche, Äpfel, Tuch
+  s+=`<path d="M${W(bx-1.2)} ${W(by-1.2)}L${W(bx-.4)} ${W(by-2.6)}" stroke="#d8a050" stroke-width="${W(.28)}" stroke-linecap="round"/>${[0,1,2].map(i=>`<path d="M${W(bx-1.05+i*.25)} ${W(by-1.55-i*.42)}l${W(.12)} ${W(-.08)}" stroke="#a8702a" stroke-width="${W(.03)}"/>`).join("")}`;
+  s+=`<rect x="${W(bx+.45)}" y="${W(by-2.4)}" width="${W(.3)}" height="${W(1.2)}" rx="${W(.08)}" fill="#2a5a2a"/><rect x="${W(bx+.53)}" y="${W(by-2.8)}" width="${W(.14)}" height="${W(.45)}" fill="#2a5a2a"/><rect x="${W(bx+.5)}" y="${W(by-2.85)}" width="${W(.2)}" height="${W(.1)}" fill="#a81a2a"/><rect x="${W(bx+.47)}" y="${W(by-1.95)}" width="${W(.26)}" height="${W(.35)}" fill="#f4ecd8"/>`;
+  [[-.1,-1.4,"#e8303a"],[.2,-1.5,"#8ac83a"],[-.35,-1.45,"#e8303a"]].forEach(([dx,dy,c])=>s+=`<circle cx="${W(bx+dx)}" cy="${W(by+dy)}" r="${W(.2)}" fill="${c}" stroke="#5a1a1a" stroke-width="${W(.02)}"/><path d="M${W(bx+dx)} ${W(by+dy-.18)}l${W(.03)} ${W(-.1)}" stroke="#5a3a1a" stroke-width="${W(.03)}"/>`);
+  s+=`<path d="M${W(bx+.95)} ${W(by-1.2)}q${W(.3)} ${W(.4)} ${W(.15)} ${W(.9)}l${W(.25)} ${W(-.05)}q${W(.1)} ${W(-.5)} ${W(-.15)} ${W(-.85)}Z" fill="url(#ck08)"/>`;
+  // Teller, Sandwiches, Erdbeeren auf der Decke
+  [[cx-2.6,-2.3],[cx+2.6,-2.2]].forEach(([x,y],k)=>s+=`<ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(.6)}" ry="${W(.2)}" fill="#fff" stroke="#c8c8c8" stroke-width="${W(.02)}"/>${k?[0,1,2,3].map(i=>`<path d="M${W(x-.35+i*.22)} ${W(y-.05)}q${W(.08)} ${W(-.2)} ${W(.16)} 0q${W(-.08)} ${W(.15)} ${W(-.16)} 0Z" fill="#e8203a"/><path d="M${W(x-.32+i*.22)} ${W(y-.12)}l${W(.1)} ${W(-.06)}" stroke="#3a9a3a" stroke-width="${W(.03)}"/>`).join(""):`<path d="M${W(x-.4)} ${W(y-.05)}L${W(x+.2)} ${W(y-.3)}L${W(x+.3)} ${W(y)}Z" fill="#f4e0b0" stroke="#c89850" stroke-width="${W(.02)}"/><path d="M${W(x-.35)} ${W(y-.08)}L${W(x+.2)} ${W(y-.28)}" stroke="#7ac850" stroke-width="${W(.04)}"/>`}`);
+  // Schmetterlinge, Bäume
+  const tree=(x,y,r)=>`<path d="M${W(x)} ${W(y)}V${W(y-r*1.3)}" stroke="#6a4a2a" stroke-width="${W(r*.2)}"/><g><animateTransform attributeName="transform" type="skewX" values="0;1.5;0;-1.5;0" dur="7s" repeatCount="indefinite"/><circle cx="${W(x)}" cy="${W(y-r*1.6)}" r="${W(r*.8)}" fill="#3a8a3a"/><circle cx="${W(x-r*.4)}" cy="${W(y-r*1.3)}" r="${W(r*.5)}" fill="#4a9a42"/><circle cx="${W(x+r*.45)}" cy="${W(y-r*1.35)}" r="${W(r*.5)}" fill="#58a84a"/></g>`;
+  s+=tree(-2,-6.8,1.4)+tree(NC+2,-6.6,1.6);
+  for(let k=0;k<3;k++){const c=["#ffb040","#8ac8ff","#ff8ac0"][k];s+=`<g><animateMotion path="M${W(-1+k*3)} ${W(-6)}c${W(1.5)} ${W(-2)} ${W(3)} ${W(1)} ${W(4)} ${W(-1)}s${W(-2)} ${W(-2)} ${W(-4)} ${W(1)}" dur="${10+k*3}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;.2 1;1 1" dur=".3s" repeatCount="indefinite"/><path d="M0 0Q${W(-.2)} ${W(-.22)} ${W(-.18)} ${W(.05)}ZM0 0Q${W(.2)} ${W(-.22)} ${W(.18)} ${W(.05)}Z" fill="${c}"/></g></g>`;}
+  for(let k=0;k<30;k++){const x=X0+3+rnd(k)*(X1-X0-6),y=-.2-rnd(k+40)*6;if(Math.abs(x-cx)<4.3&&y<-1&&y>-6.2)continue;s+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.08)}" fill="${["#fff","#ffd040","#f8a0c0"][k%3]}"/>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   P:{de:"Picknickbereich",tr:"Piknik alanı",floor:"lawnRows",a:"#7cc46c",b:"#2a6a20"},
   G:{de:"Garten",tr:"Bahçe",floor:"daisyLawn",a:"#98d080",b:"#2a6a20"},
@@ -21117,6 +21363,31 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  id:"on-09",book:"on",chap:2,no:9,size:7,page:"#f4e8ec",glow:"#f08ab0",
  title:{de:"Der Blumenladen",tr:"Çiçekçi"},
  rooms:["PPPPPPP","PPPPPPP","SSSSPPP","SSSSKKK","SSSSKKK","SSSSKKK","SSSSKKK"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*23.9)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#f8f0e4"/>`;
+  for(let x=X0;x<X1;x+=1.2)s+=`<rect x="${W(x)}" y="${W(-13)}" width="${W(.6)}" height="${W(13)}" fill="#f0e4d4"/>`;
+  // Blumenarten
+  const tulip=(c)=>`<path d="M${W(-.2)} 0Q${W(-.25)} ${W(-.35)} ${W(-.15)} ${W(-.45)}L${W(-.07)} ${W(-.28)}L0 ${W(-.48)}L${W(.07)} ${W(-.28)}L${W(.15)} ${W(-.45)}Q${W(.25)} ${W(-.35)} ${W(.2)} 0Q0 ${W(.12)} ${W(-.2)} 0Z" fill="${c}" stroke="#00000040" stroke-width="${W(.02)}"/>`;
+  const daisy=(c)=>Array.from({length:10},(_,i)=>`<ellipse cx="0" cy="${W(-.2)}" rx="${W(.07)}" ry="${W(.18)}" fill="${c}" transform="rotate(${i*36})"/>`).join("")+`<circle r="${W(.1)}" fill="#f0b020"/>`;
+  const sun=()=>Array.from({length:14},(_,i)=>`<ellipse cx="0" cy="${W(-.32)}" rx="${W(.08)}" ry="${W(.22)}" fill="#ffc820" transform="rotate(${i*25.7})"/>`).join("")+`<circle r="${W(.2)}" fill="#6a3a14"/>`;
+  const rose=(c)=>`<circle r="${W(.24)}" fill="${c}" stroke="#00000030" stroke-width="${W(.02)}"/><path d="M${W(-.14)} ${W(.02)}q${W(.14)} ${W(-.22)} ${W(.24)} ${W(-.04)}q${W(-.06)} ${W(.16)} ${W(-.18)} ${W(.06)}M${W(-.18)} ${W(-.08)}q${W(.08)} ${W(-.14)} ${W(.24)} ${W(-.1)}" stroke="#00000040" stroke-width="${W(.025)}" fill="none"/>`;
+  const bell=(c)=>[-.15,0,.15].map((d,i)=>`<path d="M${W(d-.07)} ${W(-.1-i*.12)}q${W(.07)} ${W(-.15)} ${W(.14)} 0l${W(.02)} ${W(.08)}h${W(-.18)}Z" fill="${c}"/>`).join("");
+  const KIND=[["t","#e8203a"],["d","#fff"],["s",""],["r","#ff6a9a"],["t","#ffd030"],["b","#7a6ae8"],["r","#e8203a"],["d","#f8b0d8"],["t","#ff8a30"],["t","#c050c8"],["r","#fff0f4"],["b","#4a8ae8"]];
+  const fl=(k,h,dur,del)=>{const [t,c]=KIND[k%KIND.length];const head=t=="t"?tulip(c):t=="d"?daisy(c):t=="s"?sun():t=="r"?rose(c):bell(c);
+   return `<g><animateTransform attributeName="transform" type="rotate" values="-5;5;-5" dur="${dur}s" begin="${del}s" repeatCount="indefinite"/><path d="M0 0Q${W(.08)} ${W(-h/2)} 0 ${W(-h)}" stroke="#3a8a3a" stroke-width="${W(.05)}" fill="none"/><path d="M0 ${W(-h*.35)}q${W(.25)} ${W(-.05)} ${W(.3)} ${W(-.3)}q${W(-.2)} ${W(.02)} ${W(-.3)} ${W(.3)}Z" fill="#4a9a3a"/><path d="M0 ${W(-h*.55)}q${W(-.25)} ${W(-.05)} ${W(-.3)} ${W(-.28)}q${W(.2)} ${W(.02)} ${W(.3)} ${W(.28)}Z" fill="#5aa84a"/><g transform="translate(0 ${W(-h)})">${head}</g></g>`;};
+  // Eimer / Töpfe mit Blumen in Reihen (Regalstufen)
+  const shelf=(y,n,sc,off)=>{let g=`<rect x="${W(X0)}" y="${W(y)}" width="${W(X1-X0)}" height="${W(.25)}" fill="#a8784a" stroke="#6a4424" stroke-width="${W(.03)}"/>`;
+   for(let i=0;i<n;i++){const x=X0+3+(i+.5)*(X1-X0-6)/n,k=i+off,pc=["#5a8ac8","#c8603a","#e8e0d0","#3a3a42","#c89a50"][k%5];
+    g+=`<g transform="translate(${W(x)} ${W(y)}) scale(${sc})">`;
+    for(let j=0;j<5;j++)g+=`<g transform="translate(${W((j-2)*.22)} ${W(-.9)})">${fl(k*5+j,.9+rnd(k*9+j)*.9,(2.6+rnd(k*7+j)*1.6).toFixed(1),(-rnd(k+j)*3).toFixed(1))}</g>`;
+    g+=`<path d="M${W(-.55)} ${W(-1)}L${W(-.42)} 0H${W(.42)}L${W(.55)} ${W(-1)}Z" fill="${pc}" stroke="#00000050" stroke-width="${W(.03)}"/><path d="M${W(-.55)} ${W(-1)}H${W(.55)}" stroke="#ffffff60" stroke-width="${W(.06)}"/></g>`;}
+   return g;};
+  s+=shelf(-8.6,9,.75,0)+shelf(-5.4,8,.9,3)+shelf(-1.6,7,1.1,6);
+  // Ladenschild
+  s+=`<rect x="${W(NC/2-1.8)}" y="${W(-12.6)}" width="${W(3.6)}" height="${W(.9)}" rx="${W(.15)}" fill="#3a6a3a"/><text x="${W(NC/2)}" y="${W(-11.95)}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="${W(.48)}" fill="#fff4e0">Flowers</text>`;
+  // fliegende Blütenblätter
+  for(let k=0;k<14;k++){const x=X0+3+rnd(k+300)*(X1-X0-6),d=(6+rnd(k+310)*5).toFixed(1),b=(-rnd(k+320)*10).toFixed(1);s+=`<g><animateMotion path="M${W(x)} ${W(-13)}c${W(1)} ${W(4)} ${W(-1)} ${W(8)} ${W(1.5)} ${W(13)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="3s" repeatCount="indefinite"/><ellipse rx="${W(.1)}" ry="${W(.06)}" fill="${["#ff8ab0","#ffd040","#fff","#e8203a"][k%4]}"/></g></g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.65">${s}</svg>`;},
  roomNames:{
   P:{de:"Vorbereitung",tr:"Hazırlık",floor:"limeWash",a:"#fcf0ec",b:"#8a6a60",lab:[2,5.3,2.4]},
   S:{de:"Verkaufsfläche",tr:"Satış alanı",floor:"rosetteTl",a:"#f8e4d8",b:"#b05060"},
@@ -21276,6 +21547,26 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  id:"on-12",book:"on",chap:2,no:12,size:7,page:"#e8eaf2",glow:"#8a9cf0",
  title:{de:"Die Bushaltestelle",tr:"Otobüs Durağı"},
  rooms:["HHHHKKG","HHHKKKG","HHHKKKG","BBHKKKG","BBGGGGG","SSSSSSS","SSSSSSS"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ac8e8"/><stop offset="1" stop-color="#e4f0f8"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk12)"/>`;
+  // Häuser hinten
+  let x=X0,i=0;const HC=["#e8c8a0","#c8a8a0","#d8d0b8","#b8c8d0","#e8d8c0"];while(x<X1){const w=1.4+((i*7)%5)*.25,h=3+((i*11)%7)*.5;s+=`<rect x="${W(x)}" y="${W(-3-h)}" width="${W(w)}" height="${W(h)}" fill="${HC[i%5]}" stroke="#8a7a6a" stroke-width="${W(.02)}"/>`;for(let f=0;f<Math.floor(h/1);f++)for(let c=0;c<Math.floor(w/.6);c++)s+=`<rect x="${W(x+.2+c*.6)}" y="${W(-3-h+.4+f)}" width="${W(.3)}" height="${W(.45)}" fill="#6a8aa8"/>`;x+=w;i++;}
+  // Gehweg + Straße
+  s+=`<rect x="${W(X0)}" y="${W(-3)}" width="${W(X1-X0)}" height="${W(1.2)}" fill="#c8c4bc"/><rect x="${W(X0)}" y="${W(-1.8)}" width="${W(X1-X0)}" height="${W(1.8)}" fill="#4a4a50"/><path d="M${W(X0)} ${W(-.9)}H${W(X1)}" stroke="#f0f0f0" stroke-width="${W(.06)}" stroke-dasharray="${W(.6)} ${W(.5)}"/>`;
+  // Wartehäuschen
+  const hx=NC*.22;s+=`<rect x="${W(hx-1.6)}" y="${W(-5.6)}" width="${W(3.2)}" height="${W(.2)}" fill="#5a6070"/><rect x="${W(hx-1.55)}" y="${W(-5.4)}" width="${W(3.1)}" height="${W(2.4)}" fill="#cfe8f4" opacity=".55" stroke="#5a6070" stroke-width="${W(.05)}"/><path d="M${W(hx-1.55)} ${W(-5.4)}V${W(-3)}M${W(hx+1.55)} ${W(-5.4)}V${W(-3)}" stroke="#5a6070" stroke-width="${W(.08)}"/><rect x="${W(hx-1.2)}" y="${W(-3.8)}" width="${W(2.4)}" height="${W(.15)}" fill="#8a5a2a"/><rect x="${W(hx+.4)}" y="${W(-5.2)}" width="${W(.9)}" height="${W(1.2)}" fill="#fff" stroke="#888" stroke-width="${W(.02)}"/><rect x="${W(hx+.45)}" y="${W(-5.15)}" width="${W(.8)}" height="${W(.2)}" fill="#e8402a"/>`;
+  // Haltestellenschild (gelber Kreis, grünes H)
+  const sx=NC*.62;s+=`<path d="M${W(sx)} ${W(-3)}V${W(-4.6)}" stroke="#8a8e98" stroke-width="${W(.1)}"/><circle cx="${W(sx)}" cy="${W(-4.6)}" r="${W(.5)}" fill="#ffd020" stroke="#1a8a3a" stroke-width="${W(.08)}"/><text x="${W(sx)}" y="${W(-4.36)}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${W(.65)}" fill="#1a8a3a">H</text>`;
+  s+=`<rect x="${W(sx-.65)}" y="${W(-4.0)}" width="${W(1.3)}" height="${W(.3)}" fill="#1a8a3a"/><text x="${W(sx)}" y="${W(-3.78)}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="${W(.2)}" fill="#fff">BUS STOP</text>`;
+  s+=`<rect x="${W(sx-.35)}" y="${W(-3.6)}" width="${W(.7)}" height="${W(.55)}" fill="#fff" stroke="#555" stroke-width="${W(.025)}"/>${[0,1].map(r=>`<path d="M${W(sx-.28)} ${W(-3.38+r*.18)}h${W(.56)}" stroke="#888" stroke-width="${W(.02)}"/>`).join("")}<rect x="${W(sx-.35)}" y="${W(-3.6)}" width="${W(.7)}" height="${W(.1)}" fill="#1a8a3a"/>`;
+  s+=`<g transform="translate(${W(sx+.65)} ${W(-4.0)})"><rect x="0" y="0" width="${W(.45)}" height="${W(.3)}" rx="${W(.04)}" fill="#1a8a3a"/><text x="${W(.22)}" y="${W(.23)}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${W(.22)}" fill="#fff">12</text></g>`;
+  // Bus fährt ein, hält, fährt weiter
+  const bus=`<rect x="${W(-2.6)}" y="${W(-2.4)}" width="${W(5.2)}" height="${W(1.9)}" rx="${W(.25)}" fill="#f0c020" stroke="#4a3a10" stroke-width="${W(.04)}"/>${[0,1,2,3,4].map(i=>`<rect x="${W(-2.35+i*.85)}" y="${W(-2.2)}" width="${W(.7)}" height="${W(.7)}" rx="${W(.06)}" fill="#8ab8d8"/>`).join("")}<rect x="${W(1.95)}" y="${W(-2.2)}" width="${W(.55)}" height="${W(.9)}" rx="${W(.08)}" fill="#8ab8d8"/><rect x="${W(.7)}" y="${W(-1.45)}" width="${W(.5)}" height="${W(.9)}" fill="#6a8aa8" stroke="#4a3a10" stroke-width="${W(.02)}"/><rect x="${W(-2.55)}" y="${W(-1.2)}" width="${W(5.1)}" height="${W(.12)}" fill="#1a8a3a"/><rect x="${W(1.8)}" y="${W(-2.6)}" width="${W(.75)}" height="${W(.22)}" fill="#111"/><text x="${W(2.17)}" y="${W(-2.43)}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="${W(.18)}" fill="#ffa020">12</text><circle cx="${W(-1.6)}" cy="${W(-.5)}" r="${W(.32)}" fill="#222"/><circle cx="${W(1.5)}" cy="${W(-.5)}" r="${W(.32)}" fill="#222"/><circle cx="${W(2.52)}" cy="${W(-.75)}" r="${W(.08)}" fill="#fff8c0"/>`;
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(X0-3)} 0;${W(sx-.3)} 0;${W(sx-.3)} 0;${W(X1+3)} 0;${W(X1+3)} 0" keyTimes="0;.3;.55;.85;1" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 .4 1;0 0 1 1;.6 0 1 1;0 0 1 1"/>${bus}</g>`;
+  // Wartende Person
+  s+=`<g transform="translate(${W(hx-.4)} ${W(-3.1)})"><circle cx="0" cy="${W(-1.05)}" r="${W(.15)}" fill="#e8c0a0"/><rect x="${W(-.18)}" y="${W(-.88)}" width="${W(.36)}" height="${W(.55)}" rx="${W(.08)}" fill="#3a6ac8"/><path d="M${W(-.08)} ${W(-.35)}V0M${W(.08)} ${W(-.35)}V0" stroke="#2a2a3a" stroke-width="${W(.1)}"/><g><animateTransform attributeName="transform" type="rotate" values="0 ${W(.18)} ${W(-.8)};-40 ${W(.18)} ${W(-.8)};0 ${W(.18)} ${W(-.8)};0 ${W(.18)} ${W(-.8)}" keyTimes="0;.2;.35;1" dur="16s" begin="3s" repeatCount="indefinite"/><path d="M${W(.18)} ${W(-.8)}l${W(.2)} ${W(.35)}" stroke="#3a6ac8" stroke-width="${W(.09)}" stroke-linecap="round"/></g></g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   H:{de:"Hof",tr:"Avlu",floor:"grass",a:"#a0dc80",b:"#90cc70"},
   K:{de:"Kiosk",tr:"Büfe",floor:"checker",a:"#c8ece8",b:"#b0dcd8"},
@@ -21675,6 +21966,34 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  info:[{stamp:"cobP",sq:["g"],title:{de:"Pfad",tr:"Patika"}},{stamp:"chair",sq:["g"],title:{de:"Stuhl",tr:"Sandalye"}},{stamp:"eboat",sq:["g"],title:{de:"Boot",tr:"Kayık"}},
   {stamp:"bonsaiO9",sq:["r"],title:{de:"Bonsai",tr:"Bonsai"}},{stamp:"table",sq:["r"],title:{de:"Tisch",tr:"Masa"}},{stamp:"rflow363",sq:["r"],title:{de:"Blumen",tr:"Çiçekler"}},{stamp:"lily",sq:["r"],title:{de:"Seerose",tr:"Nilüfer"}},{stamp:"pineG380",sq:["r"],title:{de:"Baum",tr:"Ağaç"}}],
  rooms:["NNNNNNNTT","NNNNNNNTT","NNRRLLNNT","SSRRLLLNN","SSRRLLLNN","SSSLLLLNN","SSSLLLNNN","SSSSSSSBB","SSSSBBBBB"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*61.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk41" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ab8e8"/><stop offset="1" stop-color="#d8f0fa"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#sk41)"/>`;
+  // Stadtsilhouette hinten
+  let x=X0,i=0;while(x<X1){const w=.8+rnd(i)*1,h=1+rnd(i+30)*2.5;s+=`<rect x="${W(x)}" y="${W(-7.2-h)}" width="${W(w-.05)}" height="${W(h+1)}" fill="#a8c0d4"/>`;x+=w;i++;}
+  s+=`<path d="M${W(X0)} ${W(-7.3)}Q${W(NC/2)} ${W(-8.2)} ${W(X1)} ${W(-7.3)}V0H${W(X0)}Z" fill="#7ab85a"/>`;
+  // Teich mit Enten
+  const tx=NC*.62,ty=-3.6;s+=`<ellipse cx="${W(tx)}" cy="${W(ty)}" rx="${W(3)}" ry="${W(.9)}" fill="#5aa0c8" stroke="#4a8a4a" stroke-width="${W(.1)}"/>`;
+  for(let k=0;k<3;k++)s+=`<ellipse cx="${W(tx-1.5+k*1.4)}" cy="${W(ty-.1+k*.15)}" rx="${W(.4)}" ry="${W(.05)}" fill="#bfe4f8" opacity=".7"><animate attributeName="rx" values="${W(.2)};${W(.5)};${W(.2)}" dur="${3+k}s" repeatCount="indefinite"/></ellipse>`;
+  const duck=(c)=>`<ellipse cx="0" cy="0" rx="${W(.25)}" ry="${W(.13)}" fill="${c}"/><circle cx="${W(.2)}" cy="${W(-.15)}" r="${W(.09)}" fill="${c=="#fff"?"#fff":"#2a7a3a"}"/><path d="M${W(.28)} ${W(-.15)}l${W(.1)} ${W(.02)}l${W(-.1)} ${W(.03)}Z" fill="#f0a020"/><circle cx="${W(.22)}" cy="${W(-.17)}" r="${W(.015)}" fill="#111"/>`;
+  [["#8a6a4a",0,14],["#fff",-5,18],["#a07850",-9,16]].forEach(([c,b,d],k)=>s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(tx-2)} ${W(ty+k*.2-.1)};${W(tx+2)} ${W(ty+k*.2-.1)};${W(tx-2)} ${W(ty+k*.2-.1)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1" keyTimes="0;.5" calcMode="discrete" dur="${d}s" begin="${b}s" repeatCount="indefinite"/>${duck(c)}</g></g>`);
+  // geschwungener Weg
+  s+=`<path d="M${W(X0)} ${W(-1.5)}C${W(0)} ${W(-1.2)} ${W(1.5)} ${W(-5)} ${W(NC*.3)} ${W(-5.4)}S${W(NC+1)} ${W(-6.2)} ${W(X1)} ${W(-6.6)}" stroke="#e8d8b8" stroke-width="${W(.7)}" fill="none" stroke-linecap="round"/>`;
+  const pth=`M${W(X0)} ${W(-1.7)}C${W(0)} ${W(-1.4)} ${W(1.5)} ${W(-5.2)} ${W(NC*.3)} ${W(-5.6)}S${W(NC+1)} ${W(-6.4)} ${W(X1)} ${W(-6.8)}`;
+  // Bäume (runde Kronen, Pappeln)
+  const tree=(x,y,r,k)=>`<path d="M${W(x)} ${W(y)}V${W(y-r*1.3)}" stroke="#6a4a2a" stroke-width="${W(r*.2)}"/><g><animateTransform attributeName="transform" type="skewX" values="0;1.5;0;-1.5;0" dur="${6+k}s" repeatCount="indefinite"/><circle cx="${W(x)}" cy="${W(y-r*1.6)}" r="${W(r*.8)}" fill="${["#3a8a3a","#4a9a3a","#2e7a30"][k%3]}"/><circle cx="${W(x-r*.4)}" cy="${W(y-r*1.3)}" r="${W(r*.5)}" fill="${["#4a9a42","#3a8a3a","#58a84a"][k%3]}"/><circle cx="${W(x+r*.45)}" cy="${W(y-r*1.35)}" r="${W(r*.5)}" fill="#58a84a"/></g>`;
+  [[-2.4,-3.2,1.5],[-.2,-6.8,.8],[NC*.18,-7,.6],[NC*.45,-6.9,.7],[NC+.6,-6.6,.9],[NC+2.4,-3.5,1.6],[NC*.88,-1,1.1]].forEach(([x,y,r],k)=>s+=tree(x,y,r,k));
+  // Laternen + Bank
+  [[NC*.12,-3.2],[NC*.5,-5.3],[NC+1.4,-6.2]].forEach(([x,y])=>s+=`<path d="M${W(x)} ${W(y)}V${W(y-1.8)}" stroke="#2a2e34" stroke-width="${W(.07)}"/><rect x="${W(x-.13)}" y="${W(y-2.1)}" width="${W(.26)}" height="${W(.3)}" fill="#ffe8a0" stroke="#2a2e34" stroke-width="${W(.04)}"/><path d="M${W(x-.18)} ${W(y-2.1)}h${W(.36)}l${W(-.18)} ${W(-.15)}Z" fill="#2a2e34"/>`);
+  s+=`<g transform="translate(${W(NC*.33)} ${W(-4.4)})"><rect x="${W(-.6)}" y="${W(-.45)}" width="${W(1.2)}" height="${W(.1)}" fill="#8a5a2a"/><rect x="${W(-.6)}" y="${W(-.25)}" width="${W(1.2)}" height="${W(.1)}" fill="#8a5a2a"/><path d="M${W(-.5)} ${W(-.15)}V0M${W(.5)} ${W(-.15)}V0" stroke="#2a2a2a" stroke-width="${W(.05)}"/></g>`;
+  // Spaziergänger mit Hund
+  const walker=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.05)};0 0" dur=".5s" repeatCount="indefinite"/><circle cx="0" cy="${W(-1.05)}" r="${W(.13)}" fill="#e8c0a0"/><path d="M${W(-.14)} ${W(-1.12)}q${W(.14)} ${W(-.14)} ${W(.28)} 0" fill="#5a3a1a"/><rect x="${W(-.16)}" y="${W(-.9)}" width="${W(.32)}" height="${W(.5)}" rx="${W(.08)}" fill="#c8402a"/></g><path d="M${W(-.06)} ${W(-.42)}l${W(-.1)} ${W(.42)}M${W(.06)} ${W(-.42)}l${W(.1)} ${W(.42)}" stroke="#2a3a5a" stroke-width="${W(.09)}"><animate attributeName="d" values="M${W(-.06)} ${W(-.42)}l${W(-.12)} ${W(.42)}M${W(.06)} ${W(-.42)}l${W(.12)} ${W(.42)};M${W(-.06)} ${W(-.42)}l${W(.08)} ${W(.42)}M${W(.06)} ${W(-.42)}l${W(-.08)} ${W(.42)};M${W(-.06)} ${W(-.42)}l${W(-.12)} ${W(.42)}M${W(.06)} ${W(-.42)}l${W(.12)} ${W(.42)}" dur=".5s" repeatCount="indefinite"/></path><path d="M${W(.14)} ${W(-.6)}Q${W(.4)} ${W(-.3)} ${W(.6)} ${W(-.2)}" stroke="#c8402a" stroke-width="${W(.02)}" fill="none"/><g transform="translate(${W(.75)} 0)"><ellipse cx="0" cy="${W(-.2)}" rx="${W(.2)}" ry="${W(.1)}" fill="#c89050"/><circle cx="${W(.2)}" cy="${W(-.28)}" r="${W(.08)}" fill="#c89050"/><path d="M${W(-.15)} ${W(-.12)}v${W(.12)}M${W(.12)} ${W(-.12)}v${W(.12)}" stroke="#a87038" stroke-width="${W(.04)}"/><path d="M${W(-.2)} ${W(-.22)}l${W(-.12)} ${W(-.1)}" stroke="#c89050" stroke-width="${W(.04)}"><animateTransform attributeName="transform" type="rotate" values="-20 ${W(-.2)} ${W(-.22)};20 ${W(-.2)} ${W(-.22)};-20 ${W(-.2)} ${W(-.22)}" dur=".3s" repeatCount="indefinite"/></path></g>`;
+  s+=`<g><animateMotion path="${pth}" dur="26s" repeatCount="indefinite"/>${walker}</g>`;
+  // Drachen
+  s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(NC*.2)} ${W(-11)};${W(NC*.3)} ${W(-11.6)};${W(NC*.2)} ${W(-11)}" dur="6s" repeatCount="indefinite"/><path d="M0 ${W(-.5)}L${W(.35)} 0L0 ${W(.7)}L${W(-.35)} 0Z" fill="#ff5a5a" stroke="#8a1a1a" stroke-width="${W(.02)}"/><path d="M0 ${W(-.5)}V${W(.7)}M${W(-.35)} 0H${W(.35)}" stroke="#ffd040" stroke-width="${W(.03)}"/><path d="M0 ${W(.7)}q${W(.2)} ${W(.4)} 0 ${W(.8)}t0 ${W(.8)}" stroke="#ffd040" stroke-width="${W(.03)}" fill="none"/></g>`;
+  // Wolken + Vögel
+  for(let k=0;k<3;k++)s+=`<g opacity=".9"><animateTransform attributeName="transform" type="translate" values="${W(X0-3)} 0;${W(X1+3)} 0" dur="${55+k*15}s" begin="${-k*18}s" repeatCount="indefinite"/>${[[0,0,.8],[.7,-.2,.6],[1.3,.05,.5]].map(([dx,dy,r])=>`<circle cx="${W(dx)}" cy="${W(-12+k*.8+dy)}" r="${W(r)}" fill="#fff"/>`).join("")}</g>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   N:{de:"Nordseite",tr:"Kuzey tarafı",floor:"grass",a:"#80be6e",b:"#74b262",lab:[1,4.0,2.4]},
   T:{de:"Toilette",tr:"Tuvalet",floor:"oldwood",a:"#b8d4f0",b:"#a8c8ec"},
@@ -21815,6 +22134,42 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
     s+=`<path d="M${W(c+.08)} ${W(r+.3+ph*.04)} q${W(.1)} ${W(-.08)} ${W(.2)} 0 t${W(.2)} 0 t${W(.2)} 0" stroke="#d4ecec" stroke-width="${W(.035)}" fill="none" stroke-linecap="round" opacity=".75"/><path d="M${W(c+.3)} ${W(r+.72-ph*.03)} q${W(.1)} ${W(-.08)} ${W(.2)} 0 t${W(.2)} 0 t${W(.2)} 0" stroke="#4e8a90" stroke-width="${W(.035)}" fill="none" stroke-linecap="round" opacity=".7"/>`+(ph%2?`<path d="M${W(c+.55)} ${W(r+.45)} c${W(.12)} ${W(-.1)} ${W(.28)} ${W(-.02)} ${W(.2)} ${W(.1)} c${W(-.06)} ${W(.08)} ${W(-.16)} ${W(.04)} ${W(-.12)} ${W(-.03)}" stroke="#c4e0e0" stroke-width="${W(.03)}" fill="none" stroke-linecap="round" opacity=".7"/>`:"");}));
   return `<svg width="${W(NC)}" height="${W(NR)}" style="overflow:visible;position:absolute;left:0;top:0;pointer-events:none;z-index:3">${s}</svg>`;},
  rooms:["NNNNNNNN","NNNWWWNN","NSSWWWWW","SSWWWWWW","RWWWWWWU","RRWWWWUU","RRRWUUUU","RRRRUUUU"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*19.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="wa19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab0c8"/><stop offset=".5" stop-color="#2a7a8a"/><stop offset="1" stop-color="#14485a"/></linearGradient>
+   <linearGradient id="tr19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a7a4a"/><stop offset=".45" stop-color="#c8c8a0"/><stop offset=".55" stop-color="#e87a8a"/><stop offset="1" stop-color="#f4f0e8"/></linearGradient>
+   <linearGradient id="cp19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c87a1a"/><stop offset=".6" stop-color="#f0b040"/><stop offset="1" stop-color="#f8e0a0"/></linearGradient>
+   <linearGradient id="pe19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6a2a"/><stop offset=".6" stop-color="#a8b850"/><stop offset="1" stop-color="#f0ecc8"/></linearGradient>
+   <linearGradient id="pk19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5a3a"/><stop offset=".6" stop-color="#7a9a5a"/><stop offset="1" stop-color="#e8e8c8"/></linearGradient>
+   <linearGradient id="bg19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5a8a"/><stop offset=".5" stop-color="#6a9ab0"/><stop offset="1" stop-color="#f0a050"/></linearGradient>
+   <linearGradient id="ct19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4038"/><stop offset=".7" stop-color="#7a6a58"/><stop offset="1" stop-color="#d8d0c0"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#wa19)"/>`;
+  // Wasseroberfläche + Lichtstrahlen
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(2.4)}" fill="#bfe4f0"/><path d="M${W(X0)} ${W(-10.6)}${Array.from({length:40},(_,i)=>`q${W(.25)} ${W(-.12)} ${W(.5)} 0`).join("")}" stroke="#fff" stroke-width="${W(.06)}" fill="none"><animateTransform attributeName="transform" type="translate" values="0 0;${W(-.5)} 0" dur="2s" repeatCount="indefinite"/></path>`;
+  for(let i=0;i<6;i++){const x=-1+i*(NC+2)/5;s+=`<path d="M${W(x-.25)} ${W(-10.6)}H${W(x+.25)}L${W(x+1.3)} 0H${W(x+.2)}Z" fill="#e0f8ff" opacity=".07"><animate attributeName="opacity" values=".03;.12;.03" dur="${4+i%3}s" repeatCount="indefinite"/></path>`;}
+  // Angelschnur mit Pose und Köder
+  const ax=NC*.42;s+=`<path d="M${W(ax)} ${W(-13)}V${W(-5.2)}" stroke="#eee" stroke-width="${W(.015)}"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(.08)};0 0" dur="2.2s" repeatCount="indefinite"/><ellipse cx="${W(ax)}" cy="${W(-10.55)}" rx="${W(.12)}" ry="${W(.2)}" fill="#e8202a"/><ellipse cx="${W(ax)}" cy="${W(-10.4)}" rx="${W(.12)}" ry="${W(.08)}" fill="#fff"/></g><path d="M${W(ax)} ${W(-5.2)}q${W(.1)} ${W(.25)} ${W(-.08)} ${W(.3)}" stroke="#aaa" stroke-width="${W(.03)}" fill="none"/><path d="M${W(ax-.05)} ${W(-4.9)}q${W(.15)} ${W(.1)} ${W(.05)} ${W(.25)}q${W(-.1)} ${W(.1)} ${W(.05)} ${W(.2)}" stroke="#d86a8a" stroke-width="${W(.06)}" fill="none"><animateTransform attributeName="transform" type="rotate" values="-10 ${W(ax)} ${W(-4.9)};10 ${W(ax)} ${W(-4.9)};-10 ${W(ax)} ${W(-4.9)}" dur="1.4s" repeatCount="indefinite"/></path>`;
+  // Grund: Sand, Steine, Schilf, Wasserpflanzen
+  s+=`<path d="M${W(X0)} ${W(-1)}Q${W(NC/3)} ${W(-1.6)} ${W(NC*.7)} ${W(-1.1)}T${W(X1)} ${W(-1.3)}V0H${W(X0)}Z" fill="#8a7a58"/>`;
+  for(let k=0;k<10;k++)s+=`<ellipse cx="${W(X0+3+rnd(k)*(X1-X0-6))}" cy="${W(-.9+rnd(k+3)*.5)}" rx="${W(.25+rnd(k+5)*.3)}" ry="${W(.15+rnd(k+7)*.12)}" fill="${["#6a6458","#7a7468","#5a544a"][k%3]}"/>`;
+  for(let k=0;k<14;k++){const x=X0+3+rnd(k+20)*(X1-X0-6),h=1.5+rnd(k+25)*3;s+=`<path d="M${W(x)} ${W(-1)}q${W(.4)} ${W(-h/2)} 0 ${W(-h)}" stroke="${k%2?"#3a8a4a":"#5aa05a"}" stroke-width="${W(.1)}" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="skewX" values="-6;6;-6" dur="${(3+rnd(k)*2).toFixed(1)}s" repeatCount="indefinite"/></path>`;}
+  for(let k=0;k<12;k++){const x=X0+3+rnd(k+60)*(X1-X0-6),d=(4+rnd(k+70)*4).toFixed(1),b=(-rnd(k+80)*8).toFixed(1);s+=`<circle cx="${W(x)}" r="${W(.05+rnd(k)*.06)}" fill="none" stroke="#e0f8ff" stroke-width="${W(.02)}" opacity=".8"><animate attributeName="cy" values="${W(-1)};${W(-10.6)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`;}
+  // Fischarten (alle schauen nach rechts, Ursprung = Mitte)
+  const E=(x,y,r)=>`<circle cx="${W(x)}" cy="${W(y)}" r="${W(r)}" fill="#f8f4e0" stroke="#222" stroke-width="${W(.015)}"/><circle cx="${W(x+r*.15)}" cy="${W(y)}" r="${W(r*.6)}" fill="#111"/><circle cx="${W(x+r*.3)}" cy="${W(y-r*.3)}" r="${W(r*.2)}" fill="#fff"/>`;
+  const O=`stroke="#1a2a2a" stroke-width="${W(.025)}"`;
+  const tail=(x,h,c,dur)=>`<g><animateTransform attributeName="transform" type="rotate" values="-14 ${W(x)} 0;14 ${W(x)} 0;-14 ${W(x)} 0" dur="${dur}s" repeatCount="indefinite"/><path d="M${W(x+.05)} 0L${W(x-h*.9)} ${W(-h*.75)}Q${W(x-h*.6)} 0 ${W(x-h*.9)} ${W(h*.75)}Z" fill="${c}" ${O}/></g>`;
+  const F={
+   trout:()=>tail(-1.05,.6,"#7a8a5a",.8)+`<path d="M${W(1.2)} ${W(.02)}C${W(1)} ${W(-.4)} ${W(.2)} ${W(-.48)} ${W(-.4)} ${W(-.38)}C${W(-.8)} ${W(-.3)} ${W(-1.05)} ${W(-.12)} ${W(-1.1)} 0C${W(-1.05)} ${W(.12)} ${W(-.8)} ${W(.3)} ${W(-.4)} ${W(.36)}C${W(.2)} ${W(.44)} ${W(1)} ${W(.35)} ${W(1.2)} ${W(.02)}Z" fill="url(#tr19)" ${O}/><path d="M${W(-.9)} ${W(.02)}H${W(.9)}" stroke="#e85a7a" stroke-width="${W(.12)}" opacity=".7"/>${Array.from({length:14},(_,i)=>`<circle cx="${W(-.8+rnd(i+200)*1.6)}" cy="${W(-.3+rnd(i+220)*.25)}" r="${W(.03)}" fill="#2a2a1a"/>`).join("")}<path d="M${W(-.1)} ${W(-.44)}Q${W(-.3)} ${W(-.7)} ${W(-.55)} ${W(-.36)}" fill="#7a8a5a" ${O}/><path d="M${W(.3)} ${W(.15)}q${W(-.25)} ${W(.15)} ${W(-.35)} ${W(.3)}q${W(.2)} 0 ${W(.35)} ${W(-.2)}" fill="#e8b0a0" ${O}/><path d="M${W(.72)} ${W(-.3)}Q${W(.6)} 0 ${W(.75)} ${W(.28)}" stroke="#4a5a3a" stroke-width="${W(.03)}" fill="none"/>`+E(.92,-.08,.08)+`<path d="M${W(1.2)} ${W(.05)}q${W(-.1)} ${W(.05)} ${W(-.18)} ${W(.02)}" stroke="#2a2a1a" stroke-width="${W(.025)}" fill="none"/>`,
+   carp:()=>tail(-.95,.7,"#d88a2a",1)+`<path d="M${W(1.05)} ${W(.05)}C${W(.95)} ${W(-.55)} ${W(.1)} ${W(-.7)} ${W(-.4)} ${W(-.5)}C${W(-.8)} ${W(-.35)} ${W(-1)} ${W(-.15)} ${W(-1)} 0C${W(-1)} ${W(.18)} ${W(-.75)} ${W(.4)} ${W(-.3)} ${W(.45)}C${W(.3)} ${W(.52)} ${W(.95)} ${W(.4)} ${W(1.05)} ${W(.05)}Z" fill="url(#cp19)" ${O}/>${Array.from({length:18},(_,i)=>{const cx=-.7+(i%6)*.25,cy=-.3+Math.floor(i/6)*.25;return `<path d="M${W(cx)} ${W(cy)}q${W(.1)} ${W(.1)} 0 ${W(.2)}" stroke="#a8601a" stroke-width="${W(.02)}" fill="none" opacity=".7"/>`}).join("")}<path d="M${W(.2)} ${W(-.62)}C${W(-.1)} ${W(-.95)} ${W(-.6)} ${W(-.85)} ${W(-.75)} ${W(-.4)}" fill="#c87a1a" ${O}/><path d="M${W(.25)} ${W(.3)}q${W(-.2)} ${W(.3)} ${W(-.4)} ${W(.3)}q${W(.15)} ${W(-.2)} ${W(.4)} ${W(-.25)}" fill="#e8a040" ${O}/><path d="M${W(.72)} ${W(-.4)}Q${W(.6)} 0 ${W(.75)} ${W(.35)}" stroke="#a8601a" stroke-width="${W(.03)}" fill="none"/>`+E(.86,-.12,.08)+`<path d="M${W(1.04)} ${W(.12)}q${W(.1)} ${W(.15)} ${W(.05)} ${W(.35)}M${W(1.0)} ${W(.15)}q${W(-.02)} ${W(.15)} ${W(-.08)} ${W(.3)}" stroke="#a8601a" stroke-width="${W(.025)}" fill="none"/>`,
+   perch:()=>tail(-.85,.55,"#e8702a",.6)+`<path d="M${W(.95)} ${W(.05)}C${W(.85)} ${W(-.45)} ${W(.1)} ${W(-.55)} ${W(-.35)} ${W(-.4)}C${W(-.7)} ${W(-.28)} ${W(-.9)} ${W(-.1)} ${W(-.9)} 0C${W(-.9)} ${W(.12)} ${W(-.7)} ${W(.3)} ${W(-.35)} ${W(.38)}C${W(.2)} ${W(.45)} ${W(.85)} ${W(.35)} ${W(.95)} ${W(.05)}Z" fill="url(#pe19)" ${O}/>${[-.55,-.3,-.05,.2,.45].map(x=>`<path d="M${W(x)} ${W(-.45)}Q${W(x-.05)} ${W(-.1)} ${W(x+.03)} ${W(.15)}" stroke="#2a3a1a" stroke-width="${W(.09)}" fill="none" opacity=".6"/>`).join("")}<path d="M${W(.3)} ${W(-.5)}L${W(.15)} ${W(-.95)}L${W(0)} ${W(-.55)}L${W(-.1)} ${W(-.95)}L${W(-.25)} ${W(-.5)}L${W(-.35)} ${W(-.85)}L${W(-.45)} ${W(-.42)}Z" fill="#6a7a3a" ${O}/><path d="M${W(-.15)} ${W(.38)}l${W(-.15)} ${W(.3)}l${W(-.15)} ${W(-.25)}Z" fill="#e8702a" ${O}/><path d="M${W(.3)} ${W(.22)}q${W(-.2)} ${W(.2)} ${W(-.3)} ${W(.3)}q${W(.15)} ${W(-.05)} ${W(.3)} ${W(-.2)}" fill="#e8702a" ${O}/>`+E(.72,-.1,.09),
+   pike:()=>tail(-1.55,.5,"#5a7a3a",.9)+`<path d="M${W(1.7)} ${W(.05)}L${W(1.25)} ${W(-.18)}C${W(.6)} ${W(-.3)} ${W(-.6)} ${W(-.3)} ${W(-1.2)} ${W(-.18)}C${W(-1.5)} ${W(-.1)} ${W(-1.6)} 0 ${W(-1.6)} 0C${W(-1.5)} ${W(.1)} ${W(-1.2)} ${W(.2)} ${W(-.6)} ${W(.24)}C${W(.4)} ${W(.28)} ${W(1.2)} ${W(.22)} ${W(1.7)} ${W(.05)}Z" fill="url(#pk19)" ${O}/>${Array.from({length:16},(_,i)=>`<ellipse cx="${W(-1.2+i*.15)}" cy="${W(-.08+((i%2)?.08:0))}" rx="${W(.06)}" ry="${W(.03)}" fill="#e8e8b0" opacity=".7"/>`).join("")}<path d="M${W(-.9)} ${W(-.2)}l${W(-.2)} ${W(-.25)}l${W(-.15)} ${W(.22)}Z" fill="#5a7a3a" ${O}/><path d="M${W(-.9)} ${W(.2)}l${W(-.2)} ${W(.22)}l${W(-.15)} ${W(-.18)}Z" fill="#c8802a" ${O}/><path d="M${W(1.7)} ${W(.05)}L${W(1.1)} ${W(.06)}" stroke="#1a2a1a" stroke-width="${W(.025)}"/>`+E(1.15,-.1,.07),
+   gill:()=>tail(-.6,.45,"#3a5a8a",.5)+`<ellipse cx="0" cy="0" rx="${W(.65)}" ry="${W(.48)}" fill="url(#bg19)" ${O}/>${[-.35,-.12,.1,.32].map(x=>`<path d="M${W(x)} ${W(-.45)}V${W(.3)}" stroke="#2a3a6a" stroke-width="${W(.07)}" opacity=".4"/>`).join("")}<path d="M${W(.2)} ${W(-.45)}Q${W(-.1)} ${W(-.75)} ${W(-.5)} ${W(-.3)}" fill="#3a5a8a" ${O}/><path d="M${W(.1)} ${W(.45)}Q${W(-.15)} ${W(.65)} ${W(-.45)} ${W(.28)}" fill="#3a5a8a" ${O}/><ellipse cx="${W(.38)}" cy="${W(-.02)}" rx="${W(.08)}" ry="${W(.1)}" fill="#1a1a3a"/>`+E(.45,-.18,.08),
+   cat:()=>tail(-1.2,.55,"#5a5048",1.2)+`<path d="M${W(1.2)} ${W(.1)}C${W(1.2)} ${W(-.25)} ${W(.8)} ${W(-.38)} ${W(.2)} ${W(-.35)}C${W(-.5)} ${W(-.3)} ${W(-1)} ${W(-.12)} ${W(-1.25)} 0C${W(-1)} ${W(.12)} ${W(-.5)} ${W(.28)} ${W(.2)} ${W(.32)}C${W(.8)} ${W(.35)} ${W(1.2)} ${W(.3)} ${W(1.2)} ${W(.1)}Z" fill="url(#ct19)" ${O}/><path d="M${W(-.1)} ${W(-.34)}l${W(-.1)} ${W(-.3)}l${W(-.15)} ${W(.28)}Z" fill="#5a5048" ${O}/><path d="M${W(-.4)} ${W(.25)}H${W(-1.1)}L${W(-.9)} ${W(.4)}H${W(-.4)}Z" fill="#5a5048" opacity=".8"/>`+E(.9,-.12,.06)+`<g><animateTransform attributeName="transform" type="rotate" values="-6 ${W(1.15)} ${W(.1)};6 ${W(1.15)} ${W(.1)};-6 ${W(1.15)} ${W(.1)}" dur="2s" repeatCount="indefinite"/><path d="M${W(1.15)} ${W(.05)}q${W(.4)} ${W(-.1)} ${W(.6)} ${W(.3)}M${W(1.15)} ${W(.12)}q${W(.3)} ${W(.15)} ${W(.4)} ${W(.5)}M${W(1.1)} ${W(.18)}q${W(.1)} ${W(.25)} ${W(.05)} ${W(.5)}" stroke="#3a3028" stroke-width="${W(.03)}" fill="none"/></g>`
+  };
+  // Schwimmbahnen: [Typ, y, Größe, Dauer, Start, Wellenamplitude]
+  const L=[["trout",-8.6,.95,16,0,.3],["carp",-6.9,1.0,22,-8,.2],["perch",-5.4,.8,13,-4,.35],["pike",-3.6,1.0,18,-12,.15],["gill",-9.6,.6,11,-6,.4],["cat",-2.2,.9,26,-15,.12],["gill",-4.6,.5,12,-2,.4],["perch",-7.8,.6,15,-10,.3]];
+  L.forEach(([t,y,sc,d,b,a],k)=>{const dir=k%2?-1:1,xa=dir>0?X0+2:X1-2,xb=dir>0?X1-2:X0+2;
+   s+=`<g><animateTransform attributeName="transform" type="translate" values="${W(xa)} ${W(y)};${W((xa+xb)/2)} ${W(y-a)};${W(xb)} ${W(y)};${W((xa+xb)/2)} ${W(y+a)};${W(xa)} ${W(y)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="${dir*sc} ${sc};${-dir*sc} ${sc}" keyTimes="0;.5" calcMode="discrete" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.06)};0 0" dur="1.6s" repeatCount="indefinite"/>${F[t]()}</g></g></g>`;});
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.7">${s}</svg>`;},
  roomNames:{
   N:{de:"Nordufer",tr:"Kuzey kıyısı",floor:"grass",a:"#6ab0a8",b:"#5aa098",lab:[0,4.5,1.8]},
   S:{de:"Steg",tr:"İskele",floor:"brick",a:"#a888a8",b:"#987898",lab:[3,1.2,1.0]},
@@ -22036,6 +22391,32 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
     s+=`<path d="M${W(c+.08)} ${W(r+.3+ph*.04)} q${W(.1)} ${W(-.08)} ${W(.2)} 0 t${W(.2)} 0 t${W(.2)} 0" stroke="#d8ecfc" stroke-width="${W(.035)}" fill="none" stroke-linecap="round" opacity=".8"/><path d="M${W(c+.3)} ${W(r+.72-ph*.03)} q${W(.1)} ${W(-.08)} ${W(.2)} 0 t${W(.2)} 0 t${W(.2)} 0" stroke="#3a6ac0" stroke-width="${W(.035)}" fill="none" stroke-linecap="round" opacity=".7"/>`+(ph%2?`<path d="M${W(c+.55)} ${W(r+.45)} c${W(.12)} ${W(-.1)} ${W(.28)} ${W(-.02)} ${W(.2)} ${W(.1)} c${W(-.06)} ${W(.08)} ${W(-.16)} ${W(.04)} ${W(-.12)} ${W(-.03)}" stroke="#c8e0f8" stroke-width="${W(.03)}" fill="none" stroke-linecap="round" opacity=".75"/>`:"");}));
   return `<svg width="${W(NC)}" height="${W(NR)}" style="overflow:visible;position:absolute;left:0;top:0;pointer-events:none;z-index:3">${s}</svg>`;},
  rooms:["EEEEEIIII","EEEEIIPPI","EEEEIIPPI","KKKKIIPPI","KKKWIIIII","KKKWWWSSS","GGGWWWSSS","GGGWWWSSS","GGGWWWSSS"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*27.7)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="tc23" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a3a"/><stop offset=".45" stop-color="#c89070"/><stop offset="1" stop-color="#6a4028"/></linearGradient><linearGradient id="pit23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a28"/><stop offset="1" stop-color="#a87a58"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#pit23)"/>`;
+  // Graben-Trennwände
+  for(let r=0;r<4;r++){const y=-9.6+r*2.4;s+=`<rect x="${W(X0)}" y="${W(y)}" width="${W(X1-X0)}" height="${W(.35)}" fill="#7a5238" opacity=".8"/><path d="M${W(X0)} ${W(y+.35)}H${W(X1)}" stroke="#4a2e1e" stroke-width="${W(.04)}"/>`;}
+  // Krieger (Vorderansicht)
+  const war=(x,y,sc,k)=>{const S=v=>W(v*sc),X=v=>W(x+v*sc),Y=v=>W(y+v*sc);const O=`stroke="#4a2a18" stroke-width="${W(.025*sc)}"`;const sh=["#b88060","#a87458","#c08a68"][k%3];
+   let g=`<path d="M${X(-.32)} ${Y(0)}L${X(-.38)} ${Y(-1.2)}H${X(.38)}L${X(.32)} ${Y(0)}Z" fill="url(#tc23)" ${O}/>`;
+   g+=`<rect x="${X(-.42)}" y="${Y(-.06)}" width="${S(.32)}" height="${S(.14)}" rx="${S(.04)}" fill="${sh}" ${O}/><rect x="${X(.1)}" y="${Y(-.06)}" width="${S(.32)}" height="${S(.14)}" rx="${S(.04)}" fill="${sh}" ${O}/>`;
+   g+=`<path d="M${X(-.15)} ${Y(-1.2)}V${Y(-.1)}M${X(.15)} ${Y(-1.2)}V${Y(-.1)}" stroke="#6a4028" stroke-width="${W(.02*sc)}"/>`;
+   g+=`<path d="M${X(-.45)} ${Y(-1.15)}L${X(-.5)} ${Y(-2.2)}Q${X(0)} ${Y(-2.35)} ${X(.5)} ${Y(-2.2)}L${X(.45)} ${Y(-1.15)}Z" fill="url(#tc23)" ${O}/>`;
+   for(let r=0;r<4;r++)for(let c=0;c<4;c++)g+=`<rect x="${X(-.34+c*.17)}" y="${Y(-2.08+r*.2)}" width="${S(.15)}" height="${S(.17)}" rx="${S(.02)}" fill="${sh}" stroke="#5a3420" stroke-width="${W(.012*sc)}"/><circle cx="${X(-.265+c*.17)}" cy="${Y(-2.0+r*.2)}" r="${S(.015)}" fill="#4a2a18"/>`;
+   g+=`<rect x="${X(-.48)}" y="${Y(-1.27)}" width="${S(.96)}" height="${S(.1)}" fill="#7a4a30" ${O}/>`;
+   g+=`<path d="M${X(-.5)} ${Y(-2.15)}Q${X(-.75)} ${Y(-1.7)} ${X(-.55)} ${Y(-1.25)}" stroke="#a87458" stroke-width="${S(.2)}" fill="none" stroke-linecap="round"/><path d="M${X(.5)} ${Y(-2.15)}Q${X(.75)} ${Y(-1.7)} ${X(.4)} ${Y(-1.45)}" stroke="#a87458" stroke-width="${S(.2)}" fill="none" stroke-linecap="round"/><circle cx="${X(.32)}" cy="${Y(-1.45)}" r="${S(.1)}" fill="#b88060" ${O}/>`;
+   if(k%3==0)g+=`<path d="M${X(.32)} ${Y(-1.45)}V${Y(-3.1)}" stroke="#5a3a24" stroke-width="${S(.05)}"/>`;
+   g+=`<rect x="${X(-.1)}" y="${Y(-2.45)}" width="${S(.2)}" height="${S(.15)}" fill="#a87458"/>`;
+   g+=`<ellipse cx="${X(0)}" cy="${Y(-2.72)}" rx="${S(.22)}" ry="${S(.28)}" fill="#b88060" ${O}/><path d="M${X(-.1)} ${Y(-2.76)}h${S(.07)}M${X(.03)} ${Y(-2.76)}h${S(.07)}" stroke="#4a2a18" stroke-width="${W(.025*sc)}"/><path d="M${X(-.08)} ${Y(-2.58)}q${S(.08)} ${S(.04)} ${S(.16)} 0" stroke="#4a2a18" stroke-width="${W(.02*sc)}" fill="none"/><path d="M${X(-.1)} ${Y(-2.63)}q${S(.1)} ${S(-.04)} ${S(.2)} 0" stroke="#6a3e26" stroke-width="${W(.03*sc)}" fill="none"/>`;
+   g+=`<path d="M${X(-.23)} ${Y(-2.8)}Q${X(-.22)} ${Y(-3.05)} ${X(0)} ${Y(-3.05)}Q${X(.22)} ${Y(-3.05)} ${X(.23)} ${Y(-2.8)}" fill="#7a4a30" ${O}/>${k%2?`<ellipse cx="${X(.12)}" cy="${Y(-3.08)}" rx="${S(.1)}" ry="${S(.08)}" fill="#7a4a30" ${O}/>`:`<rect x="${X(-.18)}" y="${Y(-3.22)}" width="${S(.36)}" height="${S(.16)}" rx="${S(.05)}" fill="#6a3e26" ${O}/>`}`;
+   return g;};
+  // Reihen: hinten klein, vorne groß
+  const rows=[[-9.65,.55,.8],[-7.25,.7,1.0],[-4.85,.85,1.2],[-2.45,1,1.45]];
+  rows.forEach(([y,sc,gap],r)=>{for(let x=X0+2+(r%2)*gap/2,i=0;x<X1-1;x+=gap,i++)s+=war(x,y,sc,r*20+i);});
+  // Staubteilchen im Lichtstrahl
+  s+=`<path d="M${W(NC*.3)} ${W(-13)}H${W(NC*.5)}L${W(NC*.85)} 0H${W(NC*.45)}Z" fill="#fff0d0" opacity=".1"><animate attributeName="opacity" values=".06;.14;.06" dur="7s" repeatCount="indefinite"/></path>`;
+  for(let k=0;k<16;k++){const x=NC*.35+rnd(k)*NC*.35,y=-12+rnd(k+5)*11;s+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.03)}" fill="#fff4d8" opacity=".7"><animate attributeName="cy" values="${W(y)};${W(y-.5)};${W(y)}" dur="${(5+rnd(k+9)*4).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="cx" values="${W(x)};${W(x+.3)};${W(x)}" dur="${(6+rnd(k+11)*4).toFixed(1)}s" repeatCount="indefinite"/></circle>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   E:{de:"Esszimmer",tr:"Yemek odası",floor:"checker",a:"#f0b8b8",b:"#dc9c9c",lab:[2,2.0,2.0]},
   I:{de:"Innenhof",tr:"Avlu",floor:"cobble",a:"#dc9a88",b:"#c88472",lab:[4,7.0,1.6]},
@@ -22356,6 +22737,32 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  title:{de:"Weiße Hochzeit",tr:"Beyaz Düğün"},
  general:[{de:"Auf dem **Altar** waren **ein Mann** und **eine Frau**.",tr:"**Sunakta bir adam** ve **bir kadın** vardı."}],
  rooms:["WWKAAAKOO","WWKAAAKOO","WWKKKKKOO","WWKKKKKOO","WWKKKKKOO","WWKKKKKOO","WWKKKKKOO","WWWVVVOOO","WWWVVVOOO"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*47.9)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7,cx=NC/2;
+  s+=`<defs><radialGradient id="lt28" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#e8dcd8"/></radialGradient><radialGradient id="cg28"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="url(#lt28)" opacity=".35"/>`;
+  // Säulen
+  [-1.6,NC+1.6].forEach(x=>s+=`<rect x="${W(x-.4)}" y="${W(-11)}" width="${W(.8)}" height="${W(10)}" fill="#f4eee8" stroke="#d8ccc4" stroke-width="${W(.03)}"/>${[-.2,0,.2].map(d=>`<path d="M${W(x+d)} ${W(-10.7)}V${W(-1.3)}" stroke="#e0d6ce" stroke-width="${W(.04)}"/>`).join("")}<rect x="${W(x-.55)}" y="${W(-11.2)}" width="${W(1.1)}" height="${W(.3)}" fill="#e8dfd8"/><rect x="${W(x-.55)}" y="${W(-1.3)}" width="${W(1.1)}" height="${W(.3)}" fill="#e8dfd8"/>`);
+  // Buntglasfenster
+  const wy=-10.4;s+=`<path d="M${W(cx-1.1)} ${W(wy+3.2)}V${W(wy+1)}Q${W(cx-1.1)} ${W(wy)} ${W(cx)} ${W(wy-.4)}Q${W(cx+1.1)} ${W(wy)} ${W(cx+1.1)} ${W(wy+1)}V${W(wy+3.2)}Z" fill="#c8d8f0" stroke="#b8a890" stroke-width="${W(.08)}"/>`;
+  const GC=["#f0a0b8","#a8c8f0","#f8e0a0","#b8e0c0","#d8b8f0"];for(let i=0;i<10;i++){const x=cx-.9+(i%3)*.6,y=wy+.4+Math.floor(i/3)*.7;s+=`<rect x="${W(x)}" y="${W(y)}" width="${W(.55)}" height="${W(.65)}" fill="${GC[i%5]}" opacity=".7"/>`;}
+  s+=`<circle cx="${W(cx)}" cy="${W(wy+.5)}" r="${W(.35)}" fill="#f8d0e0" stroke="#b8a890" stroke-width="${W(.04)}"/><path d="M${W(cx)} ${W(wy+3.2)}V${W(wy-.3)}M${W(cx-1.1)} ${W(wy+1.6)}H${W(cx+1.1)}" stroke="#b8a890" stroke-width="${W(.05)}"/>`;
+  s+=`<path d="M${W(cx-1.1)} ${W(wy+3.2)}L${W(cx-3)} 0H${W(cx+3)}L${W(cx+1.1)} ${W(wy+3.2)}Z" fill="#fff8e0" opacity=".25"><animate attributeName="opacity" values=".18;.3;.18" dur="6s" repeatCount="indefinite"/></path>`;
+  // Blumenbogen
+  const ay=-6.2,ar=2.6;s+=`<path d="M${W(cx-ar)} ${W(-1.3)}V${W(ay)}A${W(ar)} ${W(ar)} 0 0 1 ${W(cx+ar)} ${W(ay)}V${W(-1.3)}" fill="none" stroke="#c8b8a8" stroke-width="${W(.16)}"/>`;
+  let fl="";for(let i=0;i<=24;i++){const t=i/24*Math.PI,x=cx-Math.cos(t)*ar,y=ay-Math.sin(t)*ar;fl+=`<circle cx="${W(x+(rnd(i)-.5)*.3)}" cy="${W(y+(rnd(i+3)-.5)*.3)}" r="${W(.28)}" fill="${i%3?"#ffffff":"#f4a8c0"}" stroke="#c898a8" stroke-width="${W(.02)}"/><circle cx="${W(x+(rnd(i+7)-.5)*.5)}" cy="${W(y+(rnd(i+9)-.5)*.4)}" r="${W(.14)}" fill="#6a9a58"/>`;}
+  for(let i=0;i<6;i++){[cx-ar,cx+ar].forEach((x,j)=>{const y=ay+.6+i*.85;fl+=`<circle cx="${W(x+(rnd(i+j*20)-.5)*.3)}" cy="${W(y)}" r="${W(.24)}" fill="${(i+j)%2?"#fff":"#f8e0ea"}" stroke="#e0c8d0" stroke-width="${W(.02)}"/><path d="M${W(x)} ${W(y)}l${W(j?.3:-.3)} ${W(.2)}" stroke="#8ab878" stroke-width="${W(.06)}"/>`;});}
+  s+=fl;
+  // Altar mit Tuch
+  s+=`<rect x="${W(cx-1.6)}" y="${W(-2.6)}" width="${W(3.2)}" height="${W(1.3)}" fill="#f8f4ee" stroke="#d8ccc4" stroke-width="${W(.03)}"/><path d="M${W(cx-1.75)} ${W(-2.65)}H${W(cx+1.75)}V${W(-2.3)}Q${W(cx+1.4)} ${W(-1.9)} ${W(cx+1.05)} ${W(-2.3)}Q${W(cx+.7)} ${W(-1.9)} ${W(cx+.35)} ${W(-2.3)}Q${W(cx)} ${W(-1.9)} ${W(cx-.35)} ${W(-2.3)}Q${W(cx-.7)} ${W(-1.9)} ${W(cx-1.05)} ${W(-2.3)}Q${W(cx-1.4)} ${W(-1.9)} ${W(cx-1.75)} ${W(-2.3)}Z" fill="#fff" stroke="#e0d0c8" stroke-width="${W(.02)}"/><path d="M${W(cx-.3)} ${W(-2.1)}h${W(.6)}M${W(cx)} ${W(-2.35)}v${W(.6)}" stroke="#d8b860" stroke-width="${W(.06)}"/>`;
+  // Kerzen + Ringkissen
+  [cx-1.25,cx+1.25].forEach((x,k)=>s+=`<circle cx="${W(x)}" cy="${W(-3.6)}" r="${W(.9)}" fill="url(#cg28)"><animate attributeName="opacity" values=".7;1;.75;1" dur="${1.3+k*.4}s" repeatCount="indefinite"/></circle><rect x="${W(x-.1)}" y="${W(-3.5)}" width="${W(.2)}" height="${W(.85)}" fill="#fffef8" stroke="#e0d8c8" stroke-width="${W(.015)}"/><rect x="${W(x-.2)}" y="${W(-2.7)}" width="${W(.4)}" height="${W(.08)}" fill="#d8b860"/><path d="M${W(x)} ${W(-3.9)}Q${W(x+.08)} ${W(-3.65)} ${W(x)} ${W(-3.52)}Q${W(x-.08)} ${W(-3.65)} ${W(x)} ${W(-3.9)}Z" fill="#ffc040"><animateTransform attributeName="transform" type="skewX" values="-5;5;-3;5;-5" dur="${.8+k*.2}s" repeatCount="indefinite"/></path>`);
+  s+=`<ellipse cx="${W(cx)}" cy="${W(-2.75)}" rx="${W(.45)}" ry="${W(.15)}" fill="#f8e8f0"/>${[-.12,.12].map(d=>`<circle cx="${W(cx+d)}" cy="${W(-2.95)}" r="${W(.13)}" fill="none" stroke="#e8c050" stroke-width="${W(.04)}"/>`).join("")}<circle cx="${W(cx+.12)}" cy="${W(-3.08)}" r="${W(.04)}" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></circle>`;
+  // Gang mit Blütenblättern + Bänke
+  s+=`<path d="M${W(cx-.7)} ${W(-1.3)}L${W(cx-1.6)} 0H${W(cx+1.6)}L${W(cx+.7)} ${W(-1.3)}Z" fill="#f4e8ec"/>`;
+  [[-3.6,-.9],[-3.6,-.3],[NC+3.6-3,-.9],[NC+3.6-3,-.3]].forEach(([x,y])=>s+=`<rect x="${W(x)}" y="${W(y-.35)}" width="${W(3)}" height="${W(.35)}" fill="#e8dcd0" stroke="#c8b8a8" stroke-width="${W(.02)}"/><path d="M${W(x+2.9)} ${W(y-.35)}c${W(.2)} ${W(-.2)} ${W(.3)} ${W(.1)} ${W(.1)} ${W(.2)}" fill="#f8d0e0"/>`);
+  // fallende Blütenblätter
+  for(let k=0;k<22;k++){const x=X0+3+rnd(k+60)*(X1-X0-6),d=(7+rnd(k+70)*5).toFixed(1),b=(-rnd(k+80)*12).toFixed(1),dx=(rnd(k+90)-.5)*2;s+=`<g><animateMotion path="M${W(x)} ${W(-13)}c${W(dx)} ${W(4)} ${W(-dx)} ${W(8)} ${W(dx*.5)} ${W(13)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="${(3+k%3)}s" repeatCount="indefinite"/><ellipse rx="${W(.12)}" ry="${W(.07)}" fill="${k%3?"#fff":"#f8c8d8"}" stroke="#e8d0d8" stroke-width="${W(.01)}"/></g></g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.9">${s}</svg>`;},
  roomNames:{
   W:{de:"Westhof",tr:"Batı bahçesi",floor:"grass",a:"#bcec9c",b:"#acde8c",lab:[8,1.5,1.6]},
   K:{de:"Kapelle",tr:"Şapel",floor:"wood",a:"#fcfcfc",b:"#eeeef2",lab:[6,4.5,1.4]},
@@ -22477,6 +22884,16 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  title:{de:"Das Donut-Haus",tr:"Simit Ev"},
  general:[{de:"Es gab **genau einen leeren Bereich**.",tr:"**Tam olarak bir bölge boştu**."}],
  rooms:[".KKKKGGG.","WWKKKGGGG","WWFFFFFGG","WWF...FGG","WWF...FHH","WWF...FHH","BBFFFFFHH","BBBBHHHHH",".BBBHHHH."],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*31.7)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  const GL=["#ff8ac0","#8a4a2a","#f8f0f4","#ffd040","#8ad0ff","#c890f0","#ff6a6a"],SP=["#ff3a6a","#3ac0ff","#ffe040","#5ad070","#fff","#b06aff"];
+  const don=(k,r)=>{const g=GL[k%GL.length];let d=`<circle r="${W(r)}" fill="#e8a858" stroke="#a86a28" stroke-width="${W(.03)}"/><path d="M${W(r*.97)} 0`;for(let i=1;i<=16;i++){const a=i/16*6.283,rr=r*(.82+((i%2)?.1:0));d+=`Q${W(Math.cos(a-.2)*r*1.0)} ${W(Math.sin(a-.2)*r*1.0)} ${W(Math.cos(a)*rr)} ${W(Math.sin(a)*rr)}`;}
+   d+=`Z" fill="${g}"/><circle r="${W(r*.34)}" fill="#e8a858"/><circle r="${W(r*.28)}" fill="#f8e8f0" opacity=".9"/><ellipse cx="${W(-r*.45)}" cy="${W(-r*.45)}" rx="${W(r*.2)}" ry="${W(r*.08)}" fill="#fff" opacity=".45" transform="rotate(-45 ${W(-r*.45)} ${W(-r*.45)})"/>`;
+   if(k%3!=2)for(let i=0;i<9;i++){const a=rnd(k*13+i)*6.283,rr=r*(.45+rnd(k*7+i)*.35);d+=`<rect x="${W(Math.cos(a)*rr-.06*r)}" y="${W(Math.sin(a)*rr-.02*r)}" width="${W(.14*r)}" height="${W(.05*r)}" rx="${W(.02*r)}" fill="${SP[(k+i)%SP.length]}" transform="rotate(${Math.round(rnd(k+i)*180)} ${W(Math.cos(a)*rr)} ${W(Math.sin(a)*rr)})"/>`;}
+   else d+=`<path d="M${W(-r*.7)} ${W(-r*.2)}Q0 ${W(-r*.5)} ${W(r*.7)} ${W(-r*.2)}M${W(-r*.75)} ${W(r*.15)}Q0 ${W(-r*.1)} ${W(r*.75)} ${W(r*.15)}" stroke="#5a2a10" stroke-width="${W(.05)}" fill="none"/>`;
+   return d;};
+  for(let k=0;k<22;k++){const x=X0+3+rnd(k)*(X1-X0-6),r=.35+rnd(k+3)*.45,d=(5+rnd(k+6)*5).toFixed(1),b=(-rnd(k+9)*10).toFixed(1),rot=(rnd(k+12)>.5?1:-1)*360,dx=(rnd(k+15)-.5)*2;
+   s+=`<g><animateMotion path="M${W(x)} ${W(-14)}q${W(dx)} ${W(7)} ${W(dx*.4)} ${W(14.5)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0;${rot}" dur="${(d*1.2).toFixed(1)}s" repeatCount="indefinite"/>${don(k,r)}</g></g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.55">${s}</svg>`;},
  roomNames:{
   K:{de:"Küche",tr:"Mutfak",floor:"checker",a:"#e8c4ec",b:"#c89cd4",lab:[1,3.5,1.2]},
   G:{de:"Gästezimmer",tr:"Misafir odası",floor:"wood",a:"#f0c8ec",b:"#e4b8e0",lab:[3,8.0,2.0]},
@@ -22608,6 +23025,31 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  title:{de:"Der Weinkeller",tr:"Şarap Mahzeni"},
  general:[{de:"**Genau eine Person** war auf dem **Bett**.",tr:"**Yatakta** tam olarak **bir kişi** vardı."},{de:"**Kein Raum** war **leer**.",tr:"**Hiçbir oda boş** değildi."},{de:"**Genau zwei Personen** saßen auf einem **Stuhl**.",tr:"**Sandalyede** tam olarak **iki kişi** oturuyordu."}],
  rooms:["BBBBSSSKK","BBBSSSSKK","WWSSSSSKK","WWWWWEEEE","WWWWWEEEE","LLLLLLLLL","LLXXXXXLL","LLXXXXXLL","LLXXXXXLL"],
+ outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*53.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><radialGradient id="cg32"><stop offset="0" stop-color="#ffb050" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a20" stop-opacity="0"/></radialGradient><linearGradient id="br32" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3418"/><stop offset=".45" stop-color="#a8703a"/><stop offset="1" stop-color="#4a2a12"/></linearGradient></defs>`;
+  s+=`<rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(13)}" fill="#2a1c18"/>`;
+  // Ziegel-Gewölbe
+  for(let r=0;r<26;r++)for(let c=X0-1+(r%2)*.45;c<X1;c+=.9)s+=`<rect x="${W(c)}" y="${W(-13+r*.5)}" width="${W(.86)}" height="${W(.46)}" fill="${["#4a3028","#3e2822","#54362c"][Math.floor(rnd(r*40+c*3+99)*3)]}"/>`;
+  for(let i=-1;i<4;i++){const ax=-1+i*(NC+2)/2.6;s+=`<path d="M${W(ax-2)} 0V${W(-6)}Q${W(ax-2)} ${W(-9.2)} ${W(ax)} ${W(-9.4)}Q${W(ax+2)} ${W(-9.2)} ${W(ax+2)} ${W(-6)}V0" fill="none" stroke="#6a4a38" stroke-width="${W(.35)}"/>`;}
+  // Weinregal (Rautengitter) mit Flaschenböden
+  const rack=(x0,x1,y0,y1)=>{let g=`<rect x="${W(x0)}" y="${W(y0)}" width="${W(x1-x0)}" height="${W(y1-y0)}" fill="#1a100c"/>`;
+   for(let y=y0+.3;y<y1;y+=.42)for(let x=x0+.25;x<x1;x+=.42){const k=Math.round(x*7+y*13);if(rnd(k)<.88){const c=["#2a4a1a","#3a1a1a","#1a2a1a","#4a3a14"][k%4];g+=`<circle cx="${W(x)}" cy="${W(y)}" r="${W(.16)}" fill="${c}" stroke="#0a0604" stroke-width="${W(.02)}"/><circle cx="${W(x)}" cy="${W(y)}" r="${W(.07)}" fill="#0a0604"/><circle cx="${W(x-.06)}" cy="${W(y-.06)}" r="${W(.03)}" fill="#fff" opacity=".35"/>`;}}
+   for(let x=x0;x<x1+.01;x+=.84)g+=`<path d="M${W(x)} ${W(y0)}V${W(y1)}" stroke="#6a4424" stroke-width="${W(.06)}"/>`;
+   for(let y=y0;y<y1+.01;y+=.84)g+=`<path d="M${W(x0)} ${W(y)}H${W(x1)}" stroke="#6a4424" stroke-width="${W(.06)}"/>`;
+   return g+`<rect x="${W(x0)}" y="${W(y0)}" width="${W(x1-x0)}" height="${W(y1-y0)}" fill="none" stroke="#8a5a2a" stroke-width="${W(.1)}"/>`;};
+  s+=rack(-3,NC*.33,-9.2,-3.2)+rack(NC*.67,NC+3,-9.2,-3.2);
+  // Fässer liegend
+  const barrel=(x,y,r)=>`<ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(r*1.05)}" ry="${W(r)}" fill="url(#br32)" stroke="#2a160a" stroke-width="${W(.05)}"/><ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(r*.82)}" ry="${W(r*.78)}" fill="none" stroke="#2a2a2a" stroke-width="${W(.09)}"/><ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(r*.45)}" ry="${W(r*.42)}" fill="none" stroke="#7a4a20" stroke-width="${W(.03)}"/>${[-.5,-.2,.1,.4].map(d=>`<path d="M${W(x-r*.8)} ${W(y+d*r)}H${W(x+r*.8)}" stroke="#4a2a12" stroke-width="${W(.02)}" opacity=".6"/>`).join("")}<circle cx="${W(x)}" cy="${W(y+r*.55)}" r="${W(.07)}" fill="#2a160a"/><rect x="${W(x-.06)}" y="${W(y+r*.58)}" width="${W(.12)}" height="${W(.18)}" fill="#8a8a8a"/>`;
+  s+=`<rect x="${W(X0)}" y="${W(-1.2)}" width="${W(X1-X0)}" height="${W(1.2)}" fill="#1a100c"/>`;
+  s+=barrel(-1.6,-1.95,1)+barrel(.5,-1.95,1)+barrel(-.55,-3.75,.9)+barrel(NC-.5,-1.95,1)+barrel(NC+1.6,-1.95,1)+barrel(NC+.55,-3.75,.9);
+  // Kerzen mit Flackerlicht
+  const candle=(x,y,k)=>`<circle cx="${W(x)}" cy="${W(y-.4)}" r="${W(1.8)}" fill="url(#cg32)"><animate attributeName="opacity" values=".8;1;.7;.95;.8" dur="${(1.2+k*.3).toFixed(1)}s" repeatCount="indefinite"/></circle><path d="M${W(x-.25)} ${W(y)}h${W(.5)}l${W(-.1)} ${W(.15)}h${W(-.3)}Z" fill="#3a2a1a"/><rect x="${W(x-.09)}" y="${W(y-.55)}" width="${W(.18)}" height="${W(.55)}" fill="#f4ead0"/><path d="M${W(x-.09)} ${W(y-.5)}q${W(-.05)} ${W(.2)} 0 ${W(.3)}" stroke="#f4ead0" stroke-width="${W(.05)}" fill="none"/><path d="M${W(x)} ${W(y-.95)}Q${W(x+.09)} ${W(y-.7)} ${W(x)} ${W(y-.57)}Q${W(x-.09)} ${W(y-.7)} ${W(x)} ${W(y-.95)}Z" fill="#ffc040"><animateTransform attributeName="transform" type="skewX" values="-6;5;-3;6;-6" dur="${(.7+k*.15).toFixed(2)}s" repeatCount="indefinite"/></path>`;
+  s+=candle(NC*.5-1.4,-3.3,0)+candle(NC*.5+1.4,-3.3,1)+candle(NC*.5,-7.2,2);
+  // Spinnweben
+  s+=`<path d="M${W(NC*.33)} ${W(-9.2)}q${W(.5)} ${W(.3)} ${W(1)} 0M${W(NC*.33)} ${W(-9.2)}l${W(.8)} ${W(.8)}M${W(NC*.33)} ${W(-9.2)}q${W(.3)} ${W(.5)} 0 ${W(1)}M${W(NC*.33+.3)} ${W(-9.2)}q${W(-.1)} ${W(.3)} ${W(-.3)} ${W(.3)}M${W(NC*.33+.6)} ${W(-9.2)}q${W(-.2)} ${W(.6)} ${W(-.6)} ${W(.6)}" stroke="#d8d0c8" stroke-width="${W(.015)}" fill="none" opacity=".5"/>`;
+  // Weinglas in der Mitte mit schwenkendem Wein
+  const gx=NC*.5,gy=-5;s+=`<path d="M${W(gx-.5)} ${W(gy-1.2)}Q${W(gx-.55)} ${W(gy-.2)} ${W(gx)} ${W(gy)}Q${W(gx+.55)} ${W(gy-.2)} ${W(gx+.5)} ${W(gy-1.2)}Z" fill="#fff" opacity=".18" stroke="#e8e0e0" stroke-width="${W(.03)}"/><path d="M${W(gx-.48)} ${W(gy-.6)}Q${W(gx)} ${W(gy-.7)} ${W(gx+.48)} ${W(gy-.6)}Q${W(gx+.4)} ${W(gy-.1)} ${W(gx)} ${W(gy-.02)}Q${W(gx-.4)} ${W(gy-.1)} ${W(gx-.48)} ${W(gy-.6)}Z" fill="#8a0a2a"><animate attributeName="d" values="M${W(gx-.48)} ${W(gy-.6)}Q${W(gx)} ${W(gy-.75)} ${W(gx+.48)} ${W(gy-.55)}Q${W(gx+.4)} ${W(gy-.1)} ${W(gx)} ${W(gy-.02)}Q${W(gx-.4)} ${W(gy-.1)} ${W(gx-.48)} ${W(gy-.6)}Z;M${W(gx-.48)} ${W(gy-.55)}Q${W(gx)} ${W(gy-.75)} ${W(gx+.48)} ${W(gy-.6)}Q${W(gx+.4)} ${W(gy-.1)} ${W(gx)} ${W(gy-.02)}Q${W(gx-.4)} ${W(gy-.1)} ${W(gx-.48)} ${W(gy-.55)}Z;M${W(gx-.48)} ${W(gy-.6)}Q${W(gx)} ${W(gy-.75)} ${W(gx+.48)} ${W(gy-.55)}Q${W(gx+.4)} ${W(gy-.1)} ${W(gx)} ${W(gy-.02)}Q${W(gx-.4)} ${W(gy-.1)} ${W(gx-.48)} ${W(gy-.6)}Z" dur="2.5s" repeatCount="indefinite"/></path><path d="M${W(gx)} ${W(gy)}V${W(gy+.9)}M${W(gx-.4)} ${W(gy+.95)}H${W(gx+.4)}" stroke="#e8e0e0" stroke-width="${W(.06)}" opacity=".6"/>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.65">${s}</svg>`;},
  roomNames:{
   B:{de:"Badezimmer",tr:"Banyo",floor:"plain",a:"#c4a8b4",b:"#b89ca8",lab:[1,1.5,1.9]},
   S:{de:"Hauptschlafzimmer",tr:"Ebeveyn yatak odası",floor:"wood",a:"#dcb0c4",b:"#d0a4b8",lab:[2,4.5,2.6]},
@@ -24183,7 +24625,7 @@ const TH_SPEC={
 "b1-37":{c:["#14100a","#ff9a2a"],ic:"fuel car",sil:"city",glow:[200,560,180]},
 "b1-38":{c:["#101014","#e8e8f0"],ic:"knight king pawn",part:"dust"},
 "b1-39":{c:["#14081e","#ff5ad8"],ic:"note guitar",sil:"crowd",part:"notes",glow:[200,0,260],glowC:"#ffffff"},
-"b1-40":{c:["#200a08","#ff5a3a"],ic:"basket",top:"lanterns",topC:"#e8302a",topC2:"#ffd24d"},
+"b1-40":{c:["#200a08","#ff5a3a"],ic:"basket"},
 "b1-41":{c:["#060c10","#5ae0c0"],ic:"lotus",part:"bubbles",glow:[200,700,200]},
 "b1-42":{c:["#080c1e","#ffd27a"],ic:"train moon",sil:"rail",glow:[320,110,90],glowC:"#f0f0ff",part:"snow",partC:"#ffffff"},
 "b1-43":{c:["#121212","#ff9a3a"],ic:"key cuff",top:"bars",topC:"#8a8a8a",glow:[200,0,240],glowC:"#ffffff"},
