@@ -202,6 +202,19 @@ body.guest .stats{display:none}
 .bs-b3{background:radial-gradient(120% 70% at 50% 0%,#2f9ab055 0%,#1a4a5a33 60%,transparent 100%),#ffffff08;box-shadow:inset 0 0 40px #4dd2ff22;border-color:#8ae4ff22}
 .bs-b2 .book{color:#ffd88a;text-shadow:0 0 12px #ffb84a88}.bs-b3 .book{color:#9ae8ff;text-shadow:0 0 12px #4dd2ff88}
 .bs-b2 .chap{color:#ffd88a;border-bottom-color:#ffd88a44}.bs-b3 .chap{color:#9ae8ff;border-bottom-color:#9ae8ff44}
+.mark.sym{z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none}.mark.sym svg{width:64%;height:64%}
+#symBtn.on{background:var(--lav);border-color:var(--lav);color:#1a1033}
+.tools button.symT{flex:0 0 46px;padding:6px 2px;display:flex;align-items:center;justify-content:center}.tools button.symT svg{width:24px;height:24px}
+.tools button.symT.on{background:#fff;border-color:#fff;box-shadow:0 0 14px #fff8}
+#symLeg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}#symLeg:empty{display:none}
+#symLeg .slc{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-size:14px;cursor:pointer}
+#symLeg .slc svg{width:22px;height:22px;flex:none}#symLeg .slc b{white-space:nowrap}#symLeg .slc i{opacity:.55;font-weight:400}#symLeg .slc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.symGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.symGrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--panel);border:2px solid var(--line);font-weight:700;font-size:13px}
+.symGrid button svg{width:34px;height:34px}.symGrid button.on{border-color:#fff;background:#ffffff22;box-shadow:0 0 12px #fff6}
+.symSw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line);font-weight:700;margin:6px 0}
+.symSw input{width:22px;height:22px;accent-color:#b69cff}
+.symNote{display:flex;align-items:center;gap:8px;margin:6px 0}.symNote svg{width:28px;height:28px;flex:none}.symNote input{flex:1;min-width:0;font-size:16px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:#0006;color:inherit}
 .bs-th{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#e8a82a55 0%,#6a4a1033 60%,transparent 100%),#ffffff08;border-color:#ffd06a33;animation:thGlow 3.6s ease-in-out infinite}
 .bs-th::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff2c022,transparent);animation:thSheen 6s ease-in-out infinite;pointer-events:none}
 @keyframes thGlow{0%,100%{box-shadow:inset 0 0 36px #ffc84a1c,0 0 14px #ffc84a14}50%{box-shadow:inset 0 0 46px #ffc84a33,0 0 24px #ffc84a33}}
@@ -451,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 16:08</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 18:40</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -466,9 +479,11 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
     <button id="rulesBtn" data-t="rules"></button>
     <button id="gridBtn" data-t="grid"></button>
     <button id="howBtn"></button>
+    <button id="symBtn"></button>
     <span class="timer" id="timer" style="display:none">0:00</span>
   </div>
   <div class="stickB" id="stickB"><div class="bwrap" id="board"></div><div id="taskBar"></div><div id="miniBar"></div></div>
+  <div id="symLeg"></div>
   <div class="howto" id="howto"></div>
   <div class="suspects" id="suspects"></div>
   <div id="general"></div>
@@ -25355,8 +25370,8 @@ function renderGame(){applyHow();requestAnimationFrame(fitBoardOverflow);request
   });
   drawBoard($("board"),Math.min(stableW()-28,532,Math.round((window.innerHeight||800)*.5)),false);pzApply();
   $("hintBtn").style.display=(L.noHint||!(L.steps&&L.steps.de&&L.steps.de.length&&L.hintOrder))?"none":"";
-  $("gridBtn").classList.toggle("on",showGrid);$("toolX").classList.toggle("on",tool==="x");
-  $("howto").textContent=tool==="x"?"":tt("howto");
+  $("gridBtn").classList.toggle("on",showGrid);$("toolX").classList.toggle("on",tool==="x");symRender();
+  $("howto").textContent=tool==="x"||String(tool).startsWith("s:")?"":tt("howto");
   $("verdict").querySelector(".l").textContent=L.treasure?A("💰 Schatz","💰 Hazine"):tt("verdict");
   $("verdictName").textContent=accused?(L.treasure?(()=>{const [r,c]=L.solution[L.treasure];return A(`Zeile ${r+1}, Spalte ${c+1}`,`${r+1}. satır, ${c+1}. sütun`);})():L.people.find(p=>p.id===accused).name):"";
 }
@@ -25534,13 +25549,14 @@ function drawBoard(B,W,sol,ro){if(L.protos)protoApply(sol?L.protos.answer:board.
   for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){
     if(L.rooms[r][c]===".")continue;
     const who=whoAt(r,c),css=`left:${c*cs}px;top:${r*cs}px;width:${cs}px;height:${cs}px`,key=r+","+c;
+    const sy=!ro&&!who&&board.sy&&board.sy[key]&&SYMS[board.sy[key]]&&symAct().includes(board.sy[key])?board.sy[key]:null;if(sy)add("mark sym",css,symSvg(sy));
     if(who){
       const p=L.people.find(p=>p.id===who);
       const bad=(rows[rk(r,c)]>1||cols[ck(r,c)]>1)||(showErr&&(L.solution[who][0]!==r||L.solution[who][1]!==c));
       if(rows[rk(r,c)]>1||cols[ck(r,c)]>1)add("conf",css,"");
       add("mark",css,p.chest?`<div class="tok tchest${bad?" bad":""}" style="font-size:${cs*.42}px;background-image:url(${THIMG.chest})"></div>`:`<div class="tok${p.victim?" vic":""}${bad?" bad":""}" style="font-size:${cs*.42}px">${letter(p)}</div>`);
     }else if(board.x[key]&&!xBl(r,c)) add("mark xm",css,XSVG);
-    else if((rows[rk(r,c)]||cols[ck(r,c)])&&!xBl(r,c)) add("mark auto xm",css,XSVG);
+    else if((rows[rk(r,c)]||cols[ck(r,c)])&&!xBl(r,c)&&!sy) add("mark auto xm",css,XSVG);
     else if(board.n[key]&&board.n[key].length){
       const pos=[["3%","3%"],["3%","59%"],["59%","3%"],["59%","59%"]];
       add("notes",css,board.n[key].slice(0,4).map((id,i)=>{const p=L.people.find(p=>p.id===id);
@@ -25626,7 +25642,8 @@ const gRk=(r,c)=>L.wagGrid?L.wagGrid[r][c]+r:r, gCk=(r,c)=>L.wagGrid?L.wagGrid[r
 function lineBlocked(r,c){return Object.values(board.pos).some(([a,b])=>a>=0&&(gRk(a,b)===gRk(r,c)||gCk(a,b)===gCk(r,c)));}
 function tap(r,c){ // kurzer Tipp
   const who=whoAt(r,c),key=r+","+c;
-  if(tool==="x"){if(who||xBl(r,c))return;snap();board.x[key]?delete board.x[key]:board.x[key]=1;}
+  if(tool==="x"){if(who||xBl(r,c))return;snap();if(board.x[key])delete board.x[key];else{board.x[key]=1;if(board.sy)delete board.sy[key];}}
+  else if(String(tool).startsWith("s:")){if(who)return;const k=tool.slice(2);snap();board.sy=board.sy||{};if(board.sy[key]===k)delete board.sy[key];else{board.sy[key]=k;delete board.x[key];}}
   else{
     if(who){toast(tt("howto"));return;}
     if(!sel){toast(tt("pickFirst"));return;}
@@ -25655,7 +25672,7 @@ function clearNotesOf(p){const ks=Object.keys(board.n||{}).filter(k=>board.n[k].
   snap();ks.forEach(k=>{board.n[k]=board.n[k].filter(id=>id!==p.id);if(!board.n[k].length)delete board.n[k];});
   if(navigator.vibrate)navigator.vibrate(30);saveBoard();renderGame();toast(A(`${ks.length} Vermutung${ks.length>1?"en":""} von ${letter(p)} entfernt`,`${letter(p)} için ${ks.length} tahmin silindi`));}
 function hold(r,c){ // gedrückt halten
-  if(tool==="x")return;
+  if(tool==="x"||String(tool).startsWith("s:"))return;
   const who=whoAt(r,c);
   if(who){snap();delete board.pos[who];sel=who;}
   else{
@@ -25713,11 +25730,40 @@ document.addEventListener("pointermove",ev=>{const p=PRS;if(p&&p.id===ev.pointer
 document.addEventListener("pointerup",ev=>{if(PRS&&PRS.id===ev.pointerId)prsEnd(true);},true);
 document.addEventListener("pointercancel",ev=>{if(PRS&&PRS.id===ev.pointerId)prsEnd(false);},true);
 $("toolPlace").onclick=()=>$("undoBtn").onclick();
+const SYMS={c:{de:"Kreis",tr:"Daire",col:"#4a9af5"},s:{de:"Quadrat",tr:"Kare",col:"#f0a020"},t:{de:"Dreieck",tr:"Üçgen",col:"#34c26a"},h:{de:"Herz",tr:"Kalp",col:"#f0507e"},st:{de:"Stern",tr:"Yıldız",col:"#f5d020"},d:{de:"Raute",tr:"Baklava",col:"#b07af5"}};
+function symSvg(k){const C=SYMS[k].col;const P={c:`<circle cx="50" cy="50" r="31" fill="none" stroke="${C}" stroke-width="14"/>`,s:`<rect x="20" y="20" width="60" height="60" rx="7" fill="none" stroke="${C}" stroke-width="14"/>`,t:`<path d="M50 14 L86 80 H14 Z" fill="none" stroke="${C}" stroke-width="13" stroke-linejoin="round"/>`,h:`<path d="M50 84 C18 62 10 42 24 28 C35 18 47 23 50 34 C53 23 65 18 76 28 C90 42 82 62 50 84Z" fill="${C}"/>`,st:`<path d="M50 10 L61 38 L91 39 L67 58 L76 88 L50 71 L24 88 L33 58 L9 39 L39 38Z" fill="${C}" stroke-linejoin="round"/>`,d:`<path d="M50 10 L86 50 L50 90 L14 50Z" fill="none" stroke="${C}" stroke-width="13" stroke-linejoin="round"/>`}[k];
+  return `<svg viewBox="0 0 100 100" style="overflow:visible;filter:drop-shadow(0 0 1.6px #000c)">${P}</svg>`;}
+function symCfg(){try{const c=JSON.parse(localStorage.getItem("mk_sym"));if(c&&Array.isArray(c.act))return c;}catch(e){}return {on:0,act:["c","s","t"]};}
+function symSave(c){try{localStorage.setItem("mk_sym",JSON.stringify(c));}catch(e){}}
+function symAct(){const c=symCfg();return c.on?c.act.filter(k=>SYMS[k]).slice(0,3):[];}
+function symRender(){const act=symAct();$("symBtn").textContent=A("◆ Symbole","◆ Semboller");$("symBtn").classList.toggle("on",act.length>0);
+  if(String(tool).startsWith("s:")&&!act.includes(tool.slice(2)))tool="place";
+  const tb=document.querySelector("#game .tools");tb.querySelectorAll(".symT").forEach(e=>e.remove());const cb=$("checkBtn");
+  act.forEach(k=>{const b=document.createElement("button");b.className="symT"+(tool==="s:"+k?" on":"");b.title=loc(SYMS[k]);b.innerHTML=symSvg(k);b.onclick=()=>{tool=tool==="s:"+k?"place":"s:"+k;renderGame();};tb.insertBefore(b,cb);});
+  const N=board.symN||{};$("symLeg").innerHTML=act.map(k=>`<span class="slc" data-k="${k}">${symSvg(k)}<span><b>${loc(SYMS[k])}</b>${N[k]?`: ${esc(N[k])}`:` <i>${A("– Notiz antippen","– not eklemek için dokun")}</i>`}</span></span>`).join("");
+  $("symLeg").querySelectorAll(".slc").forEach(e=>e.onclick=()=>openSym(e.dataset.k));}
+function esc(s){return String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));}
+function openSym(focusK){const draw=()=>{const c=symCfg(),act=c.on?c.act:[];const N=board.symN||{};
+  modal(`<h2>${A("◆ Eigene Symbole","◆ Kendi sembollerin")}</h2><p style="margin:0 0 8px;font-size:14px;opacity:.85">${A("Zusätzlich zum ✕ kannst du bis zu <b>3 Symbole</b> auf den Plan setzen – z. B. für „vielleicht hier“ oder „Bandit?“.","✕'e ek olarak plana <b>en fazla 3 sembol</b> koyabilirsin – örn. „belki burada“ ya da „haydut?“ için.")}</p>
+   <label class="symSw">${A("Symbole aktivieren","Sembolleri etkinleştir")}<input type="checkbox" id="symOn"${c.on?" checked":""}></label>
+   <div style="${c.on?"":"opacity:.4;pointer-events:none"}"><div style="font-size:13px;font-weight:700;margin-top:10px">${A("Wähle bis zu 3 Symbole:","En fazla 3 sembol seç:")}</div>
+   <div class="symGrid">${Object.keys(SYMS).map(k=>`<button data-k="${k}" class="${c.act.includes(k)?"on":""}">${symSvg(k)}${loc(SYMS[k])}</button>`).join("")}</div>
+   ${act.length?`<div style="font-size:13px;font-weight:700;margin-top:6px">${A("Notizen für dieses Rätsel (erscheinen unter dem Plan):","Bu bulmaca için notlar (planın altında görünür):")}</div>${act.map(k=>`<div class="symNote">${symSvg(k)}<input data-k="${k}" maxlength="40" value="${esc(N[k]||"")}" placeholder="${A(`z. B. ${k==="c"?"vielleicht Täter":k==="s"?"Bandit?":k==="t"?"sicher frei":"Notiz"}`,`örn. ${k==="c"?"belki katil":k==="s"?"haydut mu?":k==="t"?"kesin boş":"not"}`)}"></div>`).join("")}`:""}
+   ${board.sy&&Object.keys(board.sy).length?`<button class="btn sec" id="symClr" style="margin-top:10px">${A("Alle Symbole vom Plan entfernen","Plandaki bütün sembolleri sil")}</button>`:""}</div>
+   <div style="text-align:center;margin-top:12px"><button class="btn" id="mN">${A("Fertig","Tamam")}</button></div>`,()=>{
+   $("symOn").onchange=e=>{const c2=symCfg();c2.on=e.target.checked?1:0;if(c2.on&&!c2.act.length)c2.act=["c","s","t"];symSave(c2);renderGame();draw();};
+   document.querySelectorAll(".symGrid button").forEach(b=>b.onclick=()=>{const c2=symCfg(),k=b.dataset.k;if(c2.act.includes(k))c2.act=c2.act.filter(x=>x!==k);else{if(c2.act.length>=3){toast(A("Höchstens 3 Symbole – erst eines abwählen.","En fazla 3 sembol – önce birini kaldır."));return;}c2.act.push(k);}symSave(c2);renderGame();draw();});
+   document.querySelectorAll(".symNote input").forEach(inp=>inp.oninput=()=>{board.symN=board.symN||{};const v=inp.value.trim();if(v)board.symN[inp.dataset.k]=inp.value;else delete board.symN[inp.dataset.k];saveBoard();symRender();});
+   const cl=$("symClr");if(cl)cl.onclick=()=>{snap();board.sy={};saveBoard();renderGame();draw();};
+   $("mN").onclick=hideModal;
+   if(focusK){const f=document.querySelector(`.symNote input[data-k="${focusK}"]`);if(f)setTimeout(()=>f.focus(),60);focusK=null;}
+  });};draw();}
+$("symBtn").onclick=()=>openSym();
 $("toolX").onclick=()=>{tool=tool==="x"?"place":"x";renderGame();};
 $("rulesBtn").onclick=()=>showRules(BK,L);
 $("undoBtn").onclick=()=>{if(!hist.length)return;board=JSON.parse(hist.pop());saveBoard();renderGame();};
 $("resetBtn").onclick=()=>modal(`<h2>${tt("resetQ")}</h2><button class="btn" id="mY">${tt("yes")}</button><button class="btn sec" id="mN">${tt("no")}</button>`,
-  ()=>{$("mY").onclick=()=>{board={pos:{},x:{},n:{},hk:0};hist=[];tAcc=0;accused=null;sel=L.people[0].id;startTimer();hideModal();saveBoard();renderGame();};$("mN").onclick=hideModal;});
+  ()=>{$("mY").onclick=()=>{board={pos:{},x:{},n:{},hk:0,symN:(board&&board.symN)||{}};hist=[];tAcc=0;accused=null;sel=L.people[0].id;startTimer();hideModal();saveBoard();renderGame();};$("mN").onclick=hideModal;});
 let hintAcc=[];
 function hintNext(){window._hintOpened=false;hideModal();doHint();if(!window._hintOpened){if(hintAcc.length){setHintGlow(hintAcc);renderGame();}hintAcc=[];}}
 function showHintModal(body,gk,fromHist){const more=(board.hk||0)<((L.steps&&L.steps.de)||[]).length||L.people.some(p=>!board.pos[p.id]);
