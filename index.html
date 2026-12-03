@@ -441,7 +441,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 02.12.2026 · 21:00</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 08:42</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -5400,6 +5400,25 @@ const LEVELS=[
  intro:{de:"Mit Absperrband erwürgt? Das ist mal was Neues.",tr:"Şerit bantla boğulmak mı? Bu yeni bir şey."},
  info:[{icons:["rock","rubble"],text:{de:"können nicht besetzt sein",tr:"buralara kimse konamaz"}}],
  rooms:[".AAAAA...",".AAAAAAA.",".AAEEAAAA","GGGGEAAAA","GGGGEEEAA","SSSSEEEWW","SSSSSWWWW","SSSSSWWWW","SSSSSWWWW"],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*39.7)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk111" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1e14"/><stop offset="1" stop-color="#6a4a2a"/></linearGradient><pattern id="hz111" width="${W(.8)}" height="${W(.8)}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${W(.8)}" height="${W(.8)}" fill="#ffc820"/><rect width="${W(.4)}" height="${W(.8)}" fill="#1a1a1a"/></pattern></defs><rect x="${W(X0)}" y="${W(-14)}" width="${W(X1-X0)}" height="${W(14)}" fill="url(#sk111)"/>`;
+  // halbabgerissenes Haus
+  const hx=NC*.62;s+=`<path d="M${W(hx-2.2)} ${W(-1.4)}V${W(-6.2)}L${W(hx-1.4)} ${W(-6.6)}L${W(hx-.8)} ${W(-5.6)}L${W(hx)} ${W(-6.4)}L${W(hx+.6)} ${W(-4.8)}L${W(hx+1.2)} ${W(-5.2)}L${W(hx+2.2)} ${W(-3.4)}V${W(-1.4)}Z" fill="#5a4a3e" stroke="#2a1e14" stroke-width="${W(.04)}"/>`;
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){const x=hx-1.9+c*1,y=-5.4+r*1;if(y<-5&&c>1)continue;s+=`<rect x="${W(x)}" y="${W(y)}" width="${W(.5)}" height="${W(.6)}" fill="${rnd(r*9+c)>.5?"#1a120c":"#3a2a1e"}"/>`;}
+  s+=`<path d="M${W(hx-2.2)} ${W(-4.2)}h${W(1.5)}M${W(hx-2.2)} ${W(-3.2)}h${W(2.4)}" stroke="#7a6a5a" stroke-width="${W(.06)}"/>`;
+  // Schuttberg
+  s+=`<path d="M${W(hx-3)} ${W(-1.4)}Q${W(hx+1)} ${W(-3)} ${W(hx+3.4)} ${W(-1.4)}Z" fill="#6a5a4a"/>`;for(let k=0;k<14;k++)s+=`<rect x="${W(hx-2.4+rnd(k+30)*5)}" y="${W(-2.2+rnd(k+40)*.7)}" width="${W(.3)}" height="${W(.18)}" fill="#8a6a50" transform="rotate(${Math.round(rnd(k)*80-40)} ${W(hx)} ${W(-2)})"/>`;
+  // Kran mit Abrissbirne
+  const kx=NC*.12;s+=`<path d="M${W(kx)} ${W(-1.4)}V${W(-9.6)}" stroke="#ffb02a" stroke-width="${W(.25)}"/>`;for(let y=-1.6;y>-9.4;y-=.5)s+=`<path d="M${W(kx-.12)} ${W(y)}l${W(.24)} ${W(-.5)}" stroke="#c88a1a" stroke-width="${W(.04)}"/>`;
+  s+=`<path d="M${W(kx-1)} ${W(-9.6)}H${W(kx+5)}" stroke="#ffb02a" stroke-width="${W(.22)}"/><rect x="${W(kx-1.4)}" y="${W(-9.75)}" width="${W(.5)}" height="${W(.5)}" fill="#5a5a5a"/><rect x="${W(kx-.3)}" y="${W(-9.2)}" width="${W(.6)}" height="${W(.5)}" fill="#ffb02a" stroke="#6a4a10" stroke-width="${W(.03)}"/>`;
+  const px=kx+4.4,py=-9.5;s+=`<g><animateTransform attributeName="transform" type="rotate" values="-22 ${W(px)} ${W(py)};22 ${W(px)} ${W(py)};-22 ${W(px)} ${W(py)}" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><path d="M${W(px)} ${W(py)}V${W(py+4.2)}" stroke="#2a2a2a" stroke-width="${W(.04)}" stroke-dasharray="${W(.08)} ${W(.04)}"/><circle cx="${W(px)}" cy="${W(py+4.7)}" r="${W(.5)}" fill="#2a2a2e" stroke="#000" stroke-width="${W(.03)}"/><circle cx="${W(px-.15)}" cy="${W(py+4.55)}" r="${W(.12)}" fill="#6a6a70"/></g>`;
+  // Staubwolken
+  for(let k=0;k<5;k++)s+=`<circle cx="${W(hx-1+k*.6)}" cy="${W(-2)}" r="${W(.4)}" fill="#c8b098" opacity="0"><animate attributeName="opacity" values="0;.6;0" dur="4s" begin="${k*.5}s" repeatCount="indefinite"/><animate attributeName="r" values="${W(.3)};${W(1.2)}" dur="4s" begin="${k*.5}s" repeatCount="indefinite"/><animate attributeName="cy" values="${W(-2)};${W(-3.5)}" dur="4s" begin="${k*.5}s" repeatCount="indefinite"/></circle>`;
+  // Absperrband quer + Pylonen
+  s+=`<path d="M${W(X0)} ${W(-.95)}Q${W(NC/2)} ${W(-.5)} ${W(X1)} ${W(-.95)}" stroke="url(#hz111)" stroke-width="${W(.3)}" fill="none"><animate attributeName="d" values="M${W(X0)} ${W(-.95)}Q${W(NC/2)} ${W(-.5)} ${W(X1)} ${W(-.95)};M${W(X0)} ${W(-.95)}Q${W(NC/2)} ${W(-.75)} ${W(X1)} ${W(-.95)};M${W(X0)} ${W(-.95)}Q${W(NC/2)} ${W(-.5)} ${W(X1)} ${W(-.95)}" dur="3s" repeatCount="indefinite"/></path>`;
+  [-1.6,NC*.38,NC+1.6].forEach(x=>s+=`<path d="M${W(x-.35)} 0L${W(x-.1)} ${W(-1)}H${W(x+.1)}L${W(x+.35)} 0Z" fill="#ff7a1a"/><path d="M${W(x-.22)} ${W(-.4)}h${W(.44)}M${W(x-.16)} ${W(-.7)}h${W(.32)}" stroke="#fff" stroke-width="${W(.08)}"/><rect x="${W(x-.45)}" y="${W(-.08)}" width="${W(.9)}" height="${W(.1)}" fill="#ff7a1a"/>`);
+  s+=`<circle cx="${W(NC+.4)}" cy="${W(-5.6)}" r="${W(.16)}" fill="#ffb02a"><animate attributeName="opacity" values="1;.1;1" dur=".9s" repeatCount="indefinite"/></circle>`;
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;})(cs0*NC0/12,12,NR0*12/NC0),
  roomNames:{
   A:{de:"Abrisszone",tr:"Yıkım alanı",floor:"grass",a:"#c8b8a0",b:"#b4a288",row:3},
   E:{de:"Esszimmer",tr:"Yemek odası",floor:"diamond",a:"#e2eeee",b:"#c8dcdc"},
@@ -5628,6 +5647,18 @@ const LEVELS=[
  intro:{de:"Als ob ein Mord nicht schon erschreckend genug wäre – es ist auch noch ein Clown am Tatort?",tr:"Sanki cinayet yeterince korkunç değilmiş gibi – olay yerinde bir de palyaço mu var?"},
  info:[{title:{de:"Geschenk",tr:"Hediye"},icon:"gift",text:{de:"kann nicht besetzt sein",tr:"buraya kimse konamaz"}}],
  rooms:["BBGGGGKKK","BBGGGGKKK","BBWWWWKKK","SSWWWWKKK","SSWWWWKKK","SSWWWWEEE","SSSSEEEEE","SSSSEEEEE","SSSSEEEEE"],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  const C=["#ff5a9a","#ffd24d","#5ad8ff","#7aff9a","#c88aff","#ff8a3a"];
+  const sag=(x,xa,xb,ya,dip)=>{const t=(x-xa)/(xb-xa);return ya+dip*4*t*(1-t);};
+  const row=(word,xa,xb,ya,dip,w,k0,dur)=>{let g=`<path d="M${W(xa)} ${W(ya)}Q${W((xa+xb)/2)} ${W(ya+dip*2)} ${W(xb)} ${W(ya)}" stroke="#f4ecd8" stroke-width="${W(.05)}" fill="none"/>`;const n=word.length,step=(xb-xa)/(n+1);
+   for(let i=0;i<n;i++){const x=xa+step*(i+1),y=sag(x,xa,xb,ya,dip),c=C[(i+k0)%C.length],ch=word[i];if(ch===" ")continue;
+    g+=`<g><animateTransform attributeName="transform" type="rotate" values="-6 ${W(x)} ${W(y)};6 ${W(x)} ${W(y)};-6 ${W(x)} ${W(y)}" dur="${dur+(i%3)*.4}s" begin="${-i*.3}s" repeatCount="indefinite"/><path d="M${W(x-w/2)} ${W(y)}H${W(x+w/2)}V${W(y+w*1.05)}L${W(x)} ${W(y+w*1.45)}L${W(x-w/2)} ${W(y+w*1.05)}Z" fill="${c}" stroke="#00000055" stroke-width="${W(.03)}"/><path d="M${W(x-w/2)} ${W(y)}H${W(x+w/2)}" stroke="#ffffff90" stroke-width="${W(.06)}"/><text x="${W(x)}" y="${W(y+w*.82)}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${W(w*.78)}" fill="#fff" stroke="#00000055" stroke-width="${W(.03)}" paint-order="stroke">${ch}</text></g>`;}
+   return g;};
+  s+=row("HAPPY",-.6,NC+.6,-10.5,.3,1.0,0,3)+row("BIRTHDAY",-1.2,NC+1.2,-8.95,.3,.9,2,3.4);
+  // Luftballons an den Seiten
+  const bal=(x,y,c,k)=>`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(-.25)};0 0" dur="${3+k*.4}s" repeatCount="indefinite"/><path d="M${W(x)} ${W(y+.7)}q${W(.2)} ${W(.6)} ${W(-.1)} ${W(1.4)}t${W(.1)} ${W(1.2)}" stroke="#f4ecd8" stroke-width="${W(.025)}" fill="none"/><ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(.55)}" ry="${W(.7)}" fill="${c}"/><ellipse cx="${W(x-.2)}" cy="${W(y-.25)}" rx="${W(.12)}" ry="${W(.2)}" fill="#fff" opacity=".5"/><path d="M${W(x-.08)} ${W(y+.7)}h${W(.16)}l${W(-.08)} ${W(.12)}Z" fill="${c}"/></g>`;
+  [[-2.4,-6.2,0],[-1.5,-5.4,1],[-2.1,-4.3,2],[NC+2.4,-6.1,3],[NC+1.5,-5.3,4],[NC+2.2,-4.2,5]].forEach(([x,y,k])=>s+=bal(x,y,C[k],k));
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.7">${s}</svg>`;})(cs0*NC0/12,12,NR0*12/NC0),
  roomNames:{
   B:{de:"Badezimmer",tr:"Banyo",floor:"clownDot",a:"#e0f0f0",b:"#888"},
   G:{de:"Gästezimmer",tr:"Misafir odası",floor:"curlStream",a:"#f6dcd4",b:"#888"},
@@ -24962,10 +24993,10 @@ const TH_SPEC={
 "b1-08":{c:["#081a24","#5ad8e8"],ic:"bubble flower",part:"bubbles",sil:"hills",glow:[300,120,80],glowC:"#e8f0ff"},
 "b1-09":{c:["#0a1a12","#5aff9a"],ic:"flask atom bubble",part:"bubbles"},
 "b1-10":{c:["#1c1428","#d8a8f0"],ic:"tea cat flower",sil:"houses",part:"leaves",partC:"#d8a8f0,#f0c8e8"},
-"b1-11":{c:["#1e1408","#ffb02a"],ic:"cone crane",sil:"ruins",part:"dust",top:"bars",topC:"#ffb02a"},
+"b1-11":{c:["#1e1408","#ffb02a"],ic:"cone crane",sil:"ruins",part:"dust"},
 "b1-12":{c:["#0e1a12","#c8b06a"],ic:"crest key",sil:"mansion",glow:[320,120,80],glowC:"#f0e8c0",part:"leaves",partC:"#8a7a3a,#c8b06a"},
 "b1-13":{c:["#1e1208","#ffb347"],ic:"mug barrel",sil:"houses",top:"lights"},
-"b1-14":{c:["#20102a","#ff7ad8"],ic:"cake balloon gift",part:"confetti",partC:"#ff7ad8,#ffd24d,#5ad8ff,#7aff9a",top:"bunting",topC2:"#ff7ad8,#ffd24d,#5ad8ff,#7aff9a"},
+"b1-14":{c:["#20102a","#ff7ad8"],ic:"cake balloon gift",part:"confetti",partC:"#ff7ad8,#ffd24d,#5ad8ff,#7aff9a"},
 "b1-15":{c:["#0a1e1e","#5af0d0"],ic:"cart apple tag",sil:"city"},
 "b1-16":{c:["#0a0e22","#a8b8ff"],ic:"moon pillow star",part:"snow",partC:"#ffffff",glow:[300,120,90],glowC:"#e8eeff"},
 "b1-17":{c:["#1e0a12","#f0c870"],ic:"chand crest key",sil:"mansion",part:"sparkle",partC:"#f0c870"},
@@ -26065,11 +26096,11 @@ let rankSort="stars",rankT=null;
 async function showRank(){const D=await loadAll();const ok=Object.entries(D.users).filter(([,u])=>u.status==="ok");
   if(!["stars","n","day","week","month"].includes(rankSort))rankSort="day";const isP=["day","week","month"].includes(rankSort);
   const rows=ok.map(([k,u])=>{const s=calcStats(D.players[k],"all");const sp=isP?calcStats(D.players[k],rankSort):null;return {k,name:u.vn,s,sp};});
-  const sk={stars:r=>[r.s.stAll,r.s.solvedAll],n:r=>[r.s.solvedAll,r.s.stAll],day:r=>[r.sp.n,r.sp.stars],week:r=>[r.sp.n,r.sp.stars],month:r=>[r.sp.n,r.sp.stars]}[rankSort];
+  const sk={stars:r=>[r.s.stAll,r.s.solvedAll],n:r=>[r.s.solvedAll,r.s.stAll],day:r=>[r.sp.stars,r.sp.n],week:r=>[r.sp.stars,r.sp.n],month:r=>[r.sp.stars,r.sp.n]}[rankSort];
   rows.sort((a,b)=>{const x=sk(a),y=sk(b);return y[0]-x[0]||y[1]-x[1];});
   const med=i=>["🥇","🥈","🥉"][i]||(i+1)+".";
   modal(`<h2>🏆 ${A("Rangliste","Sıralama")}</h2><div class="atab"><button data-rk="stars" class="${rankSort==="stars"?"on":""}">⭐ ${A("Sterne","Yıldız")}</button><button data-rk="n" class="${rankSort==="n"?"on":""}">✅ ${A("Gelöst","Çözülen")}</button><button data-rk="day" class="${rankSort==="day"?"on":""}">📅 ${A("Heute","Bugün")}</button><button data-rk="week" class="${rankSort==="week"?"on":""}">📆 ${A("Woche","Hafta")}</button><button data-rk="month" class="${rankSort==="month"?"on":""}">🗓️ ${A("Monat","Ay")}</button></div>
-   <div class="rank">${rows.map((r,i)=>{const big={stars:["⭐",r.s.stAll,A("Sterne","yıldız")],n:["✅",r.s.solvedAll,A("gelöst","çözülen")],day:["📅",r.sp&&r.sp.n,A("heute","bugün")],week:["📆",r.sp&&r.sp.n,A("diese Woche","bu hafta")],month:["🗓️",r.sp&&r.sp.n,A("diesen Monat","bu ay")]}[rankSort];const w=r.s.N?Math.min(100,r.s.solvedAll/r.s.N*100):0;
+   <div class="rank">${rows.map((r,i)=>{const big={stars:["⭐",r.s.stAll,A("Sterne","yıldız")],n:["✅",r.s.solvedAll,A("gelöst","çözülen")],day:["⭐",r.sp&&r.sp.stars,A("heute","bugün")],week:["⭐",r.sp&&r.sp.stars,A("diese Woche","bu hafta")],month:["⭐",r.sp&&r.sp.stars,A("diesen Monat","bu ay")]}[rankSort];const w=r.s.N?Math.min(100,r.s.solvedAll/r.s.N*100):0;
      return `<div class="rk2${curUser&&r.k===curUser.key?" me":""}${i<3?" top t"+(i+1):""}"><div class="rk2p">${med(i)}</div><div class="rk2m"><div class="rk2n">${r.name}${curUser&&r.k===curUser.key?` <small>(${A("du","sen")})</small>`:""}</div>
       <div class="rk2bar"><i style="width:${w}%"></i></div><div class="rk2s">${r.s.solvedAll} ${A("von","/")} ${r.s.N} ${A("gelöst","çözüldü")} · ${r.s.pct} %</div>
       <div class="rk2c"><span class="cg2">🟢 ${r.s.g}</span><span class="cy2">🟡 ${r.s.y}</span><span class="cr2">🔴 ${r.s.r}</span></div></div>
