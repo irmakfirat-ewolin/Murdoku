@@ -114,7 +114,7 @@ body.noHow #howto{display:none}
 .tskO{display:inline-flex;align-items:center;gap:3px;background:color-mix(in srgb,var(--tc) 55%,#fff);color:#1b1a20;border-radius:8px;padding:1px 5px;font-size:10.5px}.tskS{font-style:normal;opacity:.8;margin:0 1px}.tskQ{font-size:14px;color:#ffd24d;margin-left:3px}
 .tskMode{display:flex;gap:6px;justify-content:center;margin:4px 0}.tskMode button{flex:1;max-width:160px;font:800 13px system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:2px solid #b69cff;background:transparent;color:#e8e2f4}.tskMode button.on{background:#8a63ff;color:#fff}
 .tskL .okb{grid-column:1/-1;justify-content:center;--tc:#3a9a4a;background:#3a9a4a!important;color:#fff!important}.tskL .okb[disabled]{opacity:.45}.tskC{margin-left:auto;font-style:normal;font-weight:900;color:#1b6a2a;min-width:14px}
-.bndb.on[style*="#c8603a"]{color:#fff}.bndb .tskI{font-size:13px}
+.bndb.on{background:var(--tc);border:2px solid #0005;box-shadow:0 0 0 1px #fff4,0 2px 6px #0006}.bndb.on.bR,.bndb.on.bG{color:#fff;text-shadow:0 1px 1px #0006}.bndb.on.bY{color:#2a1e00}.bndb .tskI{font-size:13px}
 .stChips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.stChips button{font:700 12.5px system-ui,sans-serif;padding:5px 11px;border-radius:999px;border:1.5px solid #b69cff;background:transparent;color:#e8e2f4}.stChips button.on{background:#8a63ff;color:#fff}
 .stSort{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 8px;font-size:13px}.stSort select{font:700 13px system-ui,sans-serif;padding:5px 8px;border-radius:9px;border:1.5px solid #b69cff;background:#fff;color:#2a2230;max-width:70%}
 .stBar{display:block;height:5px;border-radius:3px;background:#e4dcef;margin-top:5px;overflow:hidden}.stBar>i{display:block;height:100%;background:#5bbf6a}
@@ -195,7 +195,9 @@ body.guest .stats{display:none}
 .search button{background:none;border:0;color:var(--soft);font-size:16px;padding:4px 6px}
 .bsec{border-radius:26px;padding:2px 12px 14px;margin:14px -6px 18px;border:1.5px solid #ffffff14}
 .bsec .book{margin-top:12px}
-.bs-b1{background:radial-gradient(120% 70% at 50% 0%,#5a3fa855 0%,#2a1d5a33 60%,transparent 100%),#ffffff08;box-shadow:inset 0 0 40px #b69cff22}
+.bs-b1{background:radial-gradient(120% 70% at 50% 0%,#d8407a66 0%,#6a1a3a33 60%,transparent 100%),#ffffff08;box-shadow:inset 0 0 40px #ff6aa022;border-color:#ff9ac022}
+.bs-b1 .book{color:#ffa6c8;text-shadow:0 0 12px #ff5a9a88}
+.bs-b1 .chap{color:#ffa6c8;border-bottom-color:#ffa6c844}
 .bs-b2{background:radial-gradient(120% 70% at 50% 0%,#c8902f55 0%,#5a3a1a33 60%,transparent 100%),#ffffff08;box-shadow:inset 0 0 40px #ffcc6622;border-color:#ffd88a22}
 .bs-b3{background:radial-gradient(120% 70% at 50% 0%,#2f9ab055 0%,#1a4a5a33 60%,transparent 100%),#ffffff08;box-shadow:inset 0 0 40px #4dd2ff22;border-color:#8ae4ff22}
 .bs-b2 .book{color:#ffd88a;text-shadow:0 0 12px #ffb84a88}.bs-b3 .book{color:#9ae8ff;text-shadow:0 0 12px #4dd2ff88}
@@ -449,7 +451,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 10:31</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 16:08</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -25334,10 +25336,10 @@ function renderGame(){applyHow();requestAnimationFrame(fitBoardOverflow);request
              const okb=document.querySelector(".tskL .okb");if(okb)okb.onclick=()=>{if(pick.length>=2)save(pick.slice());};});};
          draw();};
        d.appendChild(ob);}}
-    if(L.bandits){const st=board.pband&&board.pband[p.id];const M={b:{c:"#c8603a",t:lang==="tr"?"Haydut":"Bandit",q:"★"},m:{c:"#e8c070",t:lang==="tr"?"Haydut olabilir":"Vielleicht Bandit",q:"❓"},n:{c:"#9aa0a8",t:lang==="tr"?"Haydut değil":"Kein Bandit",q:"🚫"}};
-      if(!d.style.paddingBottom)d.style.paddingBottom="34px";const ob=document.createElement("span");ob.className="tskb bndb"+(st?" on":"");if(st)ob.style.setProperty("--tc",M[st].c);
+    if(L.bandits&&!p.victim){const st=board.pband&&board.pband[p.id];const M={b:{c:"#d7261e",k:"bR",t:lang==="tr"?"Haydut":"Bandit",q:"★"},m:{c:"#f5c518",k:"bY",t:lang==="tr"?"Haydut olabilir":"Vielleicht Bandit",q:"❓"},n:{c:"#2e9e44",k:"bG",t:lang==="tr"?"Haydut değil":"Kein Bandit",q:"✔"}};
+      if(!d.style.paddingBottom)d.style.paddingBottom="34px";const ob=document.createElement("span");ob.className="tskb bndb"+(st?" on "+M[st].k:"");if(st)ob.style.setProperty("--tc",M[st].c);
       ob.innerHTML=st?`<span class="tskI">${M[st].q}</span>${M[st].t}`:(lang==="tr"?"🤠 Haydut mu?":"🤠 Bandit?");
-      ob.onclick=ev=>{ev.stopPropagation();board.pband=board.pband||{};const nx={undefined:"b",b:"m",m:"n",n:undefined}[st];if(nx)board.pband[p.id]=nx;else delete board.pband[p.id];saveBoard();renderGame();};
+      ob.onclick=ev=>{ev.stopPropagation();board.pband=board.pband||{};const nx={undefined:"b",b:"n",n:"m",m:undefined}[st];if(nx)board.pband[p.id]=nx;else delete board.pband[p.id];saveBoard();renderGame();};
       d.appendChild(ob);}
     {const terms=hlTerms(p.de||"");const cells=[];const seenC=new Set();hlCollect(terms).forEach(([r,c2])=>cells.push([r,c2]));
      if(cells.length&&!p.chest){const hb=document.createElement("button");hb.className="hlBtn";hb.innerHTML="🔍";hb.title=A("Auf dem Plan zeigen","Planda göster");
