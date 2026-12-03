@@ -202,13 +202,13 @@ body.guest .stats{display:none}
 .bs-b3{background:radial-gradient(120% 70% at 50% 0%,#2f9ab055 0%,#1a4a5a33 60%,transparent 100%),#ffffff08;box-shadow:inset 0 0 40px #4dd2ff22;border-color:#8ae4ff22}
 .bs-b2 .book{color:#ffd88a;text-shadow:0 0 12px #ffb84a88}.bs-b3 .book{color:#9ae8ff;text-shadow:0 0 12px #4dd2ff88}
 .bs-b2 .chap{color:#ffd88a;border-bottom-color:#ffd88a44}.bs-b3 .chap{color:#9ae8ff;border-bottom-color:#9ae8ff44}
-.mark.sym{z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none}.mark.sym svg{width:64%;height:64%}
+.mark.sym{z-index:6;pointer-events:none}.mark.sym svg{position:absolute}
 #symBtn.on{background:var(--lav);border-color:var(--lav);color:#1a1033}
 .tools button.symT{flex:0 0 46px;padding:6px 2px;display:flex;align-items:center;justify-content:center}.tools button.symT svg{width:24px;height:24px}
 .tools button.symT.on{background:#fff;border-color:#fff;box-shadow:0 0 14px #fff8}
-#symLeg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}#symLeg:empty{display:none}
-#symLeg .slc{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-size:14px;cursor:pointer}
-#symLeg .slc svg{width:22px;height:22px;flex:none}#symLeg .slc b{white-space:nowrap}#symLeg .slc i{opacity:.55;font-weight:400}#symLeg .slc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#symLeg{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;margin:6px 0 0}#symLeg:empty{display:none}
+#symLeg .slc{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px 2px 5px;font-size:12.5px;cursor:pointer}
+#symLeg .slc svg{width:17px;height:17px;flex:none}#symLeg .slc b{white-space:nowrap}#symLeg .slc i{opacity:.55;font-weight:400}#symLeg .slc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .symGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .symGrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--panel);border:2px solid var(--line);font-weight:700;font-size:13px}
 .symGrid button svg{width:34px;height:34px}.symGrid button.on{border-color:#fff;background:#ffffff22;box-shadow:0 0 12px #fff6}
@@ -464,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 18:40</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 18:52</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -482,8 +482,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
     <button id="symBtn"></button>
     <span class="timer" id="timer" style="display:none">0:00</span>
   </div>
-  <div class="stickB" id="stickB"><div class="bwrap" id="board"></div><div id="taskBar"></div><div id="miniBar"></div></div>
-  <div id="symLeg"></div>
+  <div class="stickB" id="stickB"><div class="bwrap" id="board"></div><div id="taskBar"></div><div id="miniBar"></div><div id="symLeg"></div></div>
   <div class="howto" id="howto"></div>
   <div class="suspects" id="suspects"></div>
   <div id="general"></div>
@@ -25549,7 +25548,7 @@ function drawBoard(B,W,sol,ro){if(L.protos)protoApply(sol?L.protos.answer:board.
   for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){
     if(L.rooms[r][c]===".")continue;
     const who=whoAt(r,c),css=`left:${c*cs}px;top:${r*cs}px;width:${cs}px;height:${cs}px`,key=r+","+c;
-    const sy=!ro&&!who&&board.sy&&board.sy[key]&&SYMS[board.sy[key]]&&symAct().includes(board.sy[key])?board.sy[key]:null;if(sy)add("mark sym",css,symSvg(sy));
+    const syL=!ro&&!who&&board.sy&&board.sy[key]?[].concat(board.sy[key]).filter(k=>SYMS[k]&&symAct().includes(k)):[],sy=syL.length?syL:null;if(sy){const LAY={1:[[18,18,64]],2:[[4,27,44],[52,27,44]],3:[[29,5,42],[6,52,42],[52,52,42]]}[Math.min(3,syL.length)];add("mark sym",css,syL.slice(0,3).map((k,i)=>symSvg(k).replace('style="overflow:visible;',`style="left:${LAY[i][0]}%;top:${LAY[i][1]}%;width:${LAY[i][2]}%;height:${LAY[i][2]}%;overflow:visible;`)).join(""));}
     if(who){
       const p=L.people.find(p=>p.id===who);
       const bad=(rows[rk(r,c)]>1||cols[ck(r,c)]>1)||(showErr&&(L.solution[who][0]!==r||L.solution[who][1]!==c));
@@ -25643,7 +25642,7 @@ function lineBlocked(r,c){return Object.values(board.pos).some(([a,b])=>a>=0&&(g
 function tap(r,c){ // kurzer Tipp
   const who=whoAt(r,c),key=r+","+c;
   if(tool==="x"){if(who||xBl(r,c))return;snap();if(board.x[key])delete board.x[key];else{board.x[key]=1;if(board.sy)delete board.sy[key];}}
-  else if(String(tool).startsWith("s:")){if(who)return;const k=tool.slice(2);snap();board.sy=board.sy||{};if(board.sy[key]===k)delete board.sy[key];else{board.sy[key]=k;delete board.x[key];}}
+  else if(String(tool).startsWith("s:")){if(who)return;const k=tool.slice(2);snap();board.sy=board.sy||{};let a=board.sy[key]?[].concat(board.sy[key]):[];if(a.includes(k))a=a.filter(x=>x!==k);else{a.push(k);if(a.length>3)a.shift();delete board.x[key];}if(a.length)board.sy[key]=a;else delete board.sy[key];}
   else{
     if(who){toast(tt("howto"));return;}
     if(!sel){toast(tt("pickFirst"));return;}
