@@ -464,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 04.12.2026 · 01:30</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 04.12.2026 · 11:15</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -10940,6 +10940,7 @@ const LEVELS=[
  intro:{de:"Wenn Odoardo noch am Leben wäre, müsste er eine Strafe für Stockschlag vergeben.",tr:"Odoardo hâlâ hayatta olsaydı, sopayla vurma cezası vermek zorunda kalırdı."},
  general:[{de:"Alle Verdächtigen in den **Spalten 1 bis 6** waren im **Team Yetis** (als Fan, Maskottchen oder Spieler). Alle Verdächtigen in den **Spalten 7 bis 12** waren im **Team Wölfe**.",tr:"**1–6. sütunlardaki** tüm şüpheliler **Yetiler takımındaydı** (taraftar, maskot veya oyuncu olarak). **7–12. sütunlardaki** tüm şüpheliler **Kurtlar takımındaydı**."},{de:"Eine **Ecke** ist ein Feld in der Ecke eines **Raumes** (an zwei aneinandergrenzenden Wänden).",tr:"**Köşe**, bir **odanın** köşesindeki karedir (birbirine bitişik iki duvarın yanında)."}],
  info:[],
+ teamTag:{ask:{de:"🏒 Team?",tr:"🏒 Takım?"},opts:[{k:"y",de:"Team Yetis",tr:"Yetiler",c:"#2f86c8",q:"❄️"},{k:"w",de:"Team Wölfe",tr:"Kurtlar",c:"#6b6f7a",q:"🐺"}]},
  rooms:["NNNNNNNNNNNN","NNNNNNNNNNNN","NNYYYNNWWWNN","UUIIIIIIIINN","UUIIIIIIIIVV","UUIIIIIIIIVV","SSIIIIIIIIVV","SSSBBBBBBSSS","SSSSSSSSSSFF","MMMSSSSSFFFF","MMMMMMFFFFFF","MMMMMMFFFFFF"],
  outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-1.2,X1=NC+1.2;
   s+=`<defs><linearGradient id="ic80" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset=".5" stop-color="#b8e4f8"/><stop offset="1" stop-color="#6ab0d8"/></linearGradient></defs>`;
@@ -25354,6 +25355,11 @@ function renderGame(){applyHow();requestAnimationFrame(fitBoardOverflow);request
       if(!d.style.paddingBottom)d.style.paddingBottom="34px";const ob=document.createElement("span");ob.className="tskb bndb"+(st?" on "+M[st].k:"");if(st)ob.style.setProperty("--tc",M[st].c);
       ob.innerHTML=st?`<span class="tskI">${M[st].q}</span>${M[st].t}`:(lang==="tr"?"🤠 Haydut mu?":"🤠 Bandit?");
       ob.onclick=ev=>{ev.stopPropagation();board.pband=board.pband||{};const nx={undefined:"b",b:"n",n:"m",m:undefined}[st];if(nx)board.pband[p.id]=nx;else delete board.pband[p.id];saveBoard();renderGame();};
+      d.appendChild(ob);}
+    if(L.teamTag&&!p.victim){const TT=L.teamTag,st=board.pteam&&board.pteam[p.id],o=TT.opts.find(x=>x.k===st);
+      if(!d.style.paddingBottom)d.style.paddingBottom="34px";const ob=document.createElement("span");ob.className="tskb bndb"+(o?" on bG":"");if(o)ob.style.setProperty("--tc",o.c);
+      ob.innerHTML=o?`<span class="tskI">${o.q}</span>${loc(o)}`:loc(TT.ask);
+      ob.onclick=ev=>{ev.stopPropagation();board.pteam=board.pteam||{};const ks=TT.opts.map(x=>x.k),i=ks.indexOf(st),nx=ks[i+1];if(nx)board.pteam[p.id]=nx;else delete board.pteam[p.id];saveBoard();renderGame();};
       d.appendChild(ob);}
     {const terms=hlTerms(p.de||"");const cells=[];const seenC=new Set();hlCollect(terms).forEach(([r,c2])=>cells.push([r,c2]));
      if(cells.length&&!p.chest){const hb=document.createElement("button");hb.className="hlBtn";hb.innerHTML="🔍";hb.title=A("Auf dem Plan zeigen","Planda göster");
