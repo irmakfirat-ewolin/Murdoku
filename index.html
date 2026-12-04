@@ -464,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 03.12.2026 · 23:20</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 04.12.2026 · 01:30</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -25224,7 +25224,7 @@ function saveBoard(){if(L){localStorage.setItem(bKey(L.id),JSON.stringify({b:boa
 
 function cellsOf(o){if(o.cells)return o.cells;const a=[];for(let i=0;i<(o.h||1);i++)for(let j=0;j<(o.w||1);j++)a.push([o.r+i,o.c+j]);return a;}
 function objAt(r,c){const f=o=>o.t!=="window"&&o.t!=="door"&&o.t!=="rink"&&o.t!=="stairs"&&o.t!=="deco"&&cellsOf(o).some(([a,b])=>a===r&&b===c);return L.objects.find(o=>o.t!=="carpet"&&f(o))||L.objects.find(f);}
-function onlyBad(r,c,id){const m=L.onlyOn;if(!m)return false;const o=objAt(r,c);return !!(o&&m[o.t]&&m[o.t]!==id);}
+function onlyBad(r,c,id){const m=L.onlyOn;if(!m)return false;const o=objAt(r,c);if(id&&Object.values(m).includes(id))return !(o&&m[o.t]===id);return !!(o&&m[o.t]&&m[o.t]!==id);}
 function protoApply(idx){const P=L&&L.protos;if(!P)return;if(!L._base)L._base=L.objects.slice();const k=idx==null?"n":String(idx);if(L._pk===k)return;L._pk=k;L._pShown=idx!=null;
   const add=[];if(idx!=null)P.list[idx].forEach((row,i)=>row.forEach((t,j)=>{if(!t)return;const r=P.r+i,c=P.c+j;add.push(t==="tv"?{t:"monB",r,c}:t==="ch"?{t:"chair",r,c,col:"#eceef4"}:{t:"nstand",r,c});}));
   L.objects=L._base.concat(add);}
