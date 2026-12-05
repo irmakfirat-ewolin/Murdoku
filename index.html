@@ -464,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 05.12.2026 · 22:35</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 05.12.2026 · 23:30</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -24305,7 +24305,7 @@ function hlCells(w){if(!L)return [];const out=new Set();const add=(r,c)=>out.add
   (L.objects||[]).forEach(o=>{if(!hits[o.t])return;if(o.cells){o.cells.forEach(([r,c])=>oadd(r,c));return;}if(o.r==null)return;if(o.side){oadd(o.r,o.c);if(o.t!=="door"&&o.t!=="window")return;const d={top:[-1,0],bottom:[1,0],left:[0,-1],right:[0,1]}[o.side];if(d){const r2=o.r+d[0],c2=o.c+d[1];if(r2>=0&&c2>=0&&r2<L.rooms.length&&c2<L.rooms[0].length&&L.rooms[r2][c2]!==".")oadd(r2,c2);}return;}const W=o.w||1,H=o.h||1;for(let r=o.r;r<o.r+H;r++)for(let c=o.c;c<o.c+W;c++)oadd(r,c);});
   // 3) Aufgabenfelder
   {const TS=L.tasks||[];const full=t=>{const TT=TASKS[t.t];return TT&&[TT.de,TT.tr||""].some(nm=>hlSeq(T,hlWords(nm)));};const anyFull=TS.some(full);const aufg=T.some(x=>/^aufgabe/.test(x));
-   TS.forEach(t=>{const TT=TASKS[t.t];if(!TT)return;if(aufg||full(t)){oadd(t.r,t.c);return;}if(anyFull)return;const N=hlWords(TT.de);if(N[0]&&N[0].length>=5&&T.some(x=>x.startsWith(N[0].slice(0,-1))&&x.length-N[0].length<=6))oadd(t.r,t.c);});}
+   TS.forEach(t=>{const TT=TASKS[t.t];if(!TT)return;if(aufg||full(t)){oadd(t.r,t.c);return;}const STM={hunt:/^jag/,fish:/^fisch/,tool:/^werkzeug/,gather:/^samm(e|l)/,wolf:/^(wolf|wolfe|zahm)/}[t.t];if(STM&&T.some(x=>STM.test(x))){oadd(t.r,t.c);return;}if(anyFull)return;const N=hlWords(TT.de);if((N[0]&&N[0].length>=5&&T.some(x=>x.startsWith(N[0].slice(0,-1))&&x.length-N[0].length<=6)))oadd(t.r,t.c);});}
   Object.entries(L.cellF||{}).forEach(([k,v])=>{if(v&&v.de&&hlWords(v.de).some(nw=>T.some((tw,ix)=>!used[ix]&&hlWordHit(tw,nw)))){const [r,c]=k.split(",").map(Number);oadd(r,c);}});
   if(T.some(x=>/^katze/.test(x)))(L.cats||[]).forEach(t=>[[-1,-1],[-1,0],[0,-1],[0,0]].forEach(([a,b])=>{const r=t.r+a,c=t.c+b;if(r>=0&&c>=0&&r<L.rooms.length&&c<L.rooms[0].length&&L.rooms[r][c]!==".")oadd(r,c);}));
   // 4) Ecken
