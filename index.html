@@ -464,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 07.12.2026 · 06:35</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 07.12.2026 · 13:15</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -13633,6 +13633,7 @@ const LEVELS=[
  title:{de:"Die Blockade",tr:"Abluka"},
  intro:{de:"Nichts macht Piraten so wütend wie ein Rum-Engpass. Na gut: noch wütender als sonst.",tr:"Korsanları hiçbir şey rom kıtlığı kadar kızdırmaz. Peki tamam: her zamankinden de çok."},
  general:[],
+ info:[{stamp:"crate",sq:["r"],title:{de:"Kiste",tr:"Kutu"}},{stamp:"chest",sq:["r"],title:{de:"Truhe",tr:"Sandık"}}],
  rooms:["WAAKKKTTTT", "WAAWKKKTTT", "WAAWWKKTTT", "WWWWWWBBTT", "IWWWWWBBSS", "IWGGGWBBSS", "IWGGGWSSSS", "IIGGGWSSSS", "IIGGGWWWSS", "IIIWWWWWWS"],
  ships:[{r:0,c:1,w:2,h:3},{r:3,c:6,w:2,h:3},{r:5,c:2,w:3,h:4}],
  roomNames:{
@@ -13658,7 +13659,7 @@ const LEVELS=[
  ],
  people:[
   {id:"addison",name:"Addison",g:"f",look:{bg:"#f0dcd8",hair:"#5a3a26",shirt:"#f4f0e6",style:"addison43",skin:"#e8a878",noEar:true,fbx:"addison43"},de:"Entweder **sie** oder **Bones** war **auf See**; die andere Person war **an Land**.",tr:"Ya **kendisi** ya da **Bones denizdeydi**; diğer kişi **karadaydı**."},
-  {id:"bones",name:"Bones",g:"m",look:{bg:"#f0dcd8",hair:"#151313",shirt:"#4a3a4e",style:"bones43",skin:"#e8a878",beardColor:"#151313",mbx:"bones43",body:"slim"},de:"Er war **neben** einer **Kiste**.",tr:"Bir **kasanın yanındaydı**."},
+  {id:"bones",name:"Bones",g:"m",look:{bg:"#f0dcd8",hair:"#151313",shirt:"#4a3a4e",style:"bones43",skin:"#e8a878",beardColor:"#151313",mbx:"bones43",body:"slim"},de:"Er war **neben** einer **Kiste**.",tr:"Bir **kutunun yanındaydı**."},
   {id:"cass",name:"Cass",g:"f",look:{bg:"#f0dcd8",hair:"#d8dce4",shirt:"#7a4a2a",style:"cass43",skin:"#f0b898",noEar:true,fbx:"cass43"},de:"Sie war **neben** einem **Fass**.",tr:"Bir **fıçının yanındaydı**."},
   {id:"dreg",name:"Dreg",g:"m",look:{bg:"#f0dcd8",hair:"#e8dc90",shirt:"#2a3a2e",style:"dreg43",skin:"#f0b898",mbx:"dreg43",body:"slim"},de:"Er war **neben** einer **Kanone**.",tr:"Bir **topun yanındaydı**."},
   {id:"elsable",name:"El Sable",g:"m",look:{bg:"#f0dcd8",hair:"#2a1e18",shirt:"#3a3a40",style:"elsable43",skin:"#e8a878",beardColor:"#2a1e18",mbx:"elsable43",body:"slim"},de:"Er war **allein**. Er war **eine Spalte östlich** von **Grit**.",tr:"**Yalnızdı**. **Grit**'in **bir sütun doğusundaydı**."},
@@ -13748,6 +13749,7 @@ const LEVELS=[
  title:{de:"Die Zwillingsinseln",tr:"İkiz Adalar"},
  intro:{de:"Habe ich zu viel Rum getrunken? Ich meine, alles doppelt zu sehen …",tr:"Fazla mı rom içtim? Sanki her şeyi çift görüyorum …"},
  general:[],
+ info:[{stamp:"crate",sq:["r"],title:{de:"Kiste",tr:"Kutu"}},{stamp:"chestg",sq:["r"],title:{de:"Truhe",tr:"Sandık"}}],
  rooms:["WFFFWWWLLWWW", "WFFFKKKKKWWW", "WWSSVDDKTTWW", "WSSVVDDDTTTW", "WSVVVDDDDTTW", "WSDDDDDTTTWW", "WWWWWDDTWWWW", "WWWWWWWWWWWW", "ffWddddddsWW", "ffttdddddssW", "ffttdvvdddsW", "WttddvvvkksW", "WWtddvkkkkWW", "WWWWWWWWWWWW"],
  ships:[{r:0,c:1,w:3,h:2},{r:0,c:7,w:2,h:1},{r:8,c:0,w:2,h:3}],
  roomNames:{
@@ -13783,7 +13785,7 @@ const LEVELS=[
  people:[
   {id:"annelise",name:"Annelise",g:"f",look:{bg:"#d8e8f4",hair:"#d8963a",shirt:"#8aa8c8",style:"annelise45",skin:"#f0b898",noEar:true,fbx:"annelise45"},de:"Sie war **allein** auf einem **Schiff**.",tr:"Bir **gemide yalnızdı**."},
   {id:"brina",name:"Brina",g:"f",look:{bg:"#d8e8f4",hair:"#d8963a",shirt:"#8ab0a0",style:"brina45",skin:"#f0b898",noEar:true,fbx:"brina45"},de:"Sie war **nicht** mit **Igor** zusammen, aber ihre **Bereiche** trugen **denselben Namen**.",tr:"**Igor** ile **birlikte değildi**, ama **alanlarının adı aynıydı**."},
-  {id:"corin",name:"Corin",g:"f",look:{bg:"#d8e8f4",hair:"#5a3a26",shirt:"#c89ab0",style:"corin45",skin:"#c88a60",noEar:true,fbx:"corin45"},de:"Sie war **neben** einer **Kiste**.",tr:"Bir **kasanın yanındaydı**."},
+  {id:"corin",name:"Corin",g:"f",look:{bg:"#d8e8f4",hair:"#5a3a26",shirt:"#c89ab0",style:"corin45",skin:"#c88a60",noEar:true,fbx:"corin45"},de:"Sie war **neben** einer **Kiste**.",tr:"Bir **kutunun yanındaydı**."},
   {id:"delphine",name:"Delphine",g:"f",look:{bg:"#d8e8f4",hair:"#5a3a26",shirt:"#d8a0b0",style:"delphine45",skin:"#c88a60",noEar:true,fbx:"delphine45"},de:"Sie war **neben** einem **Felsbrocken**.",tr:"Bir **kaya parçasının yanındaydı**."},
   {id:"evander",name:"Evander",g:"m",look:{bg:"#d8e8f4",hair:"#2a1e18",shirt:"#6a3a2a",style:"evander45",skin:"#e8a878",mbx:"evander45",body:"slim"},de:"Er war **neben** einem **Tau**.",tr:"Bir **halatın yanındaydı**."},
   {id:"fenn",name:"Fenn",g:"m",look:{bg:"#d8e8f4",hair:"#3a2a22",shirt:"#6a3a2a",style:"fenn45",skin:"#e8a878",mbx:"fenn45",body:"slim"},de:"In seiner **Zeile** gab es eine **Kanone**. Die **andere Kanone** war in einer **leeren Zeile**.",tr:"**Satırında** bir **top** vardı. **Diğer top** **boş bir satırdaydı**."},
@@ -24270,7 +24272,7 @@ function hlCells(w){if(!L)return [];const out=new Set();const add=(r,c)=>out.add
   const RK=[],SPS=[],isCorner=/\becke|\bkose/.test(hlNorm(w));
   {const NW=new Set();Object.values(L.roomNames||{}).forEach(rn=>hlWords(rn.de).forEach(x=>NW.add(x)));(L.objects||[]).forEach(o=>{const O=OBJ[o.t];if(O)hlWords(O.de).forEach(x=>NW.add(x));});
    for(const m of hlNorm(w).matchAll(/([a-z]+)-\s+(?:(?:oder|und|bzw|sowie)\s+)?([a-z]+)/g)){const f=m[1],sc=m[2];NW.forEach(nw=>{if(nw.length>f.length+2&&nw.startsWith(f)&&sc.endsWith(nw.slice(f.length))&&!T.includes(nw)){T.push(nw);used.push(false);}});}}
-  const HL_AL={...(L.hlAl||{}),ruckbank:"rucksitz",felsblock:"felsbrocken",felsen:"felsbrocken",kiste:"truhe",baum:"kiefer",kutsche:"planwagen wagen",fahrzeug:"auto bus wagen gelandewagen",feuer:"lagerfeuer",schiff:"fregatte schaluppe galeone",tier:"pferd schwein kuh schaf ziege huhn",strauch:"busch"};if(/\bauf see\b/.test(hlNorm(w)))["wasser","fregatte","schaluppe","galeone","meer"].forEach(x=>{T.push(x);used.push(false);});const T0=T.length;for(let k=0;k<T0;k++){const wk=T[k];for(const a in HL_AL)if(wk.startsWith(a))HL_AL[a].split(" ").forEach(x=>{T.push(x);used.push(used[k]);});}
+  const HL_AL={...(L.hlAl||{}),ruckbank:"rucksitz",felsblock:"felsbrocken",felsen:"felsbrocken",kiste:"truhe",baum:"kiefer",kutsche:"planwagen wagen",fahrzeug:"auto bus wagen gelandewagen",feuer:"lagerfeuer",schiff:"fregatte schaluppe galeone",tier:"pferd schwein kuh schaf ziege huhn",strauch:"busch"};if(/\bauf see\b/.test(hlNorm(w)))["wasser","fregatte","schaluppe","galeone","meer"].forEach(x=>{T.push(x);used.push(false);});const T0=T.length;if(!L._lvW){L._lvW=new Set();(L.objects||[]).forEach(o=>{const O=OBJ[o.t];if(O)hlWords(O.de||"").forEach(x=>L._lvW.add(x));});}const lvHas=a=>[...L._lvW].some(x=>x.startsWith(a));for(let k=0;k<T0;k++){const wk=T[k];for(const a in HL_AL)if(wk.startsWith(a)&&!(lvHas(a)&&!(L.hlAl&&L.hlAl[a])))HL_AL[a].split(" ").forEach(x=>{T.push(x);used.push(used[k]);});}
   T.slice().forEach(x=>{const m=x.match(/^(.{4,}?)s?bereich(e|s|en)?$/);if(m){T.push(m[1]);used.push(false);}});
   // 1) Bereiche: Hauptwort muss passen, Zusatzwörter (oberer, nördliches, 3 …) entscheiden bei gleichem Hauptwort
   const ADJ=/^(ober|unter|mittler|nord|sud|ost|west|link|recht|gross|klein|alt|neu|vorder|hinter|inner|ausser|erst|zweit|dritt|haupt|heilig|geheim)/;
