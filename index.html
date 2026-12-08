@@ -464,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 08.12.2026 · 23:55</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 09.12.2026 · 00:45</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -24204,7 +24204,7 @@ function hlTerms(t){t=String(t);const out=[];const re=/\*\*(.+?)\*\*/g;let m;con
   out.sents=t.replace(/\*\*/g,"").split(/(?<!\bSt)[.;!?:]\s+/);return out;}
 // Lupe zeigt nur, was im Hinweis genannt wird – keine abgeleiteten Positionen (Richtung, Abstand, gleiche Zeile …)
 const HL_DER=false;
-function hlCollect(terms){if(!L)return [];const NR=L.rooms.length,NC=L.rooms[0].length,ok=(r,c)=>r>=0&&c>=0&&r<NR&&c<NC&&L.rooms[r][c]!==".";
+function hlCollect(terms){if(!L)return [];window._hlCtx=hlNorm([...(terms.sents||[]),...terms.map(t=>t.s||t.t||"")].join(" "));const NR=L.rooms.length,NC=L.rooms[0].length,ok=(r,c)=>r>=0&&c>=0&&r<NR&&c<NC&&L.rooms[r][c]!==".";
   const K=(r,c)=>r+","+c,P=x=>x.split(",").map(Number),all=[];for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)if(ok(r,c))all.push([r,c]);
   const roomCells=keys=>{const ks=new Set();keys.forEach(x=>{const [r,c]=P(x);ks.add(L.rooms[r][c]);});return new Set(all.filter(([r,c])=>ks.has(L.rooms[r][c])).map(([r,c])=>K(r,c)));};
   const NUM={ein:1,eine:1,einer:1,einen:1,zwei:2,drei:3,vier:4,funf:5,sechs:6,sieben:7,acht:8,neun:9};
@@ -24331,12 +24331,14 @@ function hlCells(w){if(!L)return [];const out=new Set();const add=(r,c)=>out.add
   const colIdx=n=>{if(n===-1)return NC-1;if(ax.cols){const i=ax.cols.findIndex(x=>String(x)===String(n));if(i>=0)return i;const X=(ax.colsX||[]).map(o=>o.cols.findIndex(x=>String(x)===String(n))).find(i=>i>=0);if(X!=null&&X>=0)return X;}return n-1;};
   const rowIdx=n=>{if(n===-1)return NR-1;if(ax.rows){const i=ax.rows.findIndex(x=>String(x)===String(n));if(i>=0)return i;}return n-1;};
   const sns=lineNos("spalte"),zns=lineNos("zeile");
-  sns.forEach(sn=>{const c=colIdx(sn);if(c>=0&&c<NC)for(let r=0;r<NR;r++)if(rm(r,c)!==".")ladd(r,c);});
+  const WGd=L.wagGrid&&/\b(ihre[sr]?|seine[sr]?|dessen|deren)\b/.test(tn+" "+(window._hlCtx||""))?L.wagGrid:null;if(WGd){const mn={};for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){if(rm(r,c)===".")continue;const g=WGd[r][c];mn[g]=mn[g]||{r:1e9,c:1e9,R:-1,C:-1};mn[g].r=Math.min(mn[g].r,r);mn[g].c=Math.min(mn[g].c,c);mn[g].R=Math.max(mn[g].R,r);mn[g].C=Math.max(mn[g].C,c);}
+    const nd=!/(nordlich|sudlich|ostlich|westlich|uber|unter)/.test(tn);for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){if(rm(r,c)===".")continue;const g=WGd[r][c];if(nd&&(zns.includes(r-mn[g].r+1)||(zns.includes(-1)&&r===mn[g].R)))ladd(r,c);if(sns.includes(c-mn[g].c+1)||(sns.includes(-1)&&c===mn[g].C))ladd(r,c);}}
+  else sns.forEach(sn=>{const c=colIdx(sn);if(c>=0&&c<NC)for(let r=0;r<NR;r++)if(rm(r,c)!==".")ladd(r,c);});
   const playR=[...Array(NR).keys()].filter(r=>[...L.rooms[r]].some(ch=>ch!==".")),playC=[...Array(NC).keys()].filter(c=>L.rooms.some(row=>row[c]!=="."));
   const lineAdd=(rs,cs2)=>rs.forEach(r=>cs2.forEach(c=>{if(rm(r,c)!==".")ladd(r,c);}));
   if(!relLine){const zl=/\bzeile\b/.test(tn);if(zl&&/\boberste[nr]?\b/.test(tn))lineAdd([playR[0]],playC);if(zl&&/\bunterste[nr]?\b/.test(tn))lineAdd([playR[playR.length-1]],playC);
   if(/\b(westlichste[nr]?|linke[nr]?)\s+spalte/.test(tn))lineAdd(playR,[playC[0]]);if(/\b(ostlichste[nr]?|rechte[nr]?)\s+spalte/.test(tn))lineAdd(playR,[playC[playC.length-1]]);}
-  if(!/(nordlich|sudlich|ostlich|westlich|uber|unter)/.test(tn))zns.forEach(zn=>{const r=rowIdx(zn);if(r>=0&&r<NR)for(let c=0;c<NC;c++)if(rm(r,c)!==".")ladd(r,c);});
+  if(!WGd&&!/(nordlich|sudlich|ostlich|westlich|uber|unter)/.test(tn))zns.forEach(zn=>{const r=rowIdx(zn);if(r>=0&&r<NR)for(let c=0;c<NC;c++)if(rm(r,c)!==".")ladd(r,c);});
   let AR=RS.size&&LS.size?new Set([...RS].filter(x=>LS.has(x))):new Set([...RS,...LS]);if(RS.size&&LS.size&&!AR.size)AR=new Set([...RS,...LS]);
   let kind=out.size?"mix":"";if(OS.size){const inA=[...OS].filter(x=>AR.has(x));if(AR.size&&inA.length&&!/\boder\b/.test(tn)){inA.forEach(x=>out.add(x));kind="obj";}else{AR.forEach(x=>out.add(x));OS.forEach(x=>out.add(x));kind=AR.size?"mix":"obj";}}
   else if(AR.size){AR.forEach(x=>out.add(x));kind=kind||"area";}
