@@ -464,7 +464,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 08.12.2026 · 00:45</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 08.12.2026 · 21:45</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -6970,14 +6970,15 @@ const LEVELS=[
  rooms:["KKWWWWWWW","KKWWWWWWW","KKEEEEEWW","KKEEEEEGG","KKEEEEEGG","SSSSGGGGG","SSSSGGGGG","SSSSBBBBB","SSSSBBBBB"],
  outsideBg:(cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*19.31)*43758.5453;return x-Math.floor(x);};
   const X0=-1.2,X1=NC+1.2,Y0=-9,Y1=NR+3;let s="";
-  for(let k=0;k<90;k++){const x=X0+rnd(k)*(X1-X0+2),l=.3+rnd(k+3)*.4,d=(.7+rnd(k+7)*.5).toFixed(2),b=(-rnd(k+9)*1.2).toFixed(2),o=(.25+rnd(k+11)*.35).toFixed(2);
-   s+=`<path d="M${W(x)} ${W(Y0)}l${W(-l*.15)} ${W(l)}" stroke="#c8d8f0" stroke-width="${W(.03)}" stroke-linecap="round" opacity="${o}"><animateTransform attributeName="transform" type="translate" values="0 0;${W(-(Y1-Y0)*.15)} ${W(Y1-Y0)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></path>`;}
+  let rn=`<style>@keyframes rn130{from{transform:translate3d(0,0,0) rotate(8.5deg)}to{transform:translate3d(${W(-(Y1-Y0)*.15)}px,${W(Y1-Y0)}px,0) rotate(8.5deg)}}.rn130{position:absolute;width:${Math.max(1,cs*.03).toFixed(1)}px;border-radius:2px;background:#c8d8f0;will-change:transform;animation:rn130 linear infinite}</style>`;
+  for(let k=0;k<45;k++){const x=X0+rnd(k)*(X1-X0+2),l=.3+rnd(k+3)*.4,d=(.7+rnd(k+7)*.5).toFixed(2),b=(-rnd(k+9)*1.2).toFixed(2),o=(.25+rnd(k+11)*.35).toFixed(2);
+   rn+=`<div class="rn130" style="left:${W(x)}px;top:${W(Y0)}px;height:${W(l)}px;opacity:${o};animation-duration:${d}s;animation-delay:${b}s"></div>`;}
   // Tropfen
   const drop=(x,y,sc,d,b)=>`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${W(6)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.1;.85;1" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><path d="M${W(x)} ${W(y-.35*sc)}Q${W(x+.22*sc)} ${W(y)} ${W(x)} ${W(y+.12*sc)}Q${W(x-.22*sc)} ${W(y)} ${W(x)} ${W(y-.35*sc)}Z" fill="#9ac8f0" stroke="#e8f4ff" stroke-width="${W(.025)}"/><ellipse cx="${W(x-.06*sc)}" cy="${W(y-.05*sc)}" rx="${W(.04*sc)}" ry="${W(.08*sc)}" fill="#fff" opacity=".8"/></g>`;
   // Pfützen-Ringe
   const ring=(x,y,d,b)=>`<ellipse cx="${W(x)}" cy="${W(y)}" rx="0" ry="0" fill="none" stroke="#c8d8f0" stroke-width="${W(.03)}"><animate attributeName="rx" values="0;${W(.45)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="ry" values="0;${W(.12)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></ellipse>`;
   for(let k=0;k<10;k++)s+=ring(-.6+rnd(k+120)*(NC+1.2),-.4+rnd(k+130)*.3,(1.2+rnd(k+140)).toFixed(2),(-rnd(k+150)*2).toFixed(2));
-  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>`;},
+  return rn+`<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>`;},
  roomNames:{
   K:{de:"Küche",tr:"Mutfak",floor:"slateT",a:"#7d90a3",b:"#5a6b7e"},
   W:{de:"Wohnzimmer",tr:"Oturma odası",floor:"slateT",a:"#7d90a3",b:"#5a6b7e",row:1},
