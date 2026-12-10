@@ -465,7 +465,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 09.12.2026 · 23:51</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 10.12.2026 · 15:45</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -24127,8 +24127,9 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  murderer:"jacob44"
 },
 {
- id:"on-45",book:"on",chap:3,no:45,size:9,page:"#f4ece0",glow:"#d8a070",
+ id:"on-45",book:"on",chap:2,no:45,size:9,page:"#f4ece0",glow:"#d8a070",
  title:{de:"Die Londoner Buchhandlung",tr:"Londra Kitapçısı"},
+ info:[{stamp:"sign45",sq:["r"],title:{de:"Schild",tr:"Tabela"}}],
  outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);const rnd=n=>{const x=Math.sin(n*31.3)*43758.5453;return x-Math.floor(x);};let s="";const X0=-7,X1=NC+7;
   s+=`<defs><linearGradient id="sk45" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a96a8"/><stop offset="1" stop-color="#d4d0c8"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk45)"/>`;
   for(let k=0;k<5;k++){const x=X0+1.5+k*5.4,y=-11.8+rnd(k)*1.4;s+=`<g fill="#eceae4" opacity=".8"><ellipse cx="${W(x)}" cy="${W(y)}" rx="${W(1.5)}" ry="${W(.45)}"/><ellipse cx="${W(x+.7)}" cy="${W(y-.35)}" rx="${W(.9)}" ry="${W(.45)}"/></g>`;}
@@ -24152,11 +24153,11 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
   return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.75"><g transform="translate(0 ${W(-2.2)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0),
  rooms:["SSSSBBBBB","SSSSBBBBB","SSSSBBBBB","ZZZZZZZZZ","ZZXXXXTTZ","ZZXXXXTTZ","ZZXXXXXXZ","ZXXXXXXXZ","ZZZXXXZZZ"],
  roomNames:{
-  S:{de:"Sachbuch",tr:"Kurgu dışı",floor:"wood",a:"#d4cc98",b:"#c4bc88"},
-  B:{de:"Belletristik",tr:"Edebiyat",floor:"wood",a:"#d8bc94",b:"#c8ac84"},
-  Z:{de:"2. Stock",tr:"2. kat",floor:"wood",a:"#f6dcb0",b:"#ecd0a0",lab:[8,1.6,2.4]},
-  X:{de:"Bestseller",tr:"Çok satanlar",floor:"brick",a:"#e0a07a",b:"#d4946e"},
-  T:{de:"Treppe",tr:"Merdiven",floor:"wood",a:"#c8cc98",b:"#b8bc88"}
+  S:{de:"Sachbuch",tr:"Kurgu dışı",floor:"herring",a:"#a8c4a4",b:"#94b090"},
+  B:{de:"Belletristik",tr:"Edebiyat",floor:"damask",a:"#8ea6d0",b:"#7a92bc"},
+  Z:{de:"2. Stock",tr:"2. kat",floor:"terrazzo",a:"#ece6dc",b:"#c4b4a8",lab:[8,1.6,2.4]},
+  X:{de:"Bestseller",tr:"Çok satanlar",floor:"royalRug",a:"#c86468",b:"#a84c52"},
+  T:{de:"Treppe",tr:"Merdiven",floor:"stairRun",a:"#9aa8b4",b:"#7e8c9a"}
  },
  objects:[
   {t:"shelf",r:0,c:0},{t:"shelf",r:0,c:1},{t:"shelf",r:0,c:2},{t:"shelf",r:0,c:3},{t:"shelf",r:0,c:7},{t:"shelf",r:0,c:8},{t:"shelf",r:1,c:0},{t:"shelf",r:1,c:8},{t:"shelf",r:2,c:8},{t:"shelf",r:3,c:0},{t:"shelf",r:4,c:2},{t:"shelf",r:5,c:2},{t:"shelf",r:6,c:6},{t:"shelf",r:6,c:7},{t:"shelf",r:7,c:7},
