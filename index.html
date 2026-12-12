@@ -510,7 +510,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 12.12.2026 · 01:36</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 12.12.2026 · 09:57</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -31837,6 +31837,645 @@ return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;
  murderer:"gracem33"
 },
 {
+ id:"en-m34",book:"en",chap:2,diff:2,no:34,size:12,page:"#f6f0e8",glow:"#e8c890",
+ title:{de:"Der späte Toast",tr:"Geç Kalan Kadeh"},
+ info:[{stamp:"bench72",sq:["g"],title:{de:"Außenbank",tr:"Bahçe bankı"}},{stamp:"hammock",sq:["g","g"],title:{de:"Hängematte",tr:"Hamak"}},{stamp:"pic81",sq:["g"],title:{de:"Picknickdecke",tr:"Piknik örtüsü"}},{stamp:"deck72",sq:["g"],title:{de:"Strandstuhl",tr:"Şezlong"}},
+  {stamp:"fount77",sq:["r"],title:{de:"Brunnen",tr:"Çeşme"}},{stamp:"grill81",sq:["r"],title:{de:"Grill",tr:"Mangal"}},{stamp:"dog72",sq:["r"],title:{de:"Hund",tr:"Köpek"}},{stamp:"cat81",sq:["r"],title:{de:"Katze",tr:"Kedi"}},
+  {stamp:"lamp376",sq:["r"],title:{de:"Laterne",tr:"Fener"}},{stamp:"spkO13",sq:["r"],title:{de:"Lautsprecher",tr:"Hoparlör"}},{stamp:"statue42",sq:["r"],title:{de:"Statue",tr:"Heykel"}},{stamp:"pig75",sq:["r"],title:{de:"Taube",tr:"Güvercin"}}],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk234" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141018"/><stop offset="1" stop-color="#2c2232"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk234)"/>`;
+  s+=`<style>@keyframes bu234{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(${-W(1)}px)}}.bu234{opacity:0;animation:bu234 3.6s ease-out infinite}@keyframes ck234{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-7deg)}}.ck234{transform-box:fill-box;animation:ck234 5s ease-in-out infinite}</style>`;
+  {s+=`<g opacity=".36">`;for(let i=0;i<4;i++){const x=+W(1.4+i*3),y=+W(-11.6+(i%2)*.25),w=+W(.34),hh=+W(.5);
+   const g=(dx,rot)=>`<g class="ck234" style="transform-origin:${(x+dx).toFixed(1)}px ${(y+hh*2).toFixed(1)}px;animation-delay:${(i*.9).toFixed(1)}s"><path d="M${(x+dx-w/2).toFixed(1)} ${y}h${w.toFixed(1)}l${(-w*.2).toFixed(1)} ${hh.toFixed(1)}q${(-w*.3).toFixed(1)} ${(hh*.3).toFixed(1)} ${(-w*.6).toFixed(1)} 0z" fill="none" stroke="#f4e6c8" stroke-width="${W(.035)}" transform="rotate(${rot} ${(x+dx).toFixed(1)} ${(y+hh*2).toFixed(1)})"/><path d="M${(x+dx).toFixed(1)} ${(y+hh*1.1).toFixed(1)}v${(hh*.85).toFixed(1)}M${(x+dx-w*.4).toFixed(1)} ${(y+hh*2).toFixed(1)}h${(w*.8).toFixed(1)}" stroke="#f4e6c8" stroke-width="${W(.035)}" transform="rotate(${rot} ${(x+dx).toFixed(1)} ${(y+hh*2).toFixed(1)})"/></g>`;
+   s+=g(-w*.55,10)+g(w*.55,-10);
+   for(let k=0;k<4;k++)s+=`<circle class="bu234" style="animation-delay:${(i*.7+k*.8).toFixed(1)}s" cx="${(x+(k-1.5)*w*.35).toFixed(1)}" cy="${(y-hh*.1).toFixed(1)}" r="${W(.04)}" fill="#f4e6c8"/>`;}
+  s+=`</g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85"><g transform="translate(0 ${W(4.6)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0), rooms:["PPPPPBBBBBBT", "PPCCCBBBBBTT", "PCCCCBBBBBBT", "PCGGGBBBBBTT", "PCGGGGGTTTTT", "PCCGGGGTTTTT", "UUAAAGGTTTTT", "UUAAAAAAAITT", "UUUAAAAAAIII", "KKWWWWWIIIII", "KKWWWIIIIIII", "KKWWWIIIIIII"],
+ roomNames:{
+  P:{de:"Promenade",tr:"Gezinti yolu",floor:"egyAshlar",a:"#cac6c0",b:"#6f6c69",lab:[0,3.0,2.0]},
+  C:{de:"Picknickbereich",tr:"Piknik alanı",floor:"adobeTile",a:"#ecdcb4",b:"#817963",lab:[2,3.0,2.6]},
+  B:{de:"Brunnenplatz",tr:"Çeşme meydanı",floor:"mossClear",a:"#9cd8b8",b:"#466152",lab:[3,7.5,2.4]},
+  T:{de:"Terrasse",tr:"Teras",floor:"nailPlank",a:"#e8bc80",b:"#7f6746",lab:[7,11.0,1.8]},
+  G:{de:"Grillbereich",tr:"Mangal alanı",floor:"caveSlate",a:"#d2cec8",b:"#73716e",lab:[5,4.0,2.0]},
+  U:{de:"Bühne",tr:"Sahne",floor:"versailles",a:"#f0aa70",b:"#845d3d",lab:[8,1.0,1.4]},
+  A:{de:"Garten",tr:"Bahçe",floor:"stepGrass",a:"#a4dcbc",b:"#79a28b",lab:[8,6.5,1.4]},
+  K:{de:"Kreuzgang",tr:"Revak",floor:"flagstone",a:"#c4c0ba",b:"#9c9994",lab:[11,1.0,1.8]},
+  W:{de:"Gewächshaus",tr:"Sera",floor:"dotDiamond",a:"#e6d4a8",b:"#b8a986",lab:[11,3.5,2.4]},
+  I:{de:"Innenhof",tr:"İç avlu",floor:"cryptBlock",a:"#d8d4ce",b:"#767471",lab:[11,8.0,1.8]}
+ },
+ objects:[
+  {t:"bench72",r:0,c:0},
+  {t:"deck72",r:0,c:3},
+  {t:"statue42",r:0,c:9},
+  {t:"cat81",r:1,c:0},
+  {t:"bench72",r:1,c:2},
+  {t:"bench72",r:1,c:5},
+  {t:"cat81",r:1,c:9},
+  {t:"bench72",r:1,c:10},
+  {t:"lamp376",r:2,c:6},
+  {t:"fount77",r:3,c:5},
+  {t:"deck72",r:3,c:7},
+  {t:"fount77",r:4,c:9},
+  {t:"pic81",r:4,c:10},
+  {t:"pic81",r:5,c:2},
+  {t:"bench72",r:5,c:5},
+  {t:"deck72",r:5,c:6},
+  {t:"grill81",r:5,c:8},
+  {t:"grill81",r:6,c:8},
+  {t:"spkO13",r:6,c:10},
+  {t:"pic81",r:7,c:5},
+  {t:"dog72",r:8,c:1},
+  {t:"hammock",r:8,c:4,w:2},
+  {t:"dog72",r:8,c:8},
+  {t:"statue42",r:9,c:1},
+  {t:"hammock",r:9,c:2,w:2},
+  {t:"pig75",r:9,c:4},
+  {t:"spkO13",r:9,c:8},
+  {t:"pig75",r:10,c:11},
+  {t:"bench72",r:11,c:6},
+  {t:"lamp376",r:11,c:10},
+  {t:"deck72",r:11,c:11}
+ ],
+ people:[
+  {id:"alicem34",name:"Akosua",g:"f",hl:[[2,6],[9,4],[10,11],[11,10]],look:{bg:"#3a7a5a",hair:"#5a3020",shirt:"#d8a030",style:"wavy",skin:"#e0b088"},
+   de:"Sie war **neben** einer **Taube**. Sie war **neben** einer **Laterne**.",tr:"Bir **güvercinin yanındaydı**. Bir **fenerin yanındaydı**."},
+  {id:"benjaminm34",name:"Bodhi",g:"m",hl:[[0,11],[1,10],[1,11],[2,11],[3,10],[3,11],[4,7],[4,8],[4,9],[4,10],[4,11],[5,7],[5,8],[5,9],[5,10],[5,11],[6,7],[6,8],[6,9],[6,10],[6,11],[7,10],[7,11]],look:{bg:"#b85a3e",hair:"#6a3a1e",shirt:"#7a4a2a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war auf der **Terrasse** mit einem **anderen Mann** und einer **Frau**.",tr:"**Terasta** **başka bir erkek** ve **bir kadınla** birlikteydi."},
+  {id:"charlottem34",name:"Clio",g:"f",hl:[[4,10],[5,2],[7,5]],look:{bg:"#5aa8b0",hair:"#1e1a1e",shirt:"#24242a",style:"bob",skin:"#d8a880"},
+   de:"Sie war auf einer **Picknickdecke**.",tr:"Bir **piknik örtüsünün üzerindeydi**."},
+  {id:"danielm34",name:"Dusan",g:"m",hl:[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[9,1]],look:{bg:"#9a7a4a",hair:"#f0c850",shirt:"#2a3a6a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war in der **obersten Reihe**. Er war **neben** einer **Statue**.",tr:"**En üst satırdaydı**. Bir **heykelin yanındaydı**."},
+  {id:"eleonorem34",name:"Emi",g:"f",hl:[[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[3,1],[4,1],[5,1],[5,2]],look:{bg:"#6a4a8a",hair:"#c8542a",shirt:"#2a9a8a",style:"bun",skin:"#f0c8a4"},
+   de:"Sie war im **Picknickbereich**.",tr:"**Piknik alanındaydı**."},
+  {id:"friedrichm34",name:"Faruk",g:"m",hl:[[9,2],[9,3],[9,4],[9,5],[9,6],[10,2],[10,3],[10,4],[11,2],[11,3],[11,4]],look:{bg:"#3a5a9a",hair:"#1e1a1e",shirt:"#3a7a3a",style:"curly",beard:true,beardColor:"#1e1a1e",skin:"#6a4028"},
+   de:"Er war in **keiner Ecke** des **Raumes**. Er war im **Gewächshaus**.",tr:"**Odanın** hiçbir **köşesinde değildi**. **Seradaydı**."},
+  {id:"gracem34",name:"Gaëlle",g:"f",hl:[[6,0],[6,1],[7,0],[7,1],[8,0],[8,1],[8,2]],look:{bg:"#5a7ac8",hair:"#1e1a1e",shirt:"#7a3aa8",style:"curly",skin:"#8a5a3a"},
+   de:"Sie war auf der **Bühne**.",tr:"**Sahnedeydi**."},
+  {id:"hektorm34",name:"Hamish",g:"m",hl:[[6,10],[9,8]],look:{bg:"#4a6a5a",hair:"#c8c8cc",shirt:"#8a5a30",style:"short",mustache:"#b8b8bc",skin:"#f0c8a4"},
+   de:"Er war **neben** einem **Lautsprecher**.",tr:"Bir **hoparlörün yanındaydı**."},
+  {id:"inesm34",name:"Ilana",g:"f",hl:[[0,9],[9,1]],look:{bg:"#b04a7a",hair:"#f0c860",shirt:"#3a6ad0",style:"bob",skin:"#f0c8a4"},
+   de:"Sie war **neben** einer **Statue**.",tr:"Bir **heykelin yanındaydı**."},
+  {id:"jakobm34",name:"Jamal",g:"m",hl:[[0,0],[1,0],[1,9],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0]],look:{bg:"#b0703a",hair:"#2a1a14",shirt:"#5a3a8a",style:"curly",mustache:"#2a1a14",goatee:"#2a1a14",skin:"#f0c8a4"},
+   de:"Er war in der **linken Spalte**. Er war **neben** einer **Katze**.",tr:"**Sol sütundaydı**. Bir **kedinin yanındaydı**."},
+  {id:"katjam34",name:"Kiana",g:"f",hl:[[3,5],[4,9],[4,10],[5,2],[7,5]],look:{bg:"#9a9a4a",hair:"#2a1a14",shirt:"#b8282a",style:"wavy",skin:"#e0b088"},
+   de:"Sie war auf einer **Picknickdecke**. Sie war **neben** einem **Brunnen**.",tr:"Bir **piknik örtüsünün üzerindeydi**. Bir **çeşmenin yanındaydı**."},
+  {id:"lunam34",name:"Laila",vk:"V",g:"f",victim:true,hl:[],look:{bg:"#7a7470",hair:"#5a3a24",shirt:"#2a3a6a",style:"bun",glasses:"#2a2018",skin:"#f0c8a4"},
+   de:"**Das Opfer.** Sie war **allein mit** dem **Mörder**.",tr:"**Kurban.** **Katille yalnızdı**."}
+ ],
+ solution:{"katjam34": [4, 10], "alicem34": [11, 11], "danielm34": [0, 8], "jakobm34": [2, 0], "inesm34": [10, 1], "gracem34": [8, 2], "charlottem34": [7, 5], "friedrichm34": [9, 3], "eleonorem34": [1, 4], "hektorm34": [6, 9], "benjaminm34": [5, 7], "lunam34": [3, 6]},
+ hintOrder:["katjam34", "alicem34", "danielm34", "jakobm34", "inesm34", "gracem34", "charlottem34", "friedrichm34", "eleonorem34", "hektorm34", "benjaminm34", "lunam34"],
+ hintSteps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+ steps:{
+  de:["**K** liegt auf einer Picknickdecke neben einem Brunnen: nur Zeile 5, Spalte 11.", "**A** steht neben einer Taube und einer Laterne: Spalte 11 ist belegt, also Zeile 12, Spalte 12.", "**D** ist in der obersten Reihe neben einer Statue: Spalte 11 ist belegt, also Zeile 1, Spalte 9.", "**J** ist in der linken Spalte neben einer Katze: Zeile 1 ist belegt, also Zeile 3, Spalte 1.", "**I** steht neben einer Statue: Zeile 1 und Spalte 1 sind belegt, also Zeile 11, Spalte 2.", "**G** ist auf der Bühne: Spalten 1 und 2 sind belegt, also Zeile 9, Spalte 3.", "**C** liegt auf einer Picknickdecke: Spalte 3 ist belegt, also Zeile 8, Spalte 6.", "**F** ist im Gewächshaus, nicht in einer Ecke: Zeilen 11, 12 sowie Spalte 6 sind belegt, also Zeile 10, Spalte 4.", "**E** ist im Picknickbereich: frei sind nur Zeilen 2, 4, 6, 7 und Spalten 5, 7, 8, 10 – also Zeile 2, Spalte 5.", "**H** steht neben einem Lautsprecher: frei sind nur Zeilen 4, 6, 7 und Spalten 7, 8, 10 – also Zeile 7, Spalte 10.", "**B** ist auf der Terrasse: frei sind nur Zeilen 4, 6 und Spalten 7, 8 – also Zeile 6, Spalte 8.", "Für **L** bleibt Zeile 4, Spalte 7 – auf dem Brunnenplatz, allein mit **D**. Dusan ist der Mörder!"],
+  tr:["**K** bir çeşmenin yanında, piknik örtüsünde: sadece 5. satır 11. sütun.", "**A** bir güvercinin ve bir fenerin yanında: 11. sütun dolu, o halde 12. satır 12. sütun.", "**D** en üst satırda bir heykelin yanında: 11. sütun dolu, o halde 1. satır 9. sütun.", "**J** sol sütunda bir kedinin yanında: 1. satır dolu, o halde 3. satır 1. sütun.", "**I** bir heykelin yanında: 1. satır ve 1. sütun dolu, o halde 11. satır 2. sütun.", "**G** sahnede: 1. ve 2. sütun dolu, o halde 9. satır 3. sütun.", "**C** bir piknik örtüsünde: 3. sütun dolu, o halde 8. satır 6. sütun.", "**F** serada, köşede değil: 11. ve 12. satır ile 6. sütun dolu, o halde 10. satır 4. sütun.", "**E** piknik alanında: sadece 2., 4., 6., 7. satır ile 5., 7., 8., 10. sütun boş – o halde 2. satır 5. sütun.", "**H** bir hoparlörün yanında: sadece 4., 6., 7. satır ile 7., 8., 10. sütun boş – o halde 7. satır 10. sütun.", "**B** terasta: sadece 4. ve 6. satır ile 7. ve 8. sütun boş – o halde 6. satır 8. sütun.", "**L** için 4. satır 7. sütun kalır – çeşme meydanında, **D** ile yalnız. Katil Dusan!"]
+ },
+ murderer:"danielm34"
+},
+{
+ id:"en-m35",book:"en",chap:2,diff:2,no:35,size:12,page:"#eef2f4",glow:"#8ab0c8",
+ title:{de:"Der Einkauf, den niemand tätigte",tr:"Kimsenin Yapmadığı Alışveriş"},
+ info:[{stamp:"stool71",sq:["g"],title:{de:"Hocker",tr:"Tabure"}},{stamp:"echair",sq:["g"],title:{de:"Stuhl",tr:"Sandalye"}},{stamp:"rugW79",sq:["g","g"],title:{de:"Teppich",tr:"Halı"}},
+  {stamp:"appl99",sq:["r"],title:{de:"Äpfel",tr:"Elmalar"}},{stamp:"pear82",sq:["r"],title:{de:"Birnen",tr:"Armutlar"}},{stamp:"barrel",sq:["r"],title:{de:"Fass",tr:"Fıçı"}},{stamp:"deli85",sq:["r","r"],title:{de:"Feinkosttheke",tr:"Şarküteri tezgâhı"}},
+  {stamp:"veg115",sq:["r"],title:{de:"Gemüsestand",tr:"Sebze tezgâhı"}},{stamp:"plant",sq:["r"],title:{de:"Pflanze",tr:"Bitki"}},{stamp:"rec76",sq:["r"],title:{de:"Recyclingbehälter",tr:"Geri dönüşüm kutusu"}}],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk235" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10141a"/><stop offset="1" stop-color="#222c36"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk235)"/>`;
+  s+=`<style>@keyframes tg235{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}.tg235{transform-box:view-box;animation:tg235 4s ease-in-out infinite}</style>`;
+  {s+=`<g opacity=".36">`;s+=`<path d="M${W(-6)} ${W(-12.8)}H${W(18)}" stroke="#e6eef4" stroke-width="${W(.03)}"/>`;for(let i=0;i<6;i++){const x=+W(.3+i*2.1),y=+W(-12.8),l=+W(.45+(i%3)*.12),w=+W(.5),hh=+W(.32);
+   s+=`<g class="tg235" style="transform-origin:${x}px ${y}px;animation-delay:-${(i*.7).toFixed(1)}s"><path d="M${x} ${y}v${l.toFixed(1)}" stroke="#e6eef4" stroke-width="${W(.025)}"/><path d="M${x} ${(y+l).toFixed(1)}l${(w*.25).toFixed(1)} ${(hh*.3).toFixed(1)}v${(hh*1.2).toFixed(1)}h${(-w*.5).toFixed(1)}v${(-hh*1.2).toFixed(1)}z" fill="none" stroke="#e6eef4" stroke-width="${W(.035)}" stroke-linejoin="round"/><circle cx="${x}" cy="${(y+l+hh*.4).toFixed(1)}" r="${W(.035)}" fill="#e6eef4"/><path d="M${(x-w*.14).toFixed(1)} ${(y+l+hh*.9).toFixed(1)}h${(w*.28).toFixed(1)}M${(x-w*.1).toFixed(1)} ${(y+l+hh*1.15).toFixed(1)}h${(w*.2).toFixed(1)}" stroke="#e6eef4" stroke-width="${W(.025)}"/></g>`;}
+  s+=`</g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85"><g transform="translate(0 ${W(4.6)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0), rooms:["LLLLAAAAAAAF", "LLLAAAAAAAFF", "LLAAAAAAAAFF", "LLLBBOOOOFFF", "LLBBBBUOOOFF", "LLBBBBUUOOFF", "PLBBBBUUOOFF", "PLBBUUUUOOKK", "PLLLUUGGGOKK", "PLLLUUGGGOKK", "PPRRRRGGGGKK", "PPRRRRRGGGKK"],
+ roomNames:{
+  L:{de:"Lagerraum",tr:"Depo",floor:"cobRound",a:"#cac6c0",b:"#a19e99",lab:[9,2.0,1.8]},
+  A:{de:"Angebotsbereich",tr:"Kampanya alanı",floor:"opusSect",a:"#ecdcb4",b:"#817963",lab:[2,5.5,2.6]},
+  F:{de:"Feinkost",tr:"Şarküteri",floor:"mudBrickE",a:"#d2cec8",b:"#73716e",lab:[6,10.5,1.6]},
+  B:{de:"Blumenladen",tr:"Çiçekçi",floor:"walnutPq",a:"#f0aa70",b:"#845d3d",lab:[7,2.5,1.6]},
+  O:{de:"Obstabteilung",tr:"Meyve reyonu",lt:{de:"Obst-\nabteilung",tr:"Meyve\nreyonu"},floor:"frontLawn",a:"#9cd8b8",b:"#466152",lab:[9,9.0,1.2]},
+  U:{de:"Büro",tr:"Ofis",floor:"pennyTile",a:"#e6d4a8",b:"#7e745c",lab:[9,4.5,1.6]},
+  P:{de:"Personalraum",tr:"Personel odası",floor:"drivePav",a:"#f0e0b8",b:"#847b65",lab:[11,0.5,1.8]},
+  K:{de:"Kassenbereich",tr:"Kasa alanı",floor:"ladderPq",a:"#eca868",b:"#815c39",lab:[11,10.5,1.8]},
+  G:{de:"Bäckerei",tr:"Fırın",floor:"vaultPlate",a:"#d8d4ce",b:"#767471",lab:[11,8.0,1.8]},
+  R:{de:"Laderampe",tr:"Yükleme rampası",floor:"galleryOak",a:"#f0b070",b:"#84603d",lab:[11,4.0,2.0]}
+ },
+ objects:[
+  {t:"barrel",r:0,c:4},
+  {t:"veg115",r:0,c:8},
+  {t:"stool71",r:1,c:5},
+  {t:"pear82",r:1,c:8},
+  {t:"veg115",r:2,c:2},
+  {t:"echair",r:2,c:3},
+  {t:"rugV88",r:3,c:3,h:2},
+  {t:"appl99",r:3,c:6},
+  {t:"appl99",r:3,c:7},
+  {t:"pear82",r:3,c:8},
+  {t:"barrel",r:4,c:0},
+  {t:"echair",r:4,c:1},
+  {t:"plant",r:4,c:5},
+  {t:"veg115",r:4,c:8},
+  {t:"deli85",r:4,c:10,w:2},
+  {t:"stool71",r:5,c:6},
+  {t:"echair",r:5,c:7},
+  {t:"deli85",r:5,c:10,w:2},
+  {t:"rug70",r:7,c:5},
+  {t:"stool71",r:7,c:10},
+  {t:"stool71",r:8,c:8},
+  {t:"rugW79",r:9,c:7,w:2},
+  {t:"barrel",r:10,c:2},
+  {t:"barrel",r:10,c:5},
+  {t:"rec76",r:10,c:11},
+  {t:"rec76",r:11,c:0},
+  {t:"plant",r:11,c:10}
+ ],
+ people:[
+  {id:"alicem35",name:"Aiko",g:"f",hl:[[4,6],[5,6],[5,7],[6,6],[6,7],[7,4],[7,5],[7,6],[7,7],[8,4],[8,5],[9,4],[9,5]],look:{bg:"#3a7a5a",hair:"#5a3020",shirt:"#d8a030",style:"wavy",skin:"#e0b088"},
+   de:"Sie war **nicht** auf einem **Hocker**. Sie war im **Büro**.",tr:"Bir **taburede değildi**. **Ofisteydi**."},
+  {id:"benjaminm35",name:"Bertrand",g:"m",hl:[[6,0],[7,0],[8,0],[9,0],[10,0],[10,1],[11,0],[11,1]],look:{bg:"#b85a3e",hair:"#6a3a1e",shirt:"#7a4a2a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war im **Personalraum**.",tr:"**Personel odasındaydı**."},
+  {id:"charlottem35",name:"Cansu",g:"f",hl:[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[4,0],[10,2],[10,5]],look:{bg:"#5aa8b0",hair:"#1e1a1e",shirt:"#24242a",style:"bob",skin:"#d8a880"},
+   de:"Sie war in der **oberen Reihe**. Sie war **neben** einem **Fass**.",tr:"**Üst satırdaydı**. Bir **fıçının yanındaydı**."},
+  {id:"danielm35",name:"Davron",g:"m",hl:[[7,10],[7,11],[8,10],[8,11],[9,10],[9,11],[10,10],[10,11],[11,10],[11,11]],look:{bg:"#9a7a4a",hair:"#f0c850",shirt:"#2a3a6a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war im **Kassenbereich**. Er war auf einem **Hocker**.",tr:"**Kasa alanındaydı**. Bir **taburedeydi**."},
+  {id:"eleonorem35",name:"Ezinne",g:"f",hl:[[3,6],[3,7]],look:{bg:"#6a4a8a",hair:"#c8542a",shirt:"#2a9a8a",style:"bun",skin:"#f0c8a4"},
+   de:"Sie war **neben** **Äpfeln**.",tr:"**Elmaların yanındaydı**."},
+  {id:"friedrichm35",name:"Fadi",g:"m",hl:[[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]],look:{bg:"#3a5a9a",hair:"#1e1a1e",shirt:"#3a7a3a",style:"curly",beard:true,beardColor:"#1e1a1e",skin:"#6a4028"},
+   de:"Er war im **Angebotsbereich**.",tr:"**Kampanya alanındaydı**."},
+  {id:"gracem35",name:"Gyöngyi",g:"f",hl:[[3,3],[3,4],[4,2],[4,3],[4,4],[4,5],[5,2],[5,3],[5,4],[5,5],[6,2],[6,3],[6,4],[6,5],[7,2],[7,3]],look:{bg:"#5a7ac8",hair:"#1e1a1e",shirt:"#7a3aa8",style:"curly",skin:"#8a5a3a"},
+   de:"Sie war in einer **Ecke** ihres **Bereichs**. Sie war im **Blumenladen**.",tr:"**Bölgesinin** bir **köşesindeydi**. **Çiçekçideydi**."},
+  {id:"hektorm35",name:"Heron",g:"m",hl:[[0,8],[2,2],[4,8]],look:{bg:"#4a6a5a",hair:"#c8c8cc",shirt:"#8a5a30",style:"short",mustache:"#b8b8bc",skin:"#f0c8a4"},
+   de:"Er war **neben** einem **Gemüsestand**.",tr:"Bir **sebze tezgâhının yanındaydı**."},
+  {id:"inesm35",name:"Isabela",g:"f",hl:[[0,11],[1,11],[2,11],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[11,11]],look:{bg:"#b04a7a",hair:"#f0c860",shirt:"#3a6ad0",style:"bob",skin:"#f0c8a4"},
+   de:"Sie war in der **rechten Spalte**. Sie war in einer **Ecke** ihres **Bereichs**.",tr:"**Sağ sütundaydı**. **Bölgesinin** bir **köşesindeydi**."},
+  {id:"jakobm35",name:"Jorge",g:"m",hl:[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0]],look:{bg:"#b0703a",hair:"#2a1a14",shirt:"#5a3a8a",style:"curly",mustache:"#2a1a14",goatee:"#2a1a14",skin:"#f0c8a4"},
+   de:"Er war **nicht** im **Personalraum**. Er war in der **linken Spalte**.",tr:"**Personel odasında değildi**. **Sol sütundaydı**."},
+  {id:"katjam35",name:"Kanoa",g:"f",hl:[[3,3],[4,3],[7,5],[9,7],[9,8]],look:{bg:"#9a9a4a",hair:"#2a1a14",shirt:"#b8282a",style:"wavy",skin:"#e0b088"},
+   de:"Sie war auf einem **Teppich**. Sie war **nicht** in einer **Ecke** ihres **Bereichs**.",tr:"Bir **halının üzerindeydi**. **Bölgesinin** bir **köşesinde değildi**."},
+  {id:"marcom35",name:"Matías",vk:"V",g:"m",victim:true,hl:[],look:{bg:"#7a7470",hair:"#1e1a1e",shirt:"#f0e8d4",style:"curly",skin:"#8a5a3a"},
+   de:"**Das Opfer.** Er war **allein mit** dem **Mörder**.",tr:"**Kurban.** **Katille yalnızdı**."}
+ ],
+ solution:{"charlottem35": [0, 5], "danielm35": [7, 10], "eleonorem35": [4, 7], "katjam35": [9, 8], "hektorm35": [2, 3], "gracem35": [3, 4], "alicem35": [6, 6], "friedrichm35": [1, 9], "jakobm35": [5, 0], "inesm35": [11, 11], "benjaminm35": [10, 1], "marcom35": [8, 2]},
+ hintOrder:["charlottem35", "danielm35", "eleonorem35", "katjam35", "hektorm35", "gracem35", "alicem35", "friedrichm35", "jakobm35", "inesm35", "benjaminm35", "marcom35"],
+ hintSteps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+ steps:{
+  de:["**C** ist in der oberen Reihe neben einem Fass: nur Zeile 1, Spalte 6.", "**D** sitzt im Kassenbereich auf einem Hocker: nur Zeile 8, Spalte 11.", "**E** steht neben Äpfeln: Spalte 6 ist belegt, also Zeile 5, Spalte 8.", "**K** steht auf einem Teppich, nicht in einer Ecke: Zeilen 5 und 8 sowie Spalte 8 sind belegt, also Zeile 10, Spalte 9.", "**H** steht neben einem Gemüsestand: Zeilen 1 und 5 sowie Spalte 9 sind belegt, also Zeile 3, Spalte 4.", "**G** ist in einer Ecke des Blumenladens: Zeilen 5 und 8 sowie Spalten 4 und 6 sind belegt, also Zeile 4, Spalte 5.", "**A** ist im Büro, nicht auf einem Hocker: frei sind nur Zeilen 2, 6, 7, 9, 11, 12 und Spalten 1, 2, 3, 7, 10, 12 – also Zeile 7, Spalte 7.", "**F** ist im Angebotsbereich: frei sind nur Zeilen 2, 6, 9, 11, 12 und Spalten 1, 2, 3, 10, 12 – also Zeile 2, Spalte 10.", "**J** ist in der linken Spalte, nicht im Personalraum: Zeile 2 ist belegt, also Zeile 6, Spalte 1.", "**I** ist in einer Ecke der rechten Spalte: Zeilen 1, 7 und 8 sind belegt, also Zeile 12, Spalte 12.", "**B** ist im Personalraum: frei sind nur Zeilen 9, 11 und Spalten 2, 3 – also Zeile 11, Spalte 2.", "Für **M** bleibt Zeile 9, Spalte 3 – im Lagerraum, allein mit **J**. Jorge ist der Mörder!"],
+  tr:["**C** üst satırda bir fıçının yanında: sadece 1. satır 6. sütun.", "**D** kasa alanında bir taburede: sadece 8. satır 11. sütun.", "**E** elmaların yanında: 6. sütun dolu, o halde 5. satır 8. sütun.", "**K** bir halıda, köşede değil: 5. ve 8. satır ile 8. sütun dolu, o halde 10. satır 9. sütun.", "**H** bir sebze tezgâhının yanında: 1. ve 5. satır ile 9. sütun dolu, o halde 3. satır 4. sütun.", "**G** çiçekçide bir köşede: 5. ve 8. satır ile 4. ve 6. sütun dolu, o halde 4. satır 5. sütun.", "**A** ofiste, taburede değil: sadece 2., 6., 7., 9., 11., 12. satır ile 1., 2., 3., 7., 10., 12. sütun boş – o halde 7. satır 7. sütun.", "**F** kampanya alanında: sadece 2., 6., 9., 11., 12. satır ile 1., 2., 3., 10., 12. sütun boş – o halde 2. satır 10. sütun.", "**J** sol sütunda, personel odasında değil: 2. satır dolu, o halde 6. satır 1. sütun.", "**I** sağ sütunda bir köşede: 1., 7. ve 8. satır dolu, o halde 12. satır 12. sütun.", "**B** personel odasında: sadece 9. ve 11. satır ile 2. ve 3. sütun boş – o halde 11. satır 2. sütun.", "**M** için 9. satır 3. sütun kalır – depoda, **J** ile yalnız. Katil Jorge!"]
+ },
+ murderer:"jakobm35"
+},
+{
+ id:"en-m36",book:"en",chap:2,diff:2,no:36,size:12,page:"#eef0f6",glow:"#a0a8c8",
+ title:{de:"Die Schicht, die niemand abschloss",tr:"Kimsenin Kapatmadığı Vardiya"},
+ info:[{stamp:"bsofa93",sq:["g","g"],title:{de:"Bürosofa",tr:"Ofis kanepesi"}},{stamp:"oc74",sq:["g"],title:{de:"Bürostuhl",tr:"Ofis koltuğu"}},{stamp:"stool71",sq:["g"],title:{de:"Hocker",tr:"Tabure"}},{stamp:"arm70",sq:["g"],title:{de:"Sessel",tr:"Koltuk"}},{stamp:"rug70",sq:["g"],title:{de:"Teppich",tr:"Halı"}},
+  {stamp:"cab74",sq:["r"],title:{de:"Aktenschrank",tr:"Dosya dolabı"}},{stamp:"copier87",sq:["r"],title:{de:"Kopierer",tr:"Fotokopi makinesi"}},{stamp:"plant",sq:["r"],title:{de:"Pflanze",tr:"Bitki"}},{stamp:"pin78",sq:["r","r"],title:{de:"Pinnwand mit Notizen",tr:"Notlu pano"}},
+  {stamp:"rec76",sq:["r"],title:{de:"Recyclingbehälter",tr:"Geri dönüşüm kutusu"}},{stamp:"shelf",sq:["r"],title:{de:"Regal",tr:"Raf"}},{stamp:"cool70",sq:["r"],title:{de:"Wasserspender",tr:"Su sebili"}}],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk236" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141620"/><stop offset="1" stop-color="#2c2a3a"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk236)"/>`;
+  s+=`<style>@keyframes tc236{0%,100%{transform:translateY(0)}50%{transform:translateY(${W(.14)}px)}}.tc236{animation:tc236 3.6s ease-in-out infinite}@keyframes hd236{to{transform:rotate(360deg)}}.hd236{transform-box:fill-box;transform-origin:0 100%;animation:hd236 12s linear infinite}</style>`;
+  {s+=`<g opacity=".36">`;const cx=+W(10.5),cy=+W(-11.6),R=+W(.7);
+   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#e8ecf4" stroke-width="${W(.05)}"/>`;for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<path d="M${(cx+Math.cos(a)*R*.82).toFixed(1)} ${(cy+Math.sin(a)*R*.82).toFixed(1)}L${(cx+Math.cos(a)*R*.95).toFixed(1)} ${(cy+Math.sin(a)*R*.95).toFixed(1)}" stroke="#e8ecf4" stroke-width="${W(.03)}"/>`;}
+   s+=`<path class="hd236" d="M${cx} ${cy}V${(cy-R*.75).toFixed(1)}" stroke="#e8ecf4" stroke-width="${W(.035)}" stroke-linecap="round"/><path d="M${cx} ${cy}h${(R*.45).toFixed(1)}" stroke="#e8ecf4" stroke-width="${W(.05)}" stroke-linecap="round"/>`;
+   s+=`<rect x="${W(-1)}" y="${W(-12.6)}" width="${W(8.5)}" height="${W(.9)}" rx="${W(.08)}" fill="none" stroke="#e8ecf4" stroke-width="${W(.04)}"/>`;
+   for(let i=0;i<7;i++){const x=+W(-.6+i*1.2),y=+W(-12.9);s+=`<g class="tc236" style="animation-delay:-${(i*.5).toFixed(1)}s"><rect x="${x}" y="${y}" width="${W(.5)}" height="${W(.8)}" fill="none" stroke="#e8ecf4" stroke-width="${W(.03)}"/><path d="M${(x+ +W(.08)).toFixed(1)} ${(y+ +W(.2)).toFixed(1)}h${W(.34)}M${(x+ +W(.08)).toFixed(1)} ${(y+ +W(.34)).toFixed(1)}h${W(.25)}" stroke="#e8ecf4" stroke-width="${W(.025)}"/></g>`;}
+  s+=`</g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85"><g transform="translate(0 ${W(4.6)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0), rooms:["FFFLLLLAAAAA", "FFFLLLLAAAAA", "FFFLLLLSAAAA", "FFFGGSSSAAAA", "FGGGGSSSSSSS", "FGGGWSSSSSSB", "PGGGWWWWWWBB", "PVVVWWWWWBBB", "PVVVVWWWBBBB", "PVVVVRRRRBBB", "PPPPVRRRRBBB", "PPPPPRRRRBBB"],
+ roomNames:{
+  F:{de:"Flur",tr:"Koridor",floor:"pastureF",a:"#9cd8b8",b:"#466152",lab:[3,2.0,1.2]},
+  L:{de:"Lagerraum",tr:"Depo",floor:"romBrick",a:"#cac6c0",b:"#6f6c69",lab:[2,5.0,1.8]},
+  A:{de:"Archiv",tr:"Arşiv",floor:"wcHex",a:"#e6d4a8",b:"#7e745c",lab:[3,10.0,1.4]},
+  S:{de:"Schulungsraum",tr:"Eğitim odası",floor:"stepGrass",a:"#a4dcc0",b:"#79a28e",lab:[5,8.0,2.4]},
+  G:{de:"Großraumbüro",tr:"Açık ofis",floor:"fanCobble",a:"#ecdcb4",b:"#bcb090",lab:[6,2.5,2.4]},
+  W:{de:"Wartezimmer",tr:"Bekleme odası",floor:"woodMosaic",a:"#f0aa70",b:"#845d3d",lab:[8,6.5,2.2]},
+  B:{de:"Besprechungsraum",tr:"Toplantı odası",floor:"templeSlab",a:"#d2cec8",b:"#73716e",lab:[11,10.5,2.8]},
+  V:{de:"Privatbüro",tr:"Özel ofis",floor:"mowStripe",a:"#94d4b0",b:"#6d9c82",lab:[9,2.5,1.8]},
+  P:{de:"Pausenraum",tr:"Dinlenme odası",floor:"pinwheel",a:"#eca868",b:"#815c39",lab:[11,2.5,2.0]},
+  R:{de:"Rezeption",tr:"Resepsiyon",floor:"diamondPl",a:"#f4d878",b:"#867642",lab:[11,7.0,1.8]}
+ },
+ objects:[
+  {t:"cool70",r:0,c:0},
+  {t:"cool70",r:0,c:1},
+  {t:"shelf",r:0,c:4},
+  {t:"rec76",r:1,c:0},
+  {t:"plant",r:1,c:4},
+  {t:"copier87",r:2,c:10},
+  {t:"stool71",r:3,c:5},
+  {t:"cab74",r:3,c:8},
+  {t:"arm70",r:3,c:11},
+  {t:"rec76",r:4,c:2},
+  {t:"stool71",r:4,c:5},
+  {t:"shelfW87",r:5,c:6,w:2},
+  {t:"oc74",r:6,c:1},
+  {t:"copier87",r:6,c:3},
+  {t:"plant",r:6,c:8},
+  {t:"pin78",r:6,c:10,w:2},
+  {t:"bsofa93",r:7,c:7,w:2},
+  {t:"rug70",r:8,c:10},
+  {t:"cool70",r:9,c:0},
+  {t:"rugW79",r:9,c:3,w:2},
+  {t:"oc74",r:9,c:10},
+  {t:"cab74",r:10,c:4},
+  {t:"bsofa93",r:10,c:5,w:2},
+  {t:"arm70",r:10,c:7},
+  {t:"bsofa93",r:11,c:0,w:2}
+ ],
+ people:[
+  {id:"alicem36",name:"Alejandra",g:"f",hl:[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[1,3],[1,4],[1,5],[1,6],[2,3],[2,4],[2,5],[2,6]],look:{bg:"#3a7a5a",hair:"#5a3020",shirt:"#d8a030",style:"wavy",skin:"#e0b088"},
+   de:"Sie war im **Lagerraum**. Sie war in der **oberen Reihe**.",tr:"**Depodaydı**. **Üst satırdaydı**."},
+  {id:"benjaminm36",name:"Bogdan",g:"m",hl:[[3,11],[10,7]],look:{bg:"#b85a3e",hair:"#6a3a1e",shirt:"#7a4a2a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war **nicht** in einer **Ecke** seines **Bereichs**. Er war auf einem **Sessel**.",tr:"**Bölgesinin** bir **köşesinde değildi**. Bir **koltuktaydı**."},
+  {id:"charlottem36",name:"Chaya",g:"f",hl:[[7,1],[7,2],[7,3],[8,1],[8,2],[8,3],[8,4],[8,10],[9,1],[9,2],[9,3],[9,4],[10,4]],look:{bg:"#5aa8b0",hair:"#1e1a1e",shirt:"#24242a",style:"bob",skin:"#d8a880"},
+   de:"Sie war im **Privatbüro**. Sie war auf einem **Teppich**.",tr:"**Özel ofisteydi**. Bir **halının üzerindeydi**."},
+  {id:"danielm36",name:"Diallo",g:"m",hl:[[0,4],[5,6],[5,7]],look:{bg:"#9a7a4a",hair:"#f0c850",shirt:"#2a3a6a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war **neben** einem **Regal**. Er war **nicht** in einer **Ecke** seines **Bereichs**.",tr:"Bir **rafın yanındaydı**. **Bölgesinin** bir **köşesinde değildi**."},
+  {id:"eleonorem36",name:"Eszter",g:"f",hl:[[5,11],[6,10],[6,11],[7,9],[7,10],[7,11],[8,8],[8,9],[8,10],[8,11],[9,9],[9,10],[9,11],[10,9],[10,10],[10,11],[11,9],[11,10],[11,11]],look:{bg:"#6a4a8a",hair:"#c8542a",shirt:"#2a9a8a",style:"bun",skin:"#f0c8a4"},
+   de:"Sie war im **Besprechungsraum**.",tr:"**Toplantı odasındaydı**."},
+  {id:"friedrichm36",name:"Fausto",g:"m",hl:[[5,4],[6,4],[6,5],[6,6],[6,7],[6,8],[6,9],[7,4],[7,5],[7,6],[7,7],[7,8],[8,5],[8,6],[8,7],[10,5],[10,6],[11,0],[11,1]],look:{bg:"#3a5a9a",hair:"#1e1a1e",shirt:"#3a7a3a",style:"curly",beard:true,beardColor:"#1e1a1e",skin:"#6a4028"},
+   de:"Er war auf einem **Bürosofa**. Er war im **Wartezimmer**.",tr:"Bir **ofis kanepesindeydi**. **Bekleme odasındaydı**."},
+  {id:"gracem36",name:"Ghada",g:"f",hl:[[6,10],[6,11]],look:{bg:"#5a7ac8",hair:"#1e1a1e",shirt:"#7a3aa8",style:"curly",skin:"#8a5a3a"},
+   de:"Sie war **neben** einer **Pinnwand mit Notizen**.",tr:"**Notlu bir panonun yanındaydı**."},
+  {id:"hektorm36",name:"Habib",g:"m",hl:[[2,7],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[4,11],[5,5],[5,6],[5,7],[5,8],[5,9],[5,10]],look:{bg:"#4a6a5a",hair:"#c8c8cc",shirt:"#8a5a30",style:"short",mustache:"#b8b8bc",skin:"#f0c8a4"},
+   de:"Er war in einer **Ecke** seines **Bereichs**. Er war im **Schulungsraum**.",tr:"**Bölgesinin** bir **köşesindeydi**. **Eğitim odasındaydı**."},
+  {id:"inesm36",name:"Idun",g:"f",hl:[[5,11],[6,10],[6,11],[7,9],[7,10],[7,11],[8,8],[8,9],[8,10],[8,11],[9,9],[9,10],[9,11],[10,9],[10,10],[10,11],[11,9],[11,10],[11,11]],look:{bg:"#b04a7a",hair:"#f0c860",shirt:"#3a6ad0",style:"bob",skin:"#f0c8a4"},
+   de:"Sie war in einer **Ecke** ihres **Bereichs**. Sie war im **Besprechungsraum**.",tr:"**Bölgesinin** bir **köşesindeydi**. **Toplantı odasındaydı**."},
+  {id:"jakobm36",name:"Janek",g:"m",hl:[[3,3],[3,4],[4,1],[4,2],[4,3],[4,4],[5,1],[5,2],[5,3],[6,1],[6,2],[6,3]],look:{bg:"#b0703a",hair:"#2a1a14",shirt:"#5a3a8a",style:"curly",mustache:"#2a1a14",goatee:"#2a1a14",skin:"#f0c8a4"},
+   de:"Er war im **Großraumbüro**.",tr:"**Açık ofisteydi**."},
+  {id:"katjam36",name:"Kaia",g:"f",hl:[[0,0],[0,1],[9,0]],look:{bg:"#9a9a4a",hair:"#2a1a14",shirt:"#b8282a",style:"wavy",skin:"#e0b088"},
+   de:"Sie war **neben** einem **Wasserspender**.",tr:"Bir **su sebilinin yanındaydı**."},
+  {id:"lunam36",name:"Lan",vk:"V",g:"f",victim:true,hl:[],look:{bg:"#7a7470",hair:"#5a3a24",shirt:"#2a3a6a",style:"bun",glasses:"#2a2018",skin:"#f0c8a4"},
+   de:"**Das Opfer.** Sie war **allein mit** dem **Mörder**.",tr:"**Kurban.** **Katille yalnızdı**."}
+ ],
+ solution:{"benjaminm36": [10, 7], "friedrichm36": [7, 8], "gracem36": [5, 11], "inesm36": [11, 9], "hektorm36": [3, 5], "danielm36": [4, 6], "alicem36": [0, 3], "charlottem36": [9, 4], "eleonorem36": [8, 10], "katjam36": [1, 1], "jakobm36": [6, 2], "lunam36": [2, 0]},
+ hintOrder:["benjaminm36", "friedrichm36", "gracem36", "inesm36", "hektorm36", "danielm36", "alicem36", "charlottem36", "eleonorem36", "katjam36", "jakobm36", "lunam36"],
+ hintSteps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+ steps:{
+  de:["**B** sitzt auf einem Sessel, nicht in einer Ecke: nur Zeile 11, Spalte 8.", "**F** sitzt im Wartezimmer auf einem Bürosofa: Spalte 8 ist belegt, also Zeile 8, Spalte 9.", "**G** steht neben der Pinnwand: Zeile 8 ist belegt, also Zeile 6, Spalte 12.", "**I** ist in einer Ecke des Besprechungsraums: Zeilen 6 und 8 sowie Spalten 9 und 12 sind belegt, also Zeile 12, Spalte 10.", "**H** ist in einer Ecke des Schulungsraums: Zeile 6 sowie Spalten 8 und 12 sind belegt, also Zeile 4, Spalte 6.", "**D** steht neben einem Regal, nicht in einer Ecke: Zeile 6 sowie Spalten 6 und 8 sind belegt, also Zeile 5, Spalte 7.", "**A** ist im Lagerraum in der oberen Reihe: Spalten 6 und 7 sind belegt, also Zeile 1, Spalte 4.", "**C** steht im Privatbüro auf einem Teppich: Spalte 4 ist belegt, also Zeile 10, Spalte 5.", "**E** ist im Besprechungsraum: frei sind nur Zeilen 2, 3, 7, 9 und Spalten 1, 2, 3, 11 – also Zeile 9, Spalte 11.", "**K** steht neben einem Wasserspender: Zeilen 1, 9 und 11 sind belegt, also Zeile 2, Spalte 2.", "**J** ist im Großraumbüro: frei sind nur Zeilen 3, 7 und Spalten 1, 3 – also Zeile 7, Spalte 3.", "Für **L** bleibt Zeile 3, Spalte 1 – im Flur, allein mit **K**. Kaia ist die Mörderin!"],
+  tr:["**B** köşede olmayan bir koltukta: sadece 11. satır 8. sütun.", "**F** bekleme odasında bir ofis kanepesinde: 8. sütun dolu, o halde 8. satır 9. sütun.", "**G** panonun yanında: 8. satır dolu, o halde 6. satır 12. sütun.", "**I** toplantı odasının bir köşesinde: 6. ve 8. satır ile 9. ve 12. sütun dolu, o halde 12. satır 10. sütun.", "**H** eğitim odasının bir köşesinde: 6. satır ile 8. ve 12. sütun dolu, o halde 4. satır 6. sütun.", "**D** bir rafın yanında, köşede değil: 6. satır ile 6. ve 8. sütun dolu, o halde 5. satır 7. sütun.", "**A** depoda üst satırda: 6. ve 7. sütun dolu, o halde 1. satır 4. sütun.", "**C** özel ofiste bir halıda: 4. sütun dolu, o halde 10. satır 5. sütun.", "**E** toplantı odasında: sadece 2., 3., 7., 9. satır ile 1., 2., 3., 11. sütun boş – o halde 9. satır 11. sütun.", "**K** bir su sebilinin yanında: 1., 9. ve 11. satır dolu, o halde 2. satır 2. sütun.", "**J** açık ofiste: sadece 3. ve 7. satır ile 1. ve 3. sütun boş – o halde 7. satır 3. sütun.", "**L** için 3. satır 1. sütun kalır – koridorda, **K** ile yalnız. Katil Kaia!"]
+ },
+ murderer:"katjam36"
+},
+{
+ id:"en-m37",book:"en",chap:2,diff:2,no:37,size:12,page:"#eef2f8",glow:"#a8c0e0",
+ title:{de:"Die zu saubere Szene",tr:"Fazla Temiz Olay Yeri"},
+ info:[{stamp:"bedV",sq:["g"],title:{de:"Bett",tr:"Yatak"}},{stamp:"arm70",sq:["g"],title:{de:"Sessel",tr:"Koltuk"}},{stamp:"sofaV88",sq:["g"],title:{de:"Sofa",tr:"Kanepe"}},{stamp:"echair",sq:["g"],title:{de:"Stuhl",tr:"Sandalye"}},{stamp:"rug70",sq:["g"],title:{de:"Teppich",tr:"Halı"}},
+  {stamp:"fount77",sq:["r"],title:{de:"Brunnen",tr:"Çeşme"}},{stamp:"fbush",sq:["r"],title:{de:"Busch",tr:"Çalı"}},{stamp:"crate",sq:["r"],title:{de:"Kiste",tr:"Sandık"}},{stamp:"trash84",sq:["r"],title:{de:"Mülltonne",tr:"Çöp kutusu"}},
+  {stamp:"plant",sq:["r"],title:{de:"Pflanze",tr:"Bitki"}},{stamp:"shelf",sq:["r"],title:{de:"Regal",tr:"Raf"}},{stamp:"tbl88",sq:["r"],title:{de:"Tisch",tr:"Masa"}}],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk237" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12182a"/><stop offset="1" stop-color="#2a3450"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk237)"/>`;
+  s+=`<style>@keyframes bb237{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(${W(-1.6)}px);opacity:0}}.bb237{animation:bb237 5s ease-in infinite}@keyframes sw237{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}.sw237{transform-box:fill-box;transform-origin:50% 0;animation:sw237 4.5s ease-in-out infinite}</style>`;
+  {s+=`<g opacity=".36">`;
+   const mx=+W(9.6),my=+W(-12.9);s+=`<g class="sw237"><path d="M${mx} ${my}v${W(.9)}" stroke="#e8eef8" stroke-width="${W(.04)}"/><rect x="${(mx- +W(.18)).toFixed(1)}" y="${(my+ +W(.9)).toFixed(1)}" width="${W(.36)}" height="${W(.25)}" rx="${W(.05)}" fill="none" stroke="#e8eef8" stroke-width="${W(.04)}"/><path d="M${mx} ${(my+ +W(1.15)).toFixed(1)}v${W(.9)}M${(mx- +W(.35)).toFixed(1)} ${(my+ +W(2.05)).toFixed(1)}h${W(.7)}l${W(-.1)} ${W(.35)}h${W(-.5)}z" fill="none" stroke="#e8eef8" stroke-width="${W(.04)}" stroke-linejoin="round"/></g>`;
+   for(let i=0;i<9;i++){const x=+W(-.5+i*1.05+(i%2)*.3),y=+W(-10.4-(i%3)*.4),r=+W(.12+(i%3)*.06);s+=`<circle class="bb237" style="animation-delay:-${(i*.6).toFixed(1)}s" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e8eef8" stroke-width="${W(.03)}"/>`;}
+  s+=`</g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85"><g transform="translate(0 ${W(4.6)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0), rooms:["BBBBBGUUUUUU", "BBBBBGGUUUUU", "BBBBBGGGUUUU", "BBBLLGGGGUUU", "KBBLLGGGGGAA", "KKBLLLGGGGAA", "KKKLLLVVVVAA", "KKKLLLVVVVAA", "KKKNLLIVVVAA", "KKNNNIIIVVAA", "NNNNNIIIITTT", "NNNNNIIIITTT"],
+ roomNames:{
+  B:{de:"Bibliothek",tr:"Kütüphane",floor:"wideBoard",a:"#f0aa70",b:"#c08859",lab:[3,1.5,1.8]},
+  G:{de:"Galerie",tr:"Galeri",floor:"scaleTile",a:"#c86464",b:"#a05050",lab:[5,8.0,1.4]},
+  U:{de:"Untergeschoss",tr:"Alt kat",floor:"cragStone",a:"#d2cec8",b:"#73716e",lab:[3,10.5,2.6]},
+  L:{de:"Lounge",tr:"Lounge",floor:"stoneHerr",a:"#ecdcb4",b:"#817963",lab:[8,5.0,1.4]},
+  K:{de:"Keller",tr:"Kiler",floor:"storeWide",a:"#cac6c0",b:"#6f6c69",lab:[9,1.0,1.4]},
+  V:{de:"Vestibül",tr:"Giriş",floor:"pierPlank",a:"#eca868",b:"#815c39",lab:[9,9.0,1.4]},
+  A:{de:"Archiv",tr:"Arşiv",floor:"lawnRich",a:"#9cd8b8",b:"#739f88",lab:[9,11.0,1.4]},
+  N:{de:"Garten",tr:"Bahçe",floor:"shortGrass",a:"#94d4b0",b:"#425f4f",lab:[11,2.5,1.4]},
+  I:{de:"Innenhof",tr:"İç avlu",floor:"basaltHex",a:"#d6d2cc",b:"#aba8a3",lab:[11,7.0,1.6]},
+  T:{de:"Terrasse",tr:"Teras",floor:"terrazzo",a:"#f4d878",b:"#c3ac60",lab:[11,10.5,1.6]}
+ },
+ objects:[
+  {t:"bedV",r:0,c:8,h:2},
+  {t:"sofaV88",r:1,c:1,h:2},
+  {t:"shelf",r:1,c:2},
+  {t:"arm70",r:2,c:2},
+  {t:"tbl88",r:2,c:5},
+  {t:"echair",r:2,c:10},
+  {t:"shelfW87",r:3,c:0,w:2},
+  {t:"rug70",r:3,c:3},
+  {t:"bedV",r:4,c:0,h:2},
+  {t:"table",r:4,c:10,w:2,col:"#b8743a"},
+  {t:"crate",r:5,c:6},
+  {t:"rugW79",r:5,c:7,w:2},
+  {t:"echair",r:5,c:10},
+  {t:"crate",r:6,c:1},
+  {t:"arm70",r:6,c:6},
+  {t:"sofaV88",r:7,c:4,h:2},
+  {t:"crate",r:7,c:5},
+  {t:"rug70",r:7,c:6},
+  {t:"plant",r:8,c:8},
+  {t:"plant",r:9,c:3},
+  {t:"trash84",r:10,c:1},
+  {t:"fount77",r:10,c:5},
+  {t:"fbush",r:10,c:7},
+  {t:"fount77",r:10,c:10},
+  {t:"trash84",r:11,c:0},
+  {t:"fount77",r:11,c:4},
+  {t:"fbush",r:11,c:7}
+ ],
+ people:[
+  {id:"alicem37",name:"Ayasha",g:"f",hl:[[3,3],[3,4],[4,3],[4,4],[5,3],[5,4],[5,5],[6,3],[6,4],[6,5],[7,3],[7,4],[7,5],[8,4],[8,5]],look:{bg:"#3a7a5a",hair:"#5a3020",shirt:"#d8a030",style:"wavy",skin:"#e0b088"},
+   de:"Sie war in der **Lounge** mit einer anderen **Frau**.",tr:"**Lounge'da** başka bir **kadınla** birlikteydi."},
+  {id:"benjaminm37",name:"Birger",g:"m",hl:[[10,1],[11,0]],look:{bg:"#b85a3e",hair:"#6a3a1e",shirt:"#7a4a2a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war **neben** einer **Mülltonne**.",tr:"Bir **çöp kutusunun yanındaydı**."},
+  {id:"charlottem37",name:"Coco",g:"f",hl:[[1,2],[2,2],[3,0],[3,1],[6,6]],look:{bg:"#5aa8b0",hair:"#1e1a1e",shirt:"#24242a",style:"bob",skin:"#d8a880"},
+   de:"Sie war **neben** einem **Regal**. Sie war auf einem **Sessel**.",tr:"Bir **rafın yanındaydı**. Bir **koltuktaydı**."},
+  {id:"danielm37",name:"Duarte",g:"m",hl:[[4,10],[4,11],[5,10],[5,11],[6,10],[6,11],[7,10],[7,11],[8,10],[8,11],[9,10],[9,11]],look:{bg:"#9a7a4a",hair:"#f0c850",shirt:"#2a3a6a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war im **Archiv** mit einem anderen **Mann**.",tr:"**Arşivde** başka bir **erkekle** birlikteydi."},
+  {id:"eleonorem37",name:"Erela",g:"f",hl:[[5,6],[6,1],[7,5]],look:{bg:"#6a4a8a",hair:"#c8542a",shirt:"#2a9a8a",style:"bun",skin:"#f0c8a4"},
+   de:"Sie war **neben** einer **Kiste**.",tr:"Bir **sandığın yanındaydı**."},
+  {id:"friedrichm37",name:"Fintan",g:"m",hl:[[2,10],[5,10]],look:{bg:"#3a5a9a",hair:"#1e1a1e",shirt:"#3a7a3a",style:"curly",beard:true,beardColor:"#1e1a1e",skin:"#6a4028"},
+   de:"Er war auf einem **Stuhl**.",tr:"Bir **sandalyedeydi**."},
+  {id:"gracem37",name:"Gaby",g:"f",hl:[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[1,8],[4,0],[5,0]],look:{bg:"#5a7ac8",hair:"#1e1a1e",shirt:"#7a3aa8",style:"curly",skin:"#8a5a3a"},
+   de:"Sie war in der **oberen Reihe**. Sie war auf einem **Bett**.",tr:"**Üst satırdaydı**. Bir **yataktaydı**."},
+  {id:"hektorm37",name:"Hideo",g:"m",hl:[[6,6],[6,7],[6,8],[6,9],[7,6],[7,7],[7,8],[7,9],[8,7],[8,8],[8,9],[9,3],[9,8],[9,9]],look:{bg:"#4a6a5a",hair:"#c8c8cc",shirt:"#8a5a30",style:"short",mustache:"#b8b8bc",skin:"#f0c8a4"},
+   de:"Er war im **Vestibül**. Er war **neben** einer **Pflanze**. Er war in einer **Ecke** seines **Bereichs**.",tr:"**Girişteydi**. Bir **bitkinin yanındaydı**. **Bölgesinin** bir **köşesindeydi**."},
+  {id:"inesm37",name:"Ioana",g:"f",hl:[[8,6],[9,5],[9,6],[9,7],[10,5],[10,6],[10,7],[10,8],[11,5],[11,6],[11,7],[11,8]],look:{bg:"#b04a7a",hair:"#f0c860",shirt:"#3a6ad0",style:"bob",skin:"#f0c8a4"},
+   de:"Sie war in einer **Ecke** ihres **Bereichs**. Sie war im **Innenhof**.",tr:"**Bölgesinin** bir **köşesindeydi**. **İç avludaydı**."},
+  {id:"jakobm37",name:"Jiro",g:"m",hl:[[0,8],[1,8],[4,0],[5,0]],look:{bg:"#b0703a",hair:"#2a1a14",shirt:"#5a3a8a",style:"curly",mustache:"#2a1a14",goatee:"#2a1a14",skin:"#f0c8a4"},
+   de:"Er war auf einem **Bett**.",tr:"Bir **yataktaydı**."},
+  {id:"katjam37",name:"Kamila",g:"f",hl:[[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[1,7],[1,8],[1,9],[1,10],[1,11],[2,8],[2,9],[2,10],[2,11],[3,9],[3,10],[3,11]],look:{bg:"#9a9a4a",hair:"#2a1a14",shirt:"#b8282a",style:"wavy",skin:"#e0b088"},
+   de:"Sie war im **Untergeschoss** mit einer anderen **Frau**.",tr:"**Alt katta** başka bir **kadınla** birlikteydi."},
+  {id:"marcom37",name:"Malik",vk:"V",g:"m",victim:true,hl:[],look:{bg:"#7a7470",hair:"#1e1a1e",shirt:"#f0e8d4",style:"curly",skin:"#8a5a3a"},
+   de:"**Das Opfer.** Er war **allein mit** dem **Mörder**.",tr:"**Kurban.** **Katille yalnızdı**."}
+ ],
+ solution:{"gracem37": [0, 8], "charlottem37": [2, 2], "hektorm37": [8, 7], "friedrichm37": [5, 10], "jakobm37": [4, 0], "benjaminm37": [11, 1], "inesm37": [9, 5], "eleonorem37": [7, 4], "danielm37": [6, 11], "alicem37": [3, 3], "katjam37": [1, 9], "marcom37": [10, 6]},
+ hintOrder:["gracem37", "charlottem37", "hektorm37", "friedrichm37", "jakobm37", "benjaminm37", "inesm37", "eleonorem37", "danielm37", "alicem37", "katjam37", "marcom37"],
+ hintSteps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+ steps:{
+  de:["**G** ist in der oberen Reihe auf einem Bett: nur Zeile 1, Spalte 9.", "**C** sitzt auf einem Sessel neben einem Regal: nur Zeile 3, Spalte 3.", "**H** steht in einer Ecke des Vestibüls neben einer Pflanze: Spalte 9 ist belegt, also Zeile 9, Spalte 8.", "**F** sitzt auf einem Stuhl: Zeile 3 ist belegt, also Zeile 6, Spalte 11.", "**J** liegt auf einem Bett: Zeilen 1 und 6 sowie Spalte 9 sind belegt, also Zeile 5, Spalte 1.", "**B** steht neben einer Mülltonne: Spalten 1 und 3 sind belegt, also Zeile 12, Spalte 2.", "**I** ist in einer Ecke des Innenhofs: Zeilen 9 und 12 sowie Spalten 8 und 9 sind belegt, also Zeile 10, Spalte 6.", "**E** steht neben einer Kiste: Zeilen 5, 6, 9 und Spalten 1, 2, 3, 6 sind belegt, also Zeile 8, Spalte 5.", "**D** ist im Archiv (mit **F**): Spalte 11 sowie Zeilen 8 und 10 sind belegt, also Zeile 7, Spalte 12.", "**A** ist in der Lounge (mit **E**): frei sind nur Zeilen 2, 4, 11 und Spalten 4, 7, 10 – also Zeile 4, Spalte 4.", "**K** ist im Untergeschoss (mit **G**): frei sind nur Zeilen 2, 11 und Spalten 7, 10 – also Zeile 2, Spalte 10.", "Für **M** bleibt Zeile 11, Spalte 7 – im Innenhof, allein mit **I**. Ioana ist die Mörderin!"],
+  tr:["**G** üst satırda bir yatakta: sadece 1. satır 9. sütun.", "**C** bir rafın yanında koltukta: sadece 3. satır 3. sütun.", "**H** girişin bir köşesinde, bir bitkinin yanında: 9. sütun dolu, o halde 9. satır 8. sütun.", "**F** bir sandalyede: 3. satır dolu, o halde 6. satır 11. sütun.", "**J** bir yatakta: 1. ve 6. satır ile 9. sütun dolu, o halde 5. satır 1. sütun.", "**B** bir çöp kutusunun yanında: 1. ve 3. sütun dolu, o halde 12. satır 2. sütun.", "**I** iç avlunun bir köşesinde: 9. ve 12. satır ile 8. ve 9. sütun dolu, o halde 10. satır 6. sütun.", "**E** bir sandığın yanında: 5., 6., 9. satır ile 1., 2., 3., 6. sütun dolu, o halde 8. satır 5. sütun.", "**D** arşivde (**F** ile): 11. sütun ile 8. ve 10. satır dolu, o halde 7. satır 12. sütun.", "**A** Lounge'da (**E** ile): sadece 2., 4., 11. satır ile 4., 7., 10. sütun boş – o halde 4. satır 4. sütun.", "**K** alt katta (**G** ile): sadece 2. ve 11. satır ile 7. ve 10. sütun boş – o halde 2. satır 10. sütun.", "**M** için 11. satır 7. sütun kalır – iç avluda, **I** ile yalnız. Katil Ioana!"]
+ },
+ murderer:"inesm37"
+},
+{
+ id:"en-m38",book:"en",chap:2,diff:2,no:38,size:12,page:"#f2eef6",glow:"#c0a8d0",
+ title:{de:"Der unterbrochene Ladenschluss",tr:"Yarıda Kalan Kapanış"},
+ info:[{stamp:"stool71",sq:["g"],title:{de:"Hocker",tr:"Tabure"}},{stamp:"echair",sq:["g"],title:{de:"Stuhl",tr:"Sandalye"}},{stamp:"rugV88",sq:["g"],title:{de:"Teppich",tr:"Halı"}},
+  {stamp:"cart79",sq:["r"],title:{de:"Einkaufswagen",tr:"Alışveriş arabası"}},{stamp:"straw79",sq:["r"],title:{de:"Erdbeeren",tr:"Çilekler"}},{stamp:"barrel",sq:["r"],title:{de:"Fass",tr:"Fıçı"}},{stamp:"deli85",sq:["r","r"],title:{de:"Feinkosttheke",tr:"Şarküteri tezgâhı"}},
+  {stamp:"plant",sq:["r"],title:{de:"Pflanze",tr:"Bitki"}},{stamp:"rec76",sq:["r"],title:{de:"Recyclingbehälter",tr:"Geri dönüşüm kutusu"}},{stamp:"kasse",sq:["r"],title:{de:"Registrierkasse",tr:"Yazar kasa"}}],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk238" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161420"/><stop offset="1" stop-color="#32283c"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk238)"/>`;
+  s+=`<style>@keyframes sg238{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}.sg238{transform-box:fill-box;transform-origin:50% 0;animation:sg238 3.8s ease-in-out infinite}@keyframes sh238{0%,100%{transform:translateY(0)}50%{transform:translateY(${W(.25)}px)}}.sh238{animation:sh238 6s ease-in-out infinite}</style>`;
+  {s+=`<g opacity=".36">`;const x0=+W(-1),y0=+W(-13),w=+W(7),h=+W(1.4);
+   s+=`<g class="sh238"><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#f0e8f4" stroke-width="${W(.04)}"/>`;for(let i=1;i<6;i++)s+=`<path d="M${x0} ${(y0+h*i/6).toFixed(1)}h${w}" stroke="#f0e8f4" stroke-width="${W(.025)}"/>`;s+=`</g>`;
+   const sx=+W(9.8),sy=+W(-12.9);s+=`<g class="sg238"><path d="M${(sx- +W(.5)).toFixed(1)} ${(sy+ +W(.5)).toFixed(1)}L${sx} ${sy}L${(sx+ +W(.5)).toFixed(1)} ${(sy+ +W(.5)).toFixed(1)}" fill="none" stroke="#f0e8f4" stroke-width="${W(.03)}"/><rect x="${(sx- +W(.8)).toFixed(1)}" y="${(sy+ +W(.5)).toFixed(1)}" width="${W(1.6)}" height="${W(.6)}" rx="${W(.08)}" fill="none" stroke="#f0e8f4" stroke-width="${W(.04)}"/><path d="M${(sx- +W(.55)).toFixed(1)} ${(sy+ +W(.8)).toFixed(1)}h${W(1.1)}" stroke="#f0e8f4" stroke-width="${W(.05)}" stroke-dasharray="${W(.12)} ${W(.06)}"/></g>`;
+  s+=`</g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85"><g transform="translate(0 ${W(4.6)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0), rooms:["KKKKUUUUHHHH", "KKKKUUUUHHHH", "KKKKUUUUHHHH", "KKKKOUUUHHHH", "KRROOPUUHHHB", "RRROOPPPBBBB", "RRROPPPPBBBB", "RRROPPPPBBBB", "RROOFPPPBBBB", "RROOFFPPLLLL", "AAOOFFFFLLLL", "AAOOFFFFLLLL"],
+ roomNames:{
+  K:{de:"Kassenbereich",tr:"Kasa alanı",floor:"diagBoard",a:"#f0aa70",b:"#845d3d",lab:[3,2.0,2.4]},
+  U:{de:"Büro",tr:"Ofis",floor:"foyerMarb",a:"#f4d878",b:"#867642",lab:[4,7.0,1.2]},
+  H:{de:"Hauptgang",tr:"Ana koridor",floor:"bedPlank",a:"#eca868",b:"#815c39",lab:[4,9.5,2.0]},
+  B:{de:"Blumenladen",tr:"Çiçekçi",floor:"daisyLawn",a:"#9cd8b8",b:"#739f88",lab:[8,10.0,2.2]},
+  L:{de:"Lagerraum",tr:"Depo",floor:"cliffSlab",a:"#d2cec8",b:"#73716e",lab:[11,10.0,1.8]},
+  R:{de:"Laderampe",tr:"Yükleme rampası",floor:"marbleV",a:"#cac6c0",b:"#a19e99",lab:[9,1.0,1.8]},
+  O:{de:"Obstabteilung",tr:"Meyve reyonu",lt:{de:"Obst-\nabteilung",tr:"Meyve\nreyonu"},floor:"lawnRows",a:"#94d4b0",b:"#425f4f",lab:[11,3.0,1.6]},
+  P:{de:"Personalraum",tr:"Personel odası",floor:"shedPlank",a:"#f0b070",b:"#84603d",lab:[9,7.0,2.0]},
+  A:{de:"Angebotsbereich",tr:"Kampanya alanı",lt:{de:"Angebots-\nbereich",tr:"Kampanya\nalanı"},floor:"lavTile",a:"#f6e09a",b:"#877b54",lab:[11,1.0,1.6]},
+  F:{de:"Feinkost",tr:"Şarküteri",floor:"cabochon",a:"#f2d07a",b:"#857243",lab:[11,6.0,1.6]}
+ },
+ objects:[
+  {t:"rec76",r:0,c:1},
+  {t:"kasse",r:0,c:2},
+  {t:"echair",r:1,c:4},
+  {t:"rug70",r:2,c:1},
+  {t:"stool71",r:2,c:8},
+  {t:"cart79",r:2,c:9},
+  {t:"cart79",r:3,c:2},
+  {t:"kasse",r:3,c:3},
+  {t:"rug70",r:3,c:5},
+  {t:"barrel",r:4,c:1},
+  {t:"rugV88",r:4,c:4,h:2},
+  {t:"plant",r:6,c:9},
+  {t:"echair",r:6,c:10},
+  {t:"barrel",r:8,c:1},
+  {t:"straw79",r:8,c:3},
+  {t:"rec76",r:8,c:5},
+  {t:"stool71",r:8,c:7},
+  {t:"echair",r:9,c:11},
+  {t:"straw79",r:10,c:1},
+  {t:"deli85",r:10,c:5,w:2},
+  {t:"stool71",r:11,c:2},
+  {t:"rug70",r:11,c:4},
+  {t:"barrel",r:11,c:9}
+ ],
+ people:[
+  {id:"alicem38",name:"Aroha",g:"f",hl:[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3],[4,0]],look:{bg:"#3a7a5a",hair:"#5a3020",shirt:"#d8a030",style:"wavy",skin:"#e0b088"},
+   de:"Sie war mit einer anderen **Frau** im **Kassenbereich**.",tr:"Başka bir **kadınla** **kasa alanındaydı**."},
+  {id:"benjaminm38",name:"Boaz",g:"m",hl:[[3,4],[4,3],[4,4],[5,3],[5,4],[6,3],[7,3],[8,2],[8,3],[9,2],[9,3],[10,2],[10,3],[11,2],[11,3]],look:{bg:"#b85a3e",hair:"#6a3a1e",shirt:"#7a4a2a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war in der **Obstabteilung**.",tr:"**Meyve reyonundaydı**."},
+  {id:"charlottem38",name:"Chenoa",g:"f",hl:[],look:{bg:"#5aa8b0",hair:"#1e1a1e",shirt:"#24242a",style:"bob",skin:"#d8a880"},
+   de:"Sie war in einer **Ecke** ihres **Bereichs**.",tr:"**Bölgesinin** bir **köşesindeydi**."},
+  {id:"danielm38",name:"Doruk",g:"m",hl:[[0,4],[0,5],[0,6],[0,7],[1,4],[1,5],[1,6],[1,7],[2,4],[2,5],[2,6],[2,7],[3,5],[3,6],[3,7],[4,6],[4,7],[6,10],[9,11]],look:{bg:"#9a7a4a",hair:"#f0c850",shirt:"#2a3a6a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war im **Büro**. Er war auf einem **Stuhl**.",tr:"**Ofisteydi**. Bir **sandalyedeydi**."},
+  {id:"eleonorem38",name:"Eliska",g:"f",hl:[[0,11],[1,11],[2,11],[3,11],[4,11],[5,11],[6,11],[7,11],[8,11],[9,11],[10,11],[11,11]],look:{bg:"#6a4a8a",hair:"#c8542a",shirt:"#2a9a8a",style:"bun",skin:"#f0c8a4"},
+   de:"Sie war in der **rechten Spalte**. Sie war **nicht** im **Blumenladen**. Sie war **nicht** in einer **Ecke** ihres **Bereichs**.",tr:"**Sağ sütundaydı**. **Çiçekçide değildi**. **Bölgesinin** bir **köşesinde değildi**."},
+  {id:"friedrichm38",name:"Fabrizio",g:"m",hl:[[0,8],[0,9],[0,10],[0,11],[1,8],[1,9],[1,10],[1,11],[2,8],[2,9],[2,10],[2,11],[3,8],[3,9],[3,10],[3,11],[4,8],[4,9],[4,10]],look:{bg:"#3a5a9a",hair:"#1e1a1e",shirt:"#3a7a3a",style:"curly",beard:true,beardColor:"#1e1a1e",skin:"#6a4028"},
+   de:"Er war **nicht** in einer **Ecke** seines **Bereichs**. Er war im **Hauptgang**.",tr:"**Bölgesinin** bir **köşesinde değildi**. **Ana koridordaydı**."},
+  {id:"gracem38",name:"Gopika",g:"f",hl:[[10,5],[10,6]],look:{bg:"#5a7ac8",hair:"#1e1a1e",shirt:"#7a3aa8",style:"curly",skin:"#8a5a3a"},
+   de:"Sie war **neben** einer **Feinkosttheke**. Sie war in einer **Ecke** ihres **Bereichs**.",tr:"Bir **şarküteri tezgâhının yanındaydı**. **Bölgesinin** bir **köşesindeydi**."},
+  {id:"hektorm38",name:"Hyun",g:"m",hl:[[10,5],[10,6]],look:{bg:"#4a6a5a",hair:"#c8c8cc",shirt:"#8a5a30",style:"short",mustache:"#b8b8bc",skin:"#f0c8a4"},
+   de:"Er war **neben** einer **Feinkosttheke**.",tr:"Bir **şarküteri tezgâhının yanındaydı**."},
+  {id:"inesm38",name:"Ina",g:"f",hl:[[0,1],[8,5]],look:{bg:"#b04a7a",hair:"#f0c860",shirt:"#3a6ad0",style:"bob",skin:"#f0c8a4"},
+   de:"Sie war **neben** einem **Recyclingbehälter**.",tr:"Bir **geri dönüşüm kutusunun yanındaydı**."},
+  {id:"jakobm38",name:"Jarek",g:"m",hl:[[0,2],[3,3]],look:{bg:"#b0703a",hair:"#2a1a14",shirt:"#5a3a8a",style:"curly",mustache:"#2a1a14",goatee:"#2a1a14",skin:"#f0c8a4"},
+   de:"Er war **nicht** in einer **Ecke** seines **Bereichs**. Er war **neben** einer **Registrierkasse**.",tr:"**Bölgesinin** bir **köşesinde değildi**. Bir **yazar kasanın yanındaydı**."},
+  {id:"katjam38",name:"Keala",g:"f",hl:[[6,9]],look:{bg:"#9a9a4a",hair:"#2a1a14",shirt:"#b8282a",style:"wavy",skin:"#e0b088"},
+   de:"Sie war **neben** einer **Pflanze**. Sie war **nicht** auf einem **Stuhl**.",tr:"Bir **bitkinin yanındaydı**. Bir **sandalyede değildi**."},
+  {id:"lunam38",name:"Lumi",vk:"V",g:"f",victim:true,hl:[],look:{bg:"#7a7470",hair:"#5a3a24",shirt:"#2a3a6a",style:"bun",glasses:"#2a2018",skin:"#f0c8a4"},
+   de:"**Das Opfer.** Sie war **allein mit** dem **Mörder**.",tr:"**Kurban.** **Katille yalnızdı**."}
+ ],
+ solution:{"danielm38": [1, 4], "jakobm38": [2, 3], "eleonorem38": [10, 11], "gracem38": [9, 5], "hektorm38": [11, 6], "inesm38": [0, 0], "alicem38": [3, 1], "friedrichm38": [4, 9], "katjam38": [6, 8], "benjaminm38": [8, 2], "charlottem38": [5, 7], "lunam38": [7, 10]},
+ hintOrder:["danielm38", "jakobm38", "eleonorem38", "gracem38", "hektorm38", "inesm38", "alicem38", "friedrichm38", "katjam38", "benjaminm38", "charlottem38", "lunam38"],
+ hintSteps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+ steps:{
+  de:["**D** sitzt im Büro auf einem Stuhl: nur Zeile 2, Spalte 5.", "**J** steht neben einer Registrierkasse, nicht in einer Ecke: Zeile 2 ist belegt, also Zeile 3, Spalte 4.", "**E** ist in der rechten Spalte, nicht im Blumenladen und nicht in einer Ecke: Zeilen 2 und 3 sind belegt, also Zeile 11, Spalte 12.", "**G** ist in einer Ecke neben der Feinkosttheke: Zeile 11 ist belegt, also Zeile 10, Spalte 6.", "**H** steht neben der Feinkosttheke: Zeilen 10 und 11 sowie Spalte 6 sind belegt, also Zeile 12, Spalte 7.", "**I** steht neben einem Recyclingbehälter: Zeile 2 sowie Spalten 6 und 7 sind belegt, also Zeile 1, Spalte 1.", "**A** ist im Kassenbereich (mit **I**): Zeilen 1, 2, 3 sowie Spalten 1, 4, 5 sind belegt, also Zeile 4, Spalte 2.", "**F** ist im Hauptgang, nicht in einer Ecke: Zeilen 1 bis 4 sind belegt, also Zeile 5, Spalte 10.", "**K** steht neben einer Pflanze, nicht auf einem Stuhl: Spalte 10 ist belegt, also Zeile 7, Spalte 9.", "**B** ist in der Obstabteilung: frei sind nur Zeilen 6, 8, 9 und Spalten 3, 8, 11 – also Zeile 9, Spalte 3.", "**C** ist in einer Ecke: frei sind nur Zeilen 6, 8 und Spalten 8, 11 – also Zeile 6, Spalte 8.", "Für **L** bleibt Zeile 8, Spalte 11 – im Blumenladen, allein mit **K**. Keala ist die Mörderin!"],
+  tr:["**D** ofiste bir sandalyede: sadece 2. satır 5. sütun.", "**J** bir yazar kasanın yanında, köşede değil: 2. satır dolu, o halde 3. satır 4. sütun.", "**E** sağ sütunda, çiçekçide değil ve köşede değil: 2. ve 3. satır dolu, o halde 11. satır 12. sütun.", "**G** şarküteri tezgâhının yanında bir köşede: 11. satır dolu, o halde 10. satır 6. sütun.", "**H** şarküteri tezgâhının yanında: 10. ve 11. satır ile 6. sütun dolu, o halde 12. satır 7. sütun.", "**I** bir geri dönüşüm kutusunun yanında: 2. satır ile 6. ve 7. sütun dolu, o halde 1. satır 1. sütun.", "**A** kasa alanında (**I** ile): 1., 2., 3. satır ile 1., 4., 5. sütun dolu, o halde 4. satır 2. sütun.", "**F** ana koridorda, köşede değil: 1.–4. satırlar dolu, o halde 5. satır 10. sütun.", "**K** bir bitkinin yanında, sandalyede değil: 10. sütun dolu, o halde 7. satır 9. sütun.", "**B** meyve reyonunda: sadece 6., 8., 9. satır ile 3., 8., 11. sütun boş – o halde 9. satır 3. sütun.", "**C** bir köşede: sadece 6. ve 8. satır ile 8. ve 11. sütun boş – o halde 6. satır 8. sütun.", "**L** için 8. satır 11. sütun kalır – çiçekçide, **K** ile yalnız. Katil Keala!"]
+ },
+ murderer:"katjam38"
+},
+{
+ id:"en-m39",book:"en",chap:2,diff:2,no:39,size:12,page:"#f6f2e8",glow:"#e0c070",
+ title:{de:"Die Nacht der schiefen Lichter",tr:"Eğri Işıkların Gecesi"},
+ info:[{stamp:"bench72",sq:["g"],title:{de:"Außenbank",tr:"Bahçe bankı"}},{stamp:"hammock",sq:["g","g"],title:{de:"Hängematte",tr:"Hamak"}},{stamp:"pic81",sq:["g"],title:{de:"Picknickdecke",tr:"Piknik örtüsü"}},{stamp:"deck72",sq:["g"],title:{de:"Strandstuhl",tr:"Şezlong"}},
+  {stamp:"rtree",sq:["r"],title:{de:"Baum",tr:"Ağaç"}},{stamp:"fount77",sq:["r"],title:{de:"Brunnen",tr:"Çeşme"}},{stamp:"fbush",sq:["r"],title:{de:"Busch",tr:"Çalı"}},{stamp:"dog72",sq:["r"],title:{de:"Hund",tr:"Köpek"}},
+  {stamp:"lamp376",sq:["r"],title:{de:"Laterne",tr:"Fener"}},{stamp:"spkO13",sq:["r"],title:{de:"Lautsprecher",tr:"Hoparlör"}},{stamp:"umb75",sq:["r"],title:{de:"Sonnenschirm",tr:"Güneş şemsiyesi"}}],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk239" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10121e"/><stop offset="1" stop-color="#2a2440"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk239)"/>`;
+  s+=`<style>@keyframes lb239{0%,100%{opacity:.35}50%{opacity:1}}.lb239{animation:lb239 3s ease-in-out infinite}@keyframes sw239{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}.sw239{transform-box:fill-box;transform-origin:0 0;animation:sw239 7s ease-in-out infinite}</style>`;
+  {s+=`<g opacity=".36"><g class="sw239">`;const x0=+W(-2),x1=+W(14),y0=+W(-12.6);let d=`M${x0} ${y0}`;const n=10;
+   for(let i=0;i<n;i++){const xa=x0+(x1-x0)*i/n,xb=x0+(x1-x0)*(i+1)/n,sag=+W(.45+(i%3)*.15);d+=`Q${((xa+xb)/2).toFixed(1)} ${(y0+sag*2).toFixed(1)} ${xb.toFixed(1)} ${(y0+(i%2? +W(.2):0)).toFixed(1)}`;}
+   s+=`<path d="${d}" fill="none" stroke="#f4ecd8" stroke-width="${W(.03)}"/>`;
+   const cols=["#ffd86a","#ff8a7a","#8ad8ff","#b8f08a","#f0a8ff"];
+   for(let i=0;i<20;i++){const t=(i+.5)/20,x=x0+(x1-x0)*t,seg=Math.floor(t*n),lt=t*n-seg,sag=+W(.45+(seg%3)*.15),y=y0+sag*2*2*lt*(1-lt)+(seg%2? +W(.2)*lt:0)+ +W(.18);
+    s+=`<g transform="rotate(${((i*37)%30-15)} ${x.toFixed(1)} ${y.toFixed(1)})"><circle class="lb239" style="animation-delay:-${(i*.37%3).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${W(.11)}" fill="${cols[i%5]}"/></g>`;}
+  s+=`</g></g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85"><g transform="translate(0 ${W(4.6)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0), rooms:["GPPPPPPPSSSS", "GGGGPPPPPSSS", "GGGGGPPPPSSS", "GGGGWWWWWSSS", "GKKKWWWWWTTT", "KKKKRRRWWTTT", "KKKKRRRRWTTT", "VVVKRRRNNTTT", "VVVVVRRNNNNT", "VVVVVVRNNNNT", "XXXXXXXNNNNN", "XXXXXXXXNNNN"],
+ roomNames:{
+  G:{de:"Garten",tr:"Bahçe",floor:"ringGrain",a:"#f0aa70",b:"#c08859",lab:[3,2.5,1.4]},
+  P:{de:"Promenade",tr:"Gezinti yolu",floor:"hexPaver",a:"#d2cec8",b:"#73716e",lab:[2,7.0,2.0]},
+  S:{de:"Bühne",tr:"Sahne",floor:"secTile",a:"#e8c890",b:"#7f6e4f",lab:[3,10.5,1.4]},
+  W:{de:"Gewächshaus",tr:"Sera",floor:"fernMoss",a:"#9cd8b8",b:"#739f88",lab:[3,6.0,2.2]},
+  K:{de:"Picknickbereich",tr:"Piknik alanı",floor:"wetPaver",a:"#ecdcb4",b:"#817963",lab:[6,2.0,2.4]},
+  R:{de:"Grillbereich",tr:"Mangal alanı",floor:"quayStone",a:"#cac6c0",b:"#6f6c69",lab:[7,5.5,2.0]},
+  T:{de:"Terrasse",tr:"Teras",floor:"flagstone",a:"#d6d2cc",b:"#aba8a3",lab:[7,10.5,1.6]},
+  V:{de:"Wiese",tr:"Çayır",floor:"lawnFine",a:"#94d4b0",b:"#425f4f",lab:[9,3.0,1.2]},
+  X:{de:"Kreuzgang",tr:"Revak",floor:"adzePlank",a:"#eca868",b:"#815c39",lab:[11,4.0,1.8]},
+  N:{de:"Brunnenplatz",tr:"Çeşme meydanı",floor:"azulejo",a:"#e6d6a8",b:"#b8ab86",lab:[11,10.0,2.2]}
+ },
+ objects:[
+  {t:"pic81",r:0,c:0},
+  {t:"dog72",r:1,c:5},
+  {t:"fbush",r:1,c:10},
+  {t:"deck72",r:1,c:11},
+  {t:"hammock",r:2,c:0,w:2},
+  {t:"fbush",r:2,c:6},
+  {t:"pic81",r:3,c:3},
+  {t:"hammock",r:3,c:7,w:2},
+  {t:"spkO13",r:3,c:10},
+  {t:"umb75",r:4,c:2},
+  {t:"rtree",r:4,c:7},
+  {t:"bench72",r:4,c:9},
+  {t:"umb75",r:4,c:10},
+  {t:"umb75",r:5,c:3},
+  {t:"bench72",r:5,c:4},
+  {t:"dog72",r:6,c:10},
+  {t:"bench72",r:6,c:11},
+  {t:"hammock",r:7,c:1,w:2},
+  {t:"spkO13",r:7,c:5},
+  {t:"pic81",r:8,c:3},
+  {t:"deck72",r:8,c:5},
+  {t:"fbush",r:8,c:8},
+  {t:"fount77",r:9,c:9},
+  {t:"rtree",r:10,c:0},
+  {t:"bench72",r:10,c:8},
+  {t:"deck72",r:11,c:3},
+  {t:"fount77",r:11,c:4},
+  {t:"lamp376",r:11,c:5},
+  {t:"lamp376",r:11,c:10},
+  {t:"bench72",r:11,c:11}
+ ],
+ people:[
+  {id:"alicem39",name:"Anjali",g:"f",hl:[[0,0],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[2,4],[3,0],[3,1],[3,2],[3,3],[3,7],[3,8],[4,0],[7,1],[7,2]],look:{bg:"#3a7a5a",hair:"#5a3020",shirt:"#d8a030",style:"wavy",skin:"#e0b088"},
+   de:"Sie war im **Garten** mit einer anderen **Frau**. Sie war auf einer **Hängematte**.",tr:"**Bahçede** başka bir **kadınla** birlikteydi. Bir **hamaktaydı**."},
+  {id:"benjaminm39",name:"Bao",g:"m",hl:[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,4],[1,5],[1,6],[1,7],[1,8],[2,5],[2,6],[2,7],[2,8]],look:{bg:"#b85a3e",hair:"#6a3a1e",shirt:"#7a4a2a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war auf der **Promenade**.",tr:"**Gezinti yolundaydı**."},
+  {id:"charlottem39",name:"Chloé",g:"f",hl:[[4,1],[4,2],[4,3],[5,0],[5,1],[5,2],[5,3],[6,0],[6,1],[6,2],[6,3],[7,3]],look:{bg:"#5aa8b0",hair:"#1e1a1e",shirt:"#24242a",style:"bob",skin:"#d8a880"},
+   de:"Sie war im **Picknickbereich**.",tr:"**Piknik alanındaydı**."},
+  {id:"danielm39",name:"Dalibor",g:"m",hl:[[0,11],[1,11],[2,11],[3,11],[4,9],[4,11],[5,4],[5,11],[6,11],[7,11],[8,11],[9,11],[10,8],[10,11],[11,11]],look:{bg:"#9a7a4a",hair:"#f0c850",shirt:"#2a3a6a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war in der **rechten Spalte**. Er war auf einer **Außenbank**.",tr:"**Sağ sütundaydı**. Bir **bahçe bankındaydı**."},
+  {id:"eleonorem39",name:"Ewa",g:"f",hl:[[3,10],[7,5]],look:{bg:"#6a4a8a",hair:"#c8542a",shirt:"#2a9a8a",style:"bun",skin:"#f0c8a4"},
+   de:"Sie war **neben** einem **Lautsprecher**. Sie war **nicht** in einer **Ecke** ihres **Bereichs**.",tr:"Bir **hoparlörün yanındaydı**. **Bölgesinin** bir **köşesinde değildi**."},
+  {id:"friedrichm39",name:"Fredrik",g:"m",hl:[[4,9],[4,10],[4,11],[5,9],[5,10],[5,11],[6,9],[6,10],[6,11],[7,9],[7,10],[7,11],[8,11],[9,11]],look:{bg:"#3a5a9a",hair:"#1e1a1e",shirt:"#3a7a3a",style:"curly",beard:true,beardColor:"#1e1a1e",skin:"#6a4028"},
+   de:"Er war auf der **Terrasse**.",tr:"**Terastaydı**."},
+  {id:"gracem39",name:"Giedre",g:"f",hl:[[4,7],[10,0]],look:{bg:"#5a7ac8",hair:"#1e1a1e",shirt:"#7a3aa8",style:"curly",skin:"#8a5a3a"},
+   de:"Sie war **neben** einem **Baum**. Sie war in einer **Ecke** ihres **Bereichs**.",tr:"Bir **ağacın yanındaydı**. **Bölgesinin** bir **köşesindeydi**."},
+  {id:"hektorm39",name:"Huseyin",g:"m",hl:[[7,7],[7,8],[8,7],[8,8],[8,9],[8,10],[9,7],[9,8],[9,9],[9,10],[10,7],[10,8],[10,9],[10,10],[10,11],[11,5],[11,8],[11,9],[11,10],[11,11]],look:{bg:"#4a6a5a",hair:"#c8c8cc",shirt:"#8a5a30",style:"short",mustache:"#b8b8bc",skin:"#f0c8a4"},
+   de:"Er war auf dem **Brunnenplatz** mit einem anderen **Mann**. Er war **neben** einer **Laterne**.",tr:"**Çeşme meydanında** başka bir **erkekle** birlikteydi. Bir **fenerin yanındaydı**."},
+  {id:"inesm39",name:"Ifeoma",g:"f",hl:[[0,0],[3,3],[8,3]],look:{bg:"#b04a7a",hair:"#f0c860",shirt:"#3a6ad0",style:"bob",skin:"#f0c8a4"},
+   de:"Sie war in einer **Ecke** ihres **Bereichs**. Sie war auf einer **Picknickdecke**.",tr:"**Bölgesinin** bir **köşesindeydi**. Bir **piknik örtüsündeydi**."},
+  {id:"jakobm39",name:"Jerónimo",g:"m",hl:[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[2,4],[3,0],[3,1],[3,2],[3,3],[4,0]],look:{bg:"#b0703a",hair:"#2a1a14",shirt:"#5a3a8a",style:"curly",mustache:"#2a1a14",goatee:"#2a1a14",skin:"#f0c8a4"},
+   de:"Er war im **Garten**. Er war in der **obersten Reihe**.",tr:"**Bahçedeydi**. **En üst satırdaydı**."},
+  {id:"katjam39",name:"Kumiko",g:"f",hl:[[9,9],[11,4]],look:{bg:"#9a9a4a",hair:"#2a1a14",shirt:"#b8282a",style:"wavy",skin:"#e0b088"},
+   de:"Sie war **neben** einem **Brunnen**.",tr:"Bir **çeşmenin yanındaydı**."},
+  {id:"marcom39",name:"Mamadou",vk:"V",g:"m",victim:true,hl:[],look:{bg:"#7a7470",hair:"#1e1a1e",shirt:"#f0e8d4",style:"curly",skin:"#8a5a3a"},
+   de:"**Das Opfer.** Er war **allein mit** dem **Mörder**.",tr:"**Kurban.** **Katille yalnızdı**."}
+ ],
+ solution:{"jakobm39": [0, 0], "alicem39": [2, 1], "inesm39": [3, 3], "gracem39": [5, 7], "charlottem39": [6, 2], "danielm39": [11, 11], "hektorm39": [10, 10], "eleonorem39": [7, 6], "friedrichm39": [4, 9], "katjam39": [9, 8], "benjaminm39": [1, 4], "marcom39": [8, 5]},
+ hintOrder:["jakobm39", "alicem39", "inesm39", "gracem39", "charlottem39", "danielm39", "hektorm39", "eleonorem39", "friedrichm39", "katjam39", "benjaminm39", "marcom39"],
+ hintSteps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+ steps:{
+  de:["**J** ist im Garten in der obersten Reihe: nur Zeile 1, Spalte 1.", "**A** liegt im Garten auf einer Hängematte: Spalte 1 ist belegt, also Zeile 3, Spalte 2.", "**I** sitzt in einer Ecke auf einer Picknickdecke: Zeile 1 ist belegt, also Zeile 4, Spalte 4.", "**G** ist in einer Ecke neben einem Baum: Spalte 1 ist belegt, also Zeile 6, Spalte 8.", "**C** ist im Picknickbereich: Zeile 6 sowie Spalten 1, 2 und 4 sind belegt, also Zeile 7, Spalte 3.", "**D** sitzt in der rechten Spalte auf einer Außenbank: Zeile 7 ist belegt, also Zeile 12, Spalte 12.", "**H** ist auf dem Brunnenplatz neben einer Laterne (mit **D**): Zeile 12 ist belegt, also Zeile 11, Spalte 11.", "**E** steht neben einem Lautsprecher, nicht in einer Ecke: Zeilen 3 und 7 sind belegt, also Zeile 8, Spalte 7.", "**F** ist auf der Terrasse: Zeilen 6, 7, 8 sowie Spalten 11 und 12 sind belegt, also Zeile 5, Spalte 10.", "**K** steht neben einem Brunnen: Zeilen 11, 12 sowie Spalten 4, 10, 11 sind belegt, also Zeile 10, Spalte 9.", "**B** ist auf der Promenade: frei sind nur Zeilen 2, 9 und Spalten 5, 6 – also Zeile 2, Spalte 5.", "Für **M** bleibt Zeile 9, Spalte 6 – im Grillbereich, allein mit **E**. Ewa ist die Mörderin!"],
+  tr:["**J** bahçede en üst satırda: sadece 1. satır 1. sütun.", "**A** bahçede bir hamakta: 1. sütun dolu, o halde 3. satır 2. sütun.", "**I** bir köşede piknik örtüsünde: 1. satır dolu, o halde 4. satır 4. sütun.", "**G** bir ağacın yanında köşede: 1. sütun dolu, o halde 6. satır 8. sütun.", "**C** piknik alanında: 6. satır ile 1., 2., 4. sütun dolu, o halde 7. satır 3. sütun.", "**D** sağ sütunda bir bahçe bankında: 7. satır dolu, o halde 12. satır 12. sütun.", "**H** çeşme meydanında bir fenerin yanında (**D** ile): 12. satır dolu, o halde 11. satır 11. sütun.", "**E** bir hoparlörün yanında, köşede değil: 3. ve 7. satır dolu, o halde 8. satır 7. sütun.", "**F** terasta: 6., 7., 8. satır ile 11. ve 12. sütun dolu, o halde 5. satır 10. sütun.", "**K** bir çeşmenin yanında: 11., 12. satır ile 4., 10., 11. sütun dolu, o halde 10. satır 9. sütun.", "**B** gezinti yolunda: sadece 2. ve 9. satır ile 5. ve 6. sütun boş – o halde 2. satır 5. sütun.", "**M** için 9. satır 6. sütun kalır – mangal alanında, **E** ile yalnız. Katil Ewa!"]
+ },
+ murderer:"eleonorem39"
+},
+{
+ id:"en-m40",book:"en",chap:2,diff:2,no:40,size:12,page:"#eef2f8",glow:"#88b0e0",
+ title:{de:"Die gelöschte Nachricht",tr:"Silinen Mesaj"},
+ info:[{stamp:"bsofa93",sq:["g","g"],title:{de:"Bürosofa",tr:"Ofis kanepesi"}},{stamp:"oc74",sq:["g"],title:{de:"Bürostuhl",tr:"Ofis koltuğu"}},{stamp:"stool71",sq:["g"],title:{de:"Hocker",tr:"Tabure"}},{stamp:"arm70",sq:["g"],title:{de:"Sessel",tr:"Koltuk"}},{stamp:"rugW79",sq:["g","g"],title:{de:"Teppich",tr:"Halı"}},
+  {stamp:"cab74",sq:["r"],title:{de:"Aktenschrank",tr:"Dosya dolabı"}},{stamp:"mtab93",sq:["r","r"],title:{de:"Besprechungstisch",tr:"Toplantı masası"}},{stamp:"coat70",sq:["r"],title:{de:"Kleiderständer",tr:"Portmanto"}},{stamp:"copier87",sq:["r"],title:{de:"Kopierer",tr:"Fotokopi makinesi"}},
+  {stamp:"plant",sq:["r"],title:{de:"Pflanze",tr:"Bitki"}},{stamp:"rec76",sq:["r"],title:{de:"Recyclingbehälter",tr:"Geri dönüşüm kutusu"}},{stamp:"shelfW87",sq:["r","r"],title:{de:"Regal",tr:"Raf"}},{stamp:"cool70",sq:["r"],title:{de:"Wasserspender",tr:"Su sebili"}}],
+ outsideBg:(cs0,NC0,NR0)=>((cs,NC,NR)=>{const W=v=>(v*cs).toFixed(1);let s="";const X0=-7,X1=NC+7;
+  s+=`<defs><linearGradient id="sk240" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1420"/><stop offset="1" stop-color="#22304a"/></linearGradient></defs><rect x="${W(X0)}" y="${W(-13)}" width="${W(X1-X0)}" height="${W(16)}" fill="url(#sk240)"/>`;
+  s+=`<style>@keyframes mb240{0%,100%{opacity:0}20%,60%{opacity:1}80%{opacity:0}}.mb240{animation:mb240 6s ease-in-out infinite}</style>`;
+  {s+=`<g opacity=".36">`;
+   for(let i=0;i<6;i++){const x=+W(-1+i*2.3),y=+W(-12.9+(i%2)*.7),w=+W(1.5+(i%3)*.3),h=+W(.55),L=i%2;
+    s+=`<g class="mb240" style="animation-delay:-${(i*1).toFixed(1)}s"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${W(.2)}" fill="none" stroke="#e8f0fc" stroke-width="${W(.04)}"/><path d="M${(x+(L?w- +W(.3):+W(.3))).toFixed(1)} ${(y+h).toFixed(1)}l${L?W(.15):W(-.15)} ${W(.2)}l${L?W(-.05):W(.05)} ${W(-.2)}" fill="none" stroke="#e8f0fc" stroke-width="${W(.04)}"/><path d="M${(x+ +W(.2)).toFixed(1)} ${(y+h/2).toFixed(1)}h${(w- +W(.4)).toFixed(1)}" stroke="#e8f0fc" stroke-width="${W(.05)}" stroke-dasharray="${W(.15)} ${W(.08)}"/></g>`;}
+  s+=`</g>`;}
+  return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.85"><g transform="translate(0 ${W(4.6)})">${s}</g></svg>`;})(cs0*NC0/12,12,NR0*12/NC0), rooms:["PPKKKKKKGGGG", "PKKKKKKKGGGG", "PPPKKKKKGGGG", "PPPRRRVVGGGG", "PPPRRRVVVGGV", "APPRRRRVVVVV", "APPRRRRVVVVW", "APPRRRRWWWWW", "APPLLFWWWWWW", "AAALLFFSSSSS", "AAALLLFSSSSS", "AAALLLFFFFFF"],
+ roomNames:{
+  P:{de:"Pausenraum",tr:"Dinlenme odası",floor:"cubeParq",a:"#f0aa70",b:"#c08859",lab:[4,1.5,2.0]},
+  K:{de:"Kopierraum",tr:"Fotokopi odası",floor:"grassTuft",a:"#9cd8b8",b:"#466152",lab:[2,5.5,2.0]},
+  G:{de:"Großraumbüro",tr:"Açık ofis",floor:"quatrefoil",a:"#f4d878",b:"#867642",lab:[4,10.0,2.4]},
+  A:{de:"Archiv",tr:"Arşiv",floor:"quarryTl",a:"#ecdcb4",b:"#817963",lab:[11,1.5,1.4]},
+  R:{de:"Rezeption",tr:"Resepsiyon",floor:"bistroTile",a:"#f6e09a",b:"#877b54",lab:[7,4.5,1.8]},
+  V:{de:"Privatbüro",tr:"Özel ofis",floor:"ventMesh",a:"#d2cec8",b:"#73716e",lab:[6,9.0,2.0]},
+  W:{de:"Wartezimmer",tr:"Bekleme odası",floor:"pegOak",a:"#eca868",b:"#815c39",lab:[8,8.5,2.2]},
+  L:{de:"Lagerraum",tr:"Depo",floor:"quarryCut",a:"#cac6c0",b:"#6f6c69",lab:[11,4.5,1.8]},
+  F:{de:"Flur",tr:"Koridor",floor:"cloverLawn",a:"#94d4b0",b:"#6d9c82",lab:[11,9.0,1.0]},
+  S:{de:"Schulungsraum",tr:"Eğitim odası",floor:"trellisC",a:"#e6d6a8",b:"#7e755c",lab:[10,9.0,2.4]}
+ },
+ objects:[
+  {t:"stool71",r:0,c:2},
+  {t:"cool70",r:0,c:3},
+  {t:"plant",r:0,c:8},
+  {t:"rec76",r:1,c:3},
+  {t:"cab74",r:1,c:11},
+  {t:"cool70",r:2,c:3},
+  {t:"rec76",r:2,c:4},
+  {t:"cab74",r:2,c:8},
+  {t:"copier87",r:2,c:10},
+  {t:"cool70",r:4,c:1},
+  {t:"bsofa93",r:5,c:1,w:2},
+  {t:"coat70",r:5,c:5},
+  {t:"oc74",r:5,c:7},
+  {t:"oc74",r:5,c:11},
+  {t:"arm70",r:6,c:3},
+  {t:"arm70",r:6,c:6},
+  {t:"arm70",r:6,c:7},
+  {t:"rug70",r:6,c:9},
+  {t:"bsofa93",r:7,c:5,w:2},
+  {t:"coat70",r:8,c:9},
+  {t:"rugW79",r:8,c:10,w:2},
+  {t:"shelf",r:9,c:0},
+  {t:"plant",r:9,c:5},
+  {t:"plant",r:10,c:5},
+  {t:"rugV88",r:10,c:6,h:2},
+  {t:"mtab93",r:10,c:9,w:2},
+  {t:"stool71",r:10,c:11},
+  {t:"copier87",r:11,c:1},
+  {t:"plant",r:11,c:2},
+  {t:"shelfW87",r:11,c:4,w:2}
+ ],
+ people:[
+  {id:"alicem40",name:"Anouk",g:"f",hl:[[2,10],[11,1]],look:{bg:"#3a7a5a",hair:"#5a3020",shirt:"#d8a030",style:"wavy",skin:"#e0b088"},
+   de:"Sie war **nicht** im **Großraumbüro**. Sie war **neben** einem **Kopierer**.",tr:"**Açık ofiste değildi**. Bir **fotokopi makinesinin yanındaydı**."},
+  {id:"benjaminm40",name:"Baltazar",g:"m",hl:[[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7]],look:{bg:"#b85a3e",hair:"#6a3a1e",shirt:"#7a4a2a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war im **Kopierraum**.",tr:"**Fotokopi odasındaydı**."},
+  {id:"charlottem40",name:"Charis",g:"f",hl:[[5,5],[6,9],[8,9],[8,10],[8,11],[10,6],[11,6]],look:{bg:"#5aa8b0",hair:"#1e1a1e",shirt:"#24242a",style:"bob",skin:"#d8a880"},
+   de:"Sie war auf einem **Teppich**. Sie war **neben** einem **Kleiderständer**.",tr:"Bir **halının üzerindeydi**. Bir **portmantonun yanındaydı**."},
+  {id:"danielm40",name:"Dimitri",g:"m",hl:[[5,1],[5,2],[7,5],[7,6]],look:{bg:"#9a7a4a",hair:"#f0c850",shirt:"#2a3a6a",style:"swept",skin:"#f0c8a4"},
+   de:"Er war in einer **Ecke** seines **Bereichs**. Er war auf einem **Bürosofa**.",tr:"**Bölgesinin** bir **köşesindeydi**. Bir **ofis kanepesindeydi**."},
+  {id:"eleonorem40",name:"Emine",g:"f",hl:[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11],[10,11]],look:{bg:"#6a4a8a",hair:"#c8542a",shirt:"#2a9a8a",style:"bun",skin:"#f0c8a4"},
+   de:"Sie war in der **oberen Reihe**. Sie war auf einem **Hocker**.",tr:"**Üst satırdaydı**. Bir **taburedeydi**."},
+  {id:"friedrichm40",name:"Fyodor",g:"m",hl:[[0,8],[9,5],[10,5],[11,2]],look:{bg:"#3a5a9a",hair:"#1e1a1e",shirt:"#3a7a3a",style:"curly",beard:true,beardColor:"#1e1a1e",skin:"#6a4028"},
+   de:"Er war **neben** einer **Pflanze**.",tr:"Bir **bitkinin yanındaydı**."},
+  {id:"gracem40",name:"Gulnara",g:"f",hl:[[3,6],[3,7],[4,6],[4,7],[4,8],[4,11],[5,7],[5,8],[5,9],[5,10],[5,11],[6,7],[6,8],[6,9],[6,10]],look:{bg:"#5a7ac8",hair:"#1e1a1e",shirt:"#7a3aa8",style:"curly",skin:"#8a5a3a"},
+   de:"Sie war im **Privatbüro**.",tr:"**Özel ofisteydi**."},
+  {id:"hektorm40",name:"Hiram",g:"m",hl:[[5,7],[5,11]],look:{bg:"#4a6a5a",hair:"#c8c8cc",shirt:"#8a5a30",style:"short",mustache:"#b8b8bc",skin:"#f0c8a4"},
+   de:"Er war **nicht** in einer **Ecke** seines **Bereichs**. Er war auf einem **Bürostuhl**.",tr:"**Bölgesinin** bir **köşesinde değildi**. Bir **ofis koltuğundaydı**."},
+  {id:"inesm40",name:"Indira",g:"f",hl:[[0,3],[2,3],[4,1]],look:{bg:"#b04a7a",hair:"#f0c860",shirt:"#3a6ad0",style:"bob",skin:"#f0c8a4"},
+   de:"Sie war **nicht** in einer **Ecke** ihres **Bereichs**. Sie war **neben** einem **Wasserspender**.",tr:"**Bölgesinin** bir **köşesinde değildi**. Bir **su sebilinin yanındaydı**."},
+  {id:"jakobm40",name:"Josip",g:"m",hl:[[9,0],[11,4],[11,5]],look:{bg:"#b0703a",hair:"#2a1a14",shirt:"#5a3a8a",style:"curly",mustache:"#2a1a14",goatee:"#2a1a14",skin:"#f0c8a4"},
+   de:"Er war **neben** einem **Regal**.",tr:"Bir **rafın yanındaydı**."},
+  {id:"katjam40",name:"Karima",g:"f",hl:[[10,9],[10,10]],look:{bg:"#9a9a4a",hair:"#2a1a14",shirt:"#b8282a",style:"wavy",skin:"#e0b088"},
+   de:"Sie war **neben** einem **Besprechungstisch**.",tr:"Bir **toplantı masasının yanındaydı**."},
+  {id:"lunam40",name:"Liv",vk:"V",g:"f",victim:true,hl:[],look:{bg:"#7a7470",hair:"#5a3a24",shirt:"#2a3a6a",style:"bun",glasses:"#2a2018",skin:"#f0c8a4"},
+   de:"**Das Opfer.** Sie war **allein mit** dem **Mörder**.",tr:"**Kurban.** **Katille yalnızdı**."}
+ ],
+ solution:{"eleonorem40": [0, 2], "hektorm40": [5, 7], "charlottem40": [8, 10], "danielm40": [7, 6], "inesm40": [3, 1], "alicem40": [11, 0], "jakobm40": [10, 4], "katjam40": [9, 9], "friedrichm40": [1, 8], "gracem40": [4, 11], "benjaminm40": [2, 5], "lunam40": [6, 3]},
+ hintOrder:["eleonorem40", "hektorm40", "charlottem40", "danielm40", "inesm40", "alicem40", "jakobm40", "katjam40", "friedrichm40", "gracem40", "benjaminm40", "lunam40"],
+ hintSteps:[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+ steps:{
+  de:["**E** sitzt in der oberen Reihe auf einem Hocker: nur Zeile 1, Spalte 3.", "**H** sitzt auf einem Bürostuhl, nicht in einer Ecke: nur Zeile 6, Spalte 8.", "**C** steht auf einem Teppich neben einem Kleiderständer: nur Zeile 9, Spalte 11.", "**D** sitzt in einer Ecke auf einem Bürosofa: nur Zeile 8, Spalte 7.", "**I** steht neben einem Wasserspender, nicht in einer Ecke: Zeilen 1 und 6 sowie Spalte 3 sind belegt, also Zeile 4, Spalte 2.", "**A** steht neben einem Kopierer, nicht im Großraumbüro: Spalte 2 ist belegt, also Zeile 12, Spalte 1.", "**J** steht neben einem Regal: Zeile 12 sowie Spalten 1 und 2 sind belegt, also Zeile 11, Spalte 5.", "**K** steht neben dem Besprechungstisch: Zeile 11 und Spalte 11 sind belegt, also Zeile 10, Spalte 10.", "**F** steht neben einer Pflanze: Zeilen 1, 9, 10, 11 sind belegt, also Zeile 2, Spalte 9.", "**G** ist im Privatbüro: frei sind nur Zeilen 3, 5, 7 und Spalten 4, 6, 12 – also Zeile 5, Spalte 12.", "**B** ist im Kopierraum: frei sind nur Zeilen 3, 7 und Spalten 4, 6 – also Zeile 3, Spalte 6.", "Für **L** bleibt Zeile 7, Spalte 4 – in der Rezeption, allein mit **D**. Dimitri ist der Mörder!"],
+  tr:["**E** üst satırda bir taburede: sadece 1. satır 3. sütun.", "**H** bir ofis koltuğunda, köşede değil: sadece 6. satır 8. sütun.", "**C** bir portmantonun yanında halıda: sadece 9. satır 11. sütun.", "**D** bir köşede ofis kanepesinde: sadece 8. satır 7. sütun.", "**I** bir su sebilinin yanında, köşede değil: 1. ve 6. satır ile 3. sütun dolu, o halde 4. satır 2. sütun.", "**A** bir fotokopi makinesinin yanında, açık ofiste değil: 2. sütun dolu, o halde 12. satır 1. sütun.", "**J** bir rafın yanında: 12. satır ile 1. ve 2. sütun dolu, o halde 11. satır 5. sütun.", "**K** toplantı masasının yanında: 11. satır ve 11. sütun dolu, o halde 10. satır 10. sütun.", "**F** bir bitkinin yanında: 1., 9., 10., 11. satır dolu, o halde 2. satır 9. sütun.", "**G** özel ofiste: sadece 3., 5., 7. satır ile 4., 6., 12. sütun boş – o halde 5. satır 12. sütun.", "**B** fotokopi odasında: sadece 3. ve 7. satır ile 4. ve 6. sütun boş – o halde 3. satır 6. sütun.", "**L** için 7. satır 4. sütun kalır – resepsiyonda, **D** ile yalnız. Katil Dimitri!"]
+ },
+ murderer:"danielm40"
+},
+{
  id:"th-1",book:"th",no:1,size:24,pinch:1,noWalls:1,hideObj:1,solPinch:1,noHint:1,treasure:"thx",page:"#f4e8c8",glow:"#f2c24a",
  title:{de:"Die Schatzsuche",tr:"Hazine Avı"},
  intro:{de:"Ahoi! 23 Piraten haben sich auf der Schatzinsel verteilt – und irgendwo ist der Schatz vergraben. Finde heraus, wo jeder Pirat war, dann bleibt nur noch ein Feld übrig.",tr:"Ahoy! 23 korsan hazine adasına dağılmış – ve bir yerde hazine gömülü. Her korsanın nerede olduğunu bul, geriye tek bir kare kalacak."},
@@ -33062,6 +33701,13 @@ const TH_SPEC={"th-1":{c:["#120d06","#f2c24a"],ic:"chest anchor ship",sil:"sea",
 "en-m31":{c:["#0f1214","#9ab0b8"],ic:"book bell key",sil:"city",glow:[195,30,70],glowC:"#eef2f4",part:"dust",partC:"#e8e2d4"},
 "en-m32":{c:["#14100c","#d0a060"],ic:"apple basket coin",sil:"houses",glow:[34,55,62],glowC:"#f8eedc",part:"dust",partC:"#f0e6d0"},
 "en-m33":{c:["#120f16","#a890c8"],ic:"book bell eye",sil:"gables",glow:[270,30,70],glowC:"#f0ecf6",part:"dust",partC:"#ece4f4"},
+"en-m34":{c:["#141018","#e8c890"],ic:"star bell coin",sil:"trees",glow:[40,60,70],glowC:"#fbf2e0",part:"dust",partC:"#f4e6c8"},
+"en-m35":{c:["#10141a","#8ab0c8"],ic:"apple basket coin",sil:"houses",glow:[205,35,68],glowC:"#eef4f8",part:"dust",partC:"#e6eef4"},
+"en-m36":{c:["#141620","#a0a8c8"],ic:"clock card key",sil:"houses",glow:[230,30,70],glowC:"#eef0f8",part:"dust",partC:"#e8ecf4"},
+"en-m37":{c:["#12182a","#a8c0e0"],ic:"mop bubble spray",sil:"houses",glow:[215,40,72],glowC:"#eef4fc",part:"dust",partC:"#e8eef8"},
+"en-m38":{c:["#161420","#c0a8d0"],ic:"shutter sign key",sil:"houses",glow:[280,30,72],glowC:"#f4eef8",part:"dust",partC:"#f0e8f4"},
+"en-m39":{c:["#10121e","#e0c070"],ic:"lantern bulb music",sil:"houses",glow:[45,70,70],glowC:"#fff4d8",part:"dust",partC:"#f4ecd8"},
+"en-m40":{c:["#0e1420","#88b0e0"],ic:"chat phone trash",sil:"houses",glow:[215,55,70],glowC:"#eef4fc",part:"dust",partC:"#e8f0fc"},
 "xm-01":{c:["#0c1428","#ff6a5a"],ic:"star bell gift",sil:"houses",glow:[0,80,65],glowC:"#ffe8e0",part:"snow",partC:"#ffffff"},
 "xm-02":{c:["#101432","#ffd650"],ic:"star gift bell",sil:"houses",glow:[45,90,65],glowC:"#fff6d8",part:"snow",partC:"#ffffff"},
 "on-40":{c:["#0e1018","#ffc22a"],ic:"sign car bus",sil:"city",top:"lights",topC:"#ffd27a",part:"rain",partC:"#c8d8f0"},
