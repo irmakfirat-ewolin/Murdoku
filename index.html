@@ -625,7 +625,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 17.12.2026 · 19:06</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 17.12.2026 · 19:14</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -814,24 +814,22 @@ function ttRules(){
   const num=(x,y,n,vals,kt)=>`<circle cx="${x}" cy="${y}" r="9" stroke="#2b2a33" stroke-width="1"><animate attributeName="fill" values="${vals}" keyTimes="${kt}" dur="${D}s" calcMode="discrete" repeatCount="indefinite"/></circle><text x="${x}" y="${y+4.6}" font-family="system-ui" font-size="13" font-weight="800" text-anchor="middle"><animate attributeName="fill" values="${vals.split(";").map(v=>v==="#ffffff"?"#2b2a33":"#ffffff").join(";")}" keyTimes="${kt}" dur="${D}s" calcMode="discrete" repeatCount="indefinite"/>${n}</text>`;
   const sv=s=>`<svg viewBox="0 0 200 84" class="hr-sv">${s}</svg>`;
   // 1: Zelt direkt daneben ✓ / schräg ✗  (Raster 3×3: Mitten x 80/100/120, y 22/42/62)
-  const r1=sv(grid(70,12,3,3)+T("oak",100,42)+Z(0,0,120,42,.08,.46)+Z(1,2,120,22,.54,.94)+`<g opacity="0">${op(.54,.94)}<rect x="110" y="12" width="20" height="20" fill="none" stroke="#e0383a" stroke-width="1.6" stroke-dasharray="3 2"/></g>`
+  const r1=sv(grid(70,12,3,3)+T("pine",100,42)+Z(0,1,120,42,.08,.46)+Z(0,1,120,22,.54,.94)+`<g opacity="0">${op(.54,.94)}<rect x="110" y="12" width="20" height="20" fill="none" stroke="#e0383a" stroke-width="1.6" stroke-dasharray="3 2"/></g>`
     +lbl(34,40,ttL("daneben","yanında"),.08,.46,"#1c9a4a")+mark(34,56,1,.1,.46)+lbl(166,40,ttL("schräg","çapraz"),.54,.94,"#e0383a")+mark(166,56,0,.56,.94));
   // 2: Zelte berühren sich nicht (Raster 6×3: Mitten x 50..150, y 16/36/56)
-  const r2=sv(grid(10,6,6,3)+T("pine",20,56)+T("birch",60,16)+ZS(3,6,20,36)+Z(0,1,40,16,.08,.46)+ring(20,36,.08,.46)+ring(40,16,.08,.46)
+  const r2=sv(grid(10,6,6,3)+T("pine",20,56)+T("pine",60,16)+ZS(0,1,20,36)+Z(0,1,40,16,.08,.46)+ring(20,36,.08,.46)+ring(40,16,.08,.46)
     +Z(0,1,80,16,.54,.94)+lbl(166,28,ttL("berühren","değiyor"),.08,.46,"#e0383a")+lbl(166,41,ttL("sich ✗","✗"),.08,.46,"#e0383a")+lbl(166,58,ttL("mit Abstand","aralıklı"),.54,.94,"#1c9a4a")+lbl(166,71,"✓",.54,.94,"#1c9a4a"));
   // 3: Zahl = Anzahl Zelte in der Zeile
-  const r3=sv(grid(40,32,6,1)+num(24,42,2,"#ffffff;#ffffff;#1c9a4a;#1c9a4a","0;.5;.6;1")+T("birch",70,42)+T("oak",130,42)+Z(2,3,90,42,.2)+Z(3,5,150,42,.5)
+  const r3=sv(grid(40,32,6,1)+num(24,42,2,"#ffffff;#ffffff;#1c9a4a;#1c9a4a","0;.5;.6;1")+T("pine",70,42)+T("pine",130,42)+Z(0,1,90,42,.2)+Z(0,1,150,42,.5)
     +lbl(70,22,ttL("1 Zelt","1 çadır"),.2,.5)+lbl(150,22,ttL("2 Zelte = 2 ✓","2 çadır = 2 ✓"),.5,.96,"#1c9a4a"));
-  // A: tippen = Vermutung, lang drücken = Zelt
-  const ghost=(x,y,t0,t1)=>`<g opacity="0">${op(t0,t1)}<g transform="translate(${x} ${y}) scale(1.9)" opacity=".4">${ttTent(0,1,0,0)}</g><circle cx="${x+8}" cy="${y-8}" r="5" fill="#fff" stroke="#2b2a33" stroke-width=".8"/><text x="${x+8}" y="${y-5}" font-family="system-ui" font-size="8" font-weight="800" text-anchor="middle" fill="#2b2a33">?</text></g>`;
-  const hold=`<circle cx="100" cy="42" r="13" fill="none" stroke="#ff8a20" stroke-width="2.4" stroke-dasharray="82" stroke-dashoffset="82" opacity="0"><animate attributeName="stroke-dashoffset" values="82;82;0;0;82" keyTimes="0;.5;.7;.96;1" dur="${D}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.5;.51;.7;.71;1" dur="${D}s" repeatCount="indefinite"/></circle>`;
-  const u1=sv(grid(90,32,1,1)+ghost(100,42,.18,.5)+Z(0,1,100,42,.7)+hold
-    +lbl(42,40,ttL("1× tippen","1× dokun"),.18,.5)+lbl(42,54,ttL("= Vermutung","= tahmin"),.18,.5)+lbl(160,40,ttL("lang drücken","uzun bas"),.6,.96)+lbl(160,54,ttL("= Zelt","= çadır"),.7,.96,"#1c9a4a")
-    +fing([[100,90],[100,40],[100,40],[100,90],[100,40],[100,40],[100,90]],[0,.12,.2,.34,.48,.72,1]));
+  // A: tippen = Zelt
+  const u1=sv(grid(90,32,1,1)+Z(0,1,100,42,.25,.6)+`<g opacity="0">${op(.62)}<path d="M94 36l12 12M106 36l-12 12" stroke="#4a6a2e" stroke-width="2.4" stroke-linecap="round"/></g>`
+    +lbl(42,40,ttL("1× tippen","1× dokun"),.25,.6)+lbl(42,54,ttL("= Zelt","= çadır"),.25,.6,"#1c9a4a")+lbl(160,40,ttL("nochmal","tekrar"),.62)+lbl(160,54,ttL("= Gras","= çimen"),.62)
+    +fing([[100,90],[100,42],[100,90],[100,90],[100,42],[100,90],[100,90]],[0,.15,.3,.45,.58,.7,1]));
   // B: Wischen = Gras
   const u2=sv(grid(30,32,7,1)+[0,1,2,3,4,5].map(i=>`<g opacity="0">${op(.15+i*.09)}<path d="M${46+i*20} 38l8 8M${54+i*20} 38l-8 8" stroke="#4a8a2e" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>`).join("")+fing([[50,90],[50,40],[150,40],[150,40],[170,90]],[0,.12,.7,.8,1])+lbl(100,20,ttL("wischen = Gras (×)","kaydır = çimen (×)"),.15));
   // C: Zahl grün = stimmt, rot = zu viele
-  const u3=sv(grid(40,32,6,1)+num(24,42,1,"#ffffff;#ffffff;#1c9a4a;#1c9a4a;#e0383a;#e0383a","0;.16;.18;.5;.52;1")+T("pine",70,42)+T("oak",130,42)+Z(1,6,90,42,.16)+Z(0,2,110,42,.5)+ring(90,42,.5)+ring(110,42,.5)
+  const u3=sv(grid(40,32,6,1)+num(24,42,1,"#ffffff;#ffffff;#1c9a4a;#1c9a4a;#e0383a;#e0383a","0;.16;.18;.5;.52;1")+T("pine",70,42)+T("pine",130,42)+Z(0,1,90,42,.16)+Z(0,1,110,42,.5)+ring(90,42,.5)+ring(110,42,.5)
     +lbl(90,20,ttL("1 Zelt: grün ✓","1 çadır: yeşil ✓"),.16,.5,"#1c9a4a")+lbl(110,78,ttL("2 Zelte: rot = zu viele","2 çadır: kırmızı = fazla"),.5,.96,"#e0383a"));
   const o=document.createElement("div");o.className="hs-ov hs-rul tt-rul";
   const it=(svg,no,de,tr)=>`<div class="hr-it">${svg}<div class="hr-tx"><b>${no}</b><span>${ttL(de,tr)}</span></div></div>`;
@@ -842,7 +840,7 @@ function ttRules(){
    ${it(r2,2,"Zelte dürfen sich <b>nicht berühren</b> – weder nebeneinander noch übereinander noch <b>schräg</b>.","Çadırlar birbirine <b>değemez</b> – yan yana, üst üste ya da <b>çapraz</b> bile olmaz.")}
    ${it(r3,3,"Die <b>Zahlen</b> am Rand sagen, wie viele Zelte in dieser <b>Zeile</b> bzw. <b>Spalte</b> stehen.","Kenardaki <b>sayılar</b>, o <b>satırda</b> veya <b>sütunda</b> kaç çadır olduğunu söyler.")}
    <h3>${ttL("Bedienung","Kullanım")}</h3>
-   ${it(u1,"A","<b>Einmal tippen</b> = Vermutung (blasses Zelt mit ?). <b>Lang drücken</b> = Zelt setzen. Weiteres Tippen: Vermutung → Gras (×) → leer.","<b>Tahmin etmek</b> için bir kere bas (soluk çadır ve ?). <b>Çadır koymak</b> için uzun basılı tut. Tekrar basınca: tahmin → çimen (×) → boş.")}
+   ${it(u1,"A","<b>Einmal tippen</b> = Zelt setzen. Nochmal tippen = Gras (×), dann wieder leer.","<b>Bir kere dokun</b> = çadır koy. Tekrar dokun = çimen (×), sonra tekrar boş.")}
    ${it(u2,"B","<b>Wischen:</b> Über leere Felder ziehen markiert sie als Gras – dort kann kein Zelt stehen.","<b>Kaydır:</b> Boş karelerin üzerinden geçince çimen olarak işaretlenir – oraya çadır gelemez.")}
    ${it(u3,"C","<b>Farben lesen:</b> Zahl grün = stimmt, rot = zu viele Zelte. Ein roter Ring heißt: Zelte berühren sich.","<b>Renkleri oku:</b> Sayı yeşil = doğru, kırmızı = fazla çadır. Kırmızı halka: çadırlar birbirine değiyor.")}
    <h3>${ttL("Die Knöpfe","Düğmeler")}</h3>
@@ -857,11 +855,11 @@ function ttRules(){
 /* ---------- Spiel ---------- */
 function openTents(id){
   const L=TT.lv.find(l=>l.id===id);if(!L)return;const S=ttSea(L.no),W=L.w,H=L.h;
-  const tree={};L.t.forEach(([r,c],i)=>tree[r+","+c]=TT_SEA[(L.no-1)%4].trees[ttH(r,c,L.no)%S.trees.length]);
+  const TK=S.trees[Math.floor((L.no-1)/4)%S.trees.length],TST=(L.no-1)%4,TCI=[0,2,1,3,4,5,6,7][Math.floor((L.no-1)/4)%8];const tree={};L.t.forEach(([r,c],i)=>tree[r+","+c]=TK);
   let st={};try{st=JSON.parse(localStorage.getItem(ttPK(id))||"{}")}catch(e){st={}}
   const hist=[];const SK=ttSK(id);let won=!!ttDoneMap()[id],shown=localStorage.getItem(SK)==="1";if(shown)won=true;const used=()=>!!localStorage.getItem(SK);
   const ov=document.createElement("div");ov.className="hs-ov tt-game";ov.style.cssText=`--tacc:${S.acc}`;
-  ov.innerHTML=`${ttScene(S,L.no)}<div class="hs-top"><button class="hs-pill hs-back">‹ ${ttL("Menü","Menü")}</button><div class="hs-tt"><b>${ttL("Zelte","Çadırlar")} #${L.no}</b><small>${W}×${H} · ${ttL(S.n[0],S.n[1])}</small></div><span class="hs-pill hs-ghost">‹ ${ttL("Menü","Menü")}</span></div><div class="hs-tools"><button class="hs-tb hs-undo"><i>↶</i><span>${ttL("Rückgängig","Geri al")}</span></button><button class="hs-tb hs-rs"><i>⟲</i><span>${ttL("Neustart","Baştan")}</span></button><button class="hs-tb hs-sol"><i>💡</i><span>${ttL("Lösung","Çözüm")}</span></button><button class="hs-tb hs-q"><i>?</i><span>${ttL("Regeln","Kurallar")}</span></button></div><div class="hs-wrap"><svg class="tt-svg" viewBox="-11 -11 ${W*10+13} ${H*10+13}"></svg></div><div class="hs-msg"></div><div class="hs-foot">${ttL("1× tippen: Vermutung · lang drücken: Zelt · wischen: Gras","1× dokun: tahmin · uzun bas: çadır · kaydır: çimen")}</div>`;
+  ov.innerHTML=`${ttScene(S,L.no)}<div class="hs-top"><button class="hs-pill hs-back">‹ ${ttL("Menü","Menü")}</button><div class="hs-tt"><b>${ttL("Zelte","Çadırlar")} #${L.no}</b><small>${W}×${H} · ${ttL(S.n[0],S.n[1])}</small></div><span class="hs-pill hs-ghost">‹ ${ttL("Menü","Menü")}</span></div><div class="hs-tools"><button class="hs-tb hs-undo"><i>↶</i><span>${ttL("Rückgängig","Geri al")}</span></button><button class="hs-tb hs-rs"><i>⟲</i><span>${ttL("Neustart","Baştan")}</span></button><button class="hs-tb hs-sol"><i>💡</i><span>${ttL("Lösung","Çözüm")}</span></button><button class="hs-tb hs-q"><i>?</i><span>${ttL("Regeln","Kurallar")}</span></button></div><div class="hs-wrap"><svg class="tt-svg" viewBox="-11 -11 ${W*10+13} ${H*10+13}"></svg></div><div class="hs-msg"></div><div class="hs-foot">${ttL("tippen: Zelt → Gras → leer · wischen: Gras","dokun: çadır → çimen → boş · kaydır: çimen")}</div>`;
   document.body.appendChild(ov);
   const svg=ov.querySelector(".tt-svg"),msg=ov.querySelector(".hs-msg");
   const k=(r,c)=>r+","+c;
@@ -885,20 +883,18 @@ function openTents(id){
       if(tree[kk]){s+=ttTree(tree[kk],x,y);continue;}
       const v=st[kk];
       if(v===2)s+=`<path d="M${x-1.6} ${y-1.6}l3.2 3.2M${x+1.6} ${y-1.6}l-3.2 3.2" class="tt-x"/>`;
-      if(v===3){const h=ttH(r,c,L.no+11);s+=ttTent(h%4,(h>>3)%8,x,y,` opacity=".38"`)+`<circle cx="${x+3}" cy="${y-3}" r="1.9" fill="#fff" stroke="#2b2a33" stroke-width=".3"/><text x="${x+3}" y="${y-1.9}" class="tt-q">?</text>`;}
-      if(v===1){const h=ttH(r,c,L.no+11);s+=ttTent(h%4,(h>>3)%8,x,y,won?` class="tt-won"`:"");if(bad.has(kk))s+=`<circle cx="${x}" cy="${y}" r="4.7" class="tt-bad"/>`;}
+            if(v===1){s+=ttTent(TST,TCI,x,y,won?` class="tt-won"`:"");if(bad.has(kk))s+=`<circle cx="${x}" cy="${y}" r="4.7" class="tt-bad"/>`;}
     }
     svg.innerHTML=s;}
   const cellAt=e=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);const c=Math.floor(p.x/10),r=Math.floor(p.y/10);return (r>=0&&c>=0&&r<H&&c<W)?[r,c]:null;};
   let drag=null,lp=null;
   const setv=(kk,v)=>{if(v)st[kk]=v;else delete st[kk];};
   svg.addEventListener("pointerdown",e=>{if(won)return;const p=cellAt(e);if(!p||tree[k(...p)])return;e.preventDefault();const kk=k(...p);
-    drag={start:kk,last:kk,moved:false,long:false};clearTimeout(lp);
-    lp=setTimeout(()=>{if(!drag||drag.moved)return;drag.long=true;hist.push(JSON.stringify(st));setv(kk,st[kk]===1?0:1);if(navigator.vibrate)navigator.vibrate(25);save();draw();check();},450);});
+    drag={start:kk,last:kk,moved:false,long:false};});
   svg.addEventListener("pointermove",e=>{if(!drag||won)return;const p=cellAt(e);if(!p)return;const kk=k(...p);if(kk===drag.last)return;drag.last=kk;
     if(!drag.moved){drag.moved=true;clearTimeout(lp);if(drag.long)return;hist.push(JSON.stringify(st));if(!st[drag.start])st[drag.start]=2;}
     if(drag.long||tree[kk]||st[kk])return;st[kk]=2;save();draw();});
-  const end=()=>{clearTimeout(lp);if(drag&&!drag.moved&&!drag.long&&!won){const kk=drag.start,cur=st[kk]||0;hist.push(JSON.stringify(st));setv(kk,cur===0?3:cur===3?2:0);save();draw();check();}else if(drag&&drag.moved)save();drag=null;};
+  const end=()=>{clearTimeout(lp);if(drag&&!drag.moved&&!drag.long&&!won){const kk=drag.start,cur=st[kk]||0;hist.push(JSON.stringify(st));setv(kk,cur===0?1:cur===1?2:0);save();draw();check();}else if(drag&&drag.moved)save();drag=null;};
   svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",()=>{clearTimeout(lp);drag=null;});
   svg.addEventListener("contextmenu",e=>e.preventDefault());
   function close(){ov.remove();renderHome();}
@@ -47645,17 +47641,17 @@ function showMsg(q){return new Promise(r=>modal(`<p>${q}</p><button class="btn" 
 async function adminAct(a,k,u){const name=u?u.vn+(u.nn?" "+u.nn:""):k;
   if(a==="ok"||a==="rejected"||a==="blocked"){await sSet("murdoku/users/"+k+"/status",a);return showAdmin();}
   if(a==="del"){if(!await askYes(A(`${name} wirklich löschen? Konto und Spielstand werden entfernt.`,`${name} silinsin mi? Hesap ve ilerleme kaldırılır.`)))return;await sDel("murdoku/users/"+k);await sDel("murdoku/players/"+k);return showAdmin();}
-  if(a==="resetAll"){if(!await askYes(A(`Ganzen Spielstand von ${name} zurücksetzen?`,`${name} adlı kullanıcının tüm ilerlemesi sıfırlansın mı?`)))return;await sDel("murdoku/players/"+k);try{Object.keys(localStorage).filter(x=>x.startsWith("mk_b_"+k+"_")||x.startsWith("hs_p_"+k+"_")||x.startsWith("hs_sol_"+k+"_")||x==="hs_done_"+k).forEach(x=>localStorage.removeItem(x));}catch(e){}if(curUser&&curUser.key===k)setUser(curUser);return showAdmin();}
+  if(a==="resetAll"){if(!await askYes(A(`Ganzen Spielstand von ${name} zurücksetzen?`,`${name} adlı kullanıcının tüm ilerlemesi sıfırlansın mı?`)))return;await sDel("murdoku/players/"+k);try{Object.keys(localStorage).filter(x=>x.startsWith("mk_b_"+k+"_")||x.startsWith("hs_p_"+k+"_")||x.startsWith("hs_sol_"+k+"_")||x.startsWith("tt_p_"+k+"_")||x.startsWith("tt_sol_"+k+"_")||x==="tt_done_"+k||x==="hs_done_"+k).forEach(x=>localStorage.removeItem(x));}catch(e){}if(curUser&&curUser.key===k)setUser(curUser);return showAdmin();}
   if(a==="pw"){const pw=await askText(A(`Neues Passwort für ${name}:`,`${name} için yeni şifre:`));if(!pw)return;if(pw.length<4)return showMsg(A("Mindestens 4 Zeichen.","En az 4 karakter."));await sSet("murdoku/users/"+k+"/pw",await pwHash(k,pw));await sSet("murdoku/users/"+k+"/pwv",pw);await showMsg(A(`Neues Passwort gesetzt. ${u.vn} kann sich jetzt mit »${pw}« anmelden.`,`Yeni şifre ayarlandı. ${u.vn} artık »${pw}« ile giriş yapabilir.`));return;}
-  if(a==="reset1"){const pl=await sGet("murdoku/players/"+k)||{};const ids=[...new Set([...Object.keys(pl.solved||{}),...Object.keys(pl.seen||{}),...Object.keys(pl.ev||{}),...Object.keys(pl.hs||{})])];
+  if(a==="reset1"){const pl=await sGet("murdoku/players/"+k)||{};const ids=[...new Set([...Object.keys(pl.solved||{}),...Object.keys(pl.seen||{}),...Object.keys(pl.ev||{}),...Object.keys(pl.hs||{}),...Object.keys(pl.tt||{})])];
     if(!ids.length)return showMsg(A(`${name} hat noch kein Rätsel gespielt.`,`${name} henüz bulmaca oynamadı.`));
-    const st=id=>/^hs-/.test(id)?(pl.hs[id]&&pl.hs[id].s!=null?`<span class="stt ok">${A("gelöst","çözüldü")} ${pl.hs[id].s===5?"★5":"💡"}</span>`:`<span class="stt pending">${A("begonnen","başlandı")}${pl.hs[id].u?" 💡":""}</span>`):pl.solved&&pl.solved[id]?`<span class="stt ok">${A("gelöst","çözüldü")}</span>`:`<span class="stt pending">${A("begonnen","başlandı")}</span>`;
+    const st=id=>/^(hs|tt)-/.test(id)?((P=>P&&P.s!=null?`<span class="stt ok">${A("gelöst","çözüldü")} ${P.s===5?"★5":"💡"}</span>`:`<span class="stt pending">${A("begonnen","başlandı")}${P&&P.u?" 💡":""}</span>`)((/^hs-/.test(id)?pl.hs:pl.tt)[id])):0?(pl.hs[id]&&pl.hs[id].s!=null?`<span class="stt ok">${A("gelöst","çözüldü")} ${pl.hs[id].s===5?"★5":"💡"}</span>`:`<span class="stt pending">${A("begonnen","başlandı")}${pl.hs[id].u?" 💡":""}</span>`):pl.solved&&pl.solved[id]?`<span class="stt ok">${A("gelöst","çözüldü")}</span>`:`<span class="stt pending">${A("begonnen","başlandı")}</span>`;
     modal(`<h2>↺ ${A("Rätsel zurücksetzen","Bulmacayı sıfırla")}</h2><p>${name}</p>${pzTree("r1:"+k,ids.filter(i=>lvById(i)).map(i=>({id:i,html:`<div class="prow"><b>${lvName(i)}</b> ${st(i)}<div class="acts"><button data-r1="${i}">↺ ${A("Zurücksetzen","Sıfırla")}</button></div></div>`})))}<div style="text-align:center"><button class="btn sec" id="rsNo">${A("Zurück","Geri")}</button></div>`,()=>{
       bindPzTree();$("rsNo").onclick=()=>showAdmin();document.querySelectorAll("[data-r1]").forEach(b=>b.onclick=async()=>{const id=b.dataset.r1;if(!await askYes(A(`»${lvName(id)}« für ${name} wirklich zurücksetzen?`,`»${lvName(id)}« ${name} için sıfırlansın mı?`)))return adminAct("reset1",k,u);
         await resetPuzzle(k,id);adminAct("reset1",k,u);});},"wide");}}
 
 /* ============ ETAPPE 3: STATISTIK, RANGLISTE, FEHLER, INFO ============ */
-const lvById=id=>LEVELS.find(l=>l.id===id)||(typeof HS!=="undefined"&&/^hs-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"hs",chap:HS.ch.find(c=>L.no>=c.from&&L.no<=c.to).no,title:{de:"Hashi "+L.w+"×"+L.h,tr:"Hashi "+L.w+"×"+L.h}})(HS.lv.find(l=>l.id===id)):undefined);
+const lvById=id=>LEVELS.find(l=>l.id===id)||(typeof HS!=="undefined"&&/^hs-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"hs",chap:HS.ch.find(c=>L.no>=c.from&&L.no<=c.to).no,title:{de:"Hashi "+L.w+"×"+L.h,tr:"Hashi "+L.w+"×"+L.h}})(HS.lv.find(l=>l.id===id)):(typeof TT!=="undefined"&&/^tt-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"tt",chap:0,title:{de:"Zelte "+L.w+"×"+L.h,tr:"Çadırlar "+L.w+"×"+L.h}})(TT.lv.find(l=>l.id===id)):undefined));
 function lvName(id){const l=lvById(id);if(!l)return id+" "+A("(entfernt)","(kaldırıldı)");const bk=BOOKS.find(b=>b.id===l.book);if((l.book==="on"||l.book==="en")&&bk&&bk.chapters){const ch=bk.chapters.find(c=>c.no===l.chap);return loc(bk)+" · "+(ch?loc(ch):"")+" · "+loc(l.title);}return (bk?loc(bk):l.book)+" · "+(l.no||"P")+" "+loc(l.title);}
 function lvCat(id){const l=lvById(id);if(!l)return "?";const bk=BOOKS.find(b=>b.id===l.book);let c=bk?loc(bk):l.book;if(bk&&bk.chapters&&l.chap){const ch=bk.chapters.find(x=>x.no===l.chap);if(ch)c+=" – "+loc(ch);}return c;}
 function perStart(p){const d=new Date();d.setHours(0,0,0,0);if(p==="day")return d.getTime();if(p==="week"){const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getTime();}if(p==="month"){d.setDate(1);return d.getTime();}return 0;}
@@ -47726,7 +47722,7 @@ function bindPzTree(){document.querySelectorAll(".pzT").forEach(T=>{const inp=T.
     T.querySelectorAll(".pzr").forEach(r=>r.classList.toggle("hid",!!q&&!(r.dataset.q.split(" ")[0]===q||r.dataset.q.includes(q))));
     T.querySelectorAll(".cl").forEach(c=>c.classList.toggle("hid",!!q&&!c.querySelector(".pzr:not(.hid)")));};
   inp.oninput=run;run();});}
-async function resetPuzzle(k,id){if(/^hs-/.test(id)){await sDel("murdoku/players/"+k+"/hs/"+id);try{[hsPK(id,k),hsSK(id,k)].forEach(x=>localStorage.removeItem(x));const dm=JSON.parse(localStorage.getItem("hs_done_"+k)||"{}");delete dm[id];localStorage.setItem("hs_done_"+k,JSON.stringify(dm));}catch(e){}if(curUser&&curUser.key===k)setUser(curUser);return;}await sDel("murdoku/players/"+k+"/solved/"+id);await sDel("murdoku/players/"+k+"/seen/"+id);await sDel("murdoku/players/"+k+"/ev/"+id);try{localStorage.removeItem("mk_b_"+k+"_"+id);}catch(e){}if(curUser&&curUser.key===k)setUser(curUser);}
+async function resetPuzzle(k,id){if(/^tt-/.test(id)){await sDel("murdoku/players/"+k+"/tt/"+id);try{[ttPK(id,k),ttSK(id,k)].forEach(x=>localStorage.removeItem(x));const dm=JSON.parse(localStorage.getItem("tt_done_"+k)||"{}");delete dm[id];localStorage.setItem("tt_done_"+k,JSON.stringify(dm));}catch(e){}if(curUser&&curUser.key===k)setUser(curUser);return;}if(/^hs-/.test(id)){await sDel("murdoku/players/"+k+"/hs/"+id);try{[hsPK(id,k),hsSK(id,k)].forEach(x=>localStorage.removeItem(x));const dm=JSON.parse(localStorage.getItem("hs_done_"+k)||"{}");delete dm[id];localStorage.setItem("hs_done_"+k,JSON.stringify(dm));}catch(e){}if(curUser&&curUser.key===k)setUser(curUser);return;}await sDel("murdoku/players/"+k+"/solved/"+id);await sDel("murdoku/players/"+k+"/seen/"+id);await sDel("murdoku/players/"+k+"/ev/"+id);try{localStorage.removeItem("mk_b_"+k+"_"+id);}catch(e){}if(curUser&&curUser.key===k)setUser(curUser);}
 // Admin-Ansicht erweitern
 async function showAdmin2(){const D=await loadAll();D.reps={};Object.values(D.reports).forEach(r=>{if(r.status!=="done")D.reps[r.user]=1;});
   const pend=Object.values(D.users).filter(u=>u.status==="pending").length,openR=Object.values(D.reports).filter(r=>r.status!=="done").length,newR=Object.values(D.reports).filter(r=>r.status==="open").length;
