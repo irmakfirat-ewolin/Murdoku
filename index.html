@@ -650,7 +650,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 18.12.2026 · 17:57</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 18.12.2026 · 21:08</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -851,12 +851,11 @@ function openMosaik(id){
     for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=st[k(r,c)],x=c*10,y=r*10;
       if(v===1){const dl=won?((r+c)*.035).toFixed(2):0;s+=`<rect x="${x+.35}" y="${y+.35}" width="9.3" height="9.3" rx="${won?.4:1.2}" fill="${won?`url(#msg${L.no})`:T.fill}"${won?` class="ms-rev" style="animation-delay:${dl}s"`:""}/>${won?"":`<rect x="${x+1.2}" y="${y+1.2}" width="7.6" height="2" rx="1" fill="${T.hi}" opacity=".45"/>`}`;}
       else if(v===2&&!won)s+=`<path d="M${x+3} ${y+3}l4 4M${x+7} ${y+3}l-4 4" stroke="#8a8aa0" stroke-width=".7" stroke-linecap="round"/>`;}
-    if(!won){for(let c=1;c<N;c++)s+=`<line x1="${c*10}" y1="0" x2="${c*10}" y2="${N*10}" stroke="#2b2a33" stroke-opacity=".22" stroke-width=".3"/>`;
-      for(let r=1;r<N;r++)s+=`<line x1="0" y1="${r*10}" x2="${N*10}" y2="${r*10}" stroke="#2b2a33" stroke-opacity=".22" stroke-width=".3"/>`;}
+    {const go=won?.15:.22;for(let c=1;c<N;c++)s+=`<line x1="${c*10}" y1="0" x2="${c*10}" y2="${N*10}" stroke="#2b2a33" stroke-opacity="${go}" stroke-width=".3"/>`;
+      for(let r=1;r<N;r++)s+=`<line x1="0" y1="${r*10}" x2="${N*10}" y2="${r*10}" stroke="#2b2a33" stroke-opacity="${go}" stroke-width=".3"/>`;}
     for(let r=0;r<N;r++)for(let c=0;c<N;c++){const ch=L.g[r][c];if(ch===".")continue;const n=+ch;let f=0,u=0;
       for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const rr=r+a,cc=c+b;if(rr<0||cc<0||rr>=N||cc>=N)continue;const v=st[k(rr,cc)];if(v===1)f++;else if(v!==2)u++;}
       const cl=won?"":f>n||f+u<n?"bad":f===n?"ok":"";const on=st[k(r,c)]===1;
-      if(won)continue;
       if(cl)s+=`<rect x="${c*10+1.3}" y="${r*10+1.3}" width="7.4" height="7.4" rx="3.7" fill="${cl==="ok"?"#2eae5a":"#e0383a"}" opacity="${on?1:.9}"/>`;
       s+=`<text x="${c*10+5}" y="${r*10+6.6}" class="ms-n" fill="${cl||on?"#fff":"#2b2a33"}">${n}</text>`;}
     svg.innerHTML=s;svg.classList.toggle("ms-won",won);}
@@ -1053,10 +1052,10 @@ function openKetten(id){
       if(won){const dl=((X+Y)/10*.03).toFixed(2);s+=`<rect x="${X}" y="${Y}" width="10" height="10" fill="url(#ktg${L.no})" class="ms-rev" style="animation-delay:${dl}s"/>`;}
       else if(p.d)s+=`<rect x="${X+.3}" y="${Y+.3}" width="9.4" height="9.4" rx="1" fill="${T.fill}"/>`;
       else s+=`<rect x="${X+.6}" y="${Y+.6}" width="8.8" height="8.8" rx="1.4" fill="${T.hi}" opacity="${act?.55:.4}"/>`;});});
-    if(!won){for(let c=1;c<C;c++)s+=`<line x1="${c*10}" y1="0" x2="${c*10}" y2="${R*10}" stroke="#2b2a33" stroke-opacity=".22" stroke-width=".3"/>`;
-      for(let r=1;r<R;r++)s+=`<line x1="0" y1="${r*10}" x2="${C*10}" y2="${r*10}" stroke="#2b2a33" stroke-opacity=".22" stroke-width=".3"/>`;
+    {const go=won?.14:.22;for(let c=1;c<C;c++)s+=`<line x1="${c*10}" y1="0" x2="${c*10}" y2="${R*10}" stroke="#2b2a33" stroke-opacity="${go}" stroke-width=".3"/>`;
+      for(let r=1;r<R;r++)s+=`<line x1="0" y1="${r*10}" x2="${C*10}" y2="${r*10}" stroke="#2b2a33" stroke-opacity="${go}" stroke-width=".3"/>`;
       P.forEach((p,i)=>{if(p.c.length<2)return;const d="M"+p.c.map(x=>cx(x)+" "+cy(x)).join("L");
-        s+=p.d?`<path d="${d}" fill="none" stroke="${T.hi}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`:`<path d="${d}" fill="none" stroke="${T.fill}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${cx(p.c[p.c.length-1])}" cy="${cy(p.c[p.c.length-1])}" r="1.8" fill="${T.fill}"/>`;});
+        s+=won?`<path d="${d}" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`:p.d?`<path d="${d}" fill="none" stroke="${T.hi}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`:`<path d="${d}" fill="none" stroke="${T.fill}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${cx(p.c[p.c.length-1])}" cy="${cy(p.c[p.c.length-1])}" r="1.8" fill="${T.fill}"/>`;});
       for(let i=0;i<NC;i++){const n=NUM[i];if(!n)continue;const o=OWN[i],dn=o>=0&&P[o].d;
         s+=`<text x="${cx(i)}" y="${cy(i)+2.1}" class="ms-n${n>9?" kt-n2":""}" fill="${dn?"#fff":"#2b2a33"}">${n}</text>`;}}
     svg.innerHTML=s;svg.classList.toggle("ms-won",won);}
@@ -49108,12 +49107,13 @@ async function adminAct(a,k,u){const name=u?u.vn+(u.nn?" "+u.nn:""):k;
         await resetPuzzle(k,id);adminAct("reset1",k,u);});},"wide");}}
 
 /* ============ ETAPPE 3: STATISTIK, RANGLISTE, FEHLER, INFO ============ */
-const lvById=id=>LEVELS.find(l=>l.id===id)||(typeof HS!=="undefined"&&/^hs-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"hs",chap:HS.ch.find(c=>L.no>=c.from&&L.no<=c.to).no,title:{de:"Hashi "+L.w+"×"+L.h,tr:"Hashi "+L.w+"×"+L.h}})(HS.lv.find(l=>l.id===id)):(typeof TT!=="undefined"&&/^tt-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"tt",chap:0,title:{de:"Zelte "+L.w+"×"+L.h,tr:"Çadırlar "+L.w+"×"+L.h}})(TT.lv.find(l=>l.id===id)):(typeof MS!=="undefined"&&/^ms-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"ms",chap:0,title:{de:"Mosaik #"+L.no,tr:"Mozaik #"+L.no}})(MS.lv.find(l=>l.id===id)):(typeof KT!=="undefined"&&/^kt-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"kt",chap:0,title:{de:"Ketten #"+L.no,tr:"Zincir #"+L.no}})(KT.lv.find(l=>l.id===id)):undefined))));
-function lvName(id){const l=lvById(id);if(!l)return id+" "+A("(entfernt)","(kaldırıldı)");const bk=BOOKS.find(b=>b.id===l.book);if((l.book==="on"||l.book==="en")&&bk&&bk.chapters){const ch=bk.chapters.find(c=>c.no===l.chap);return loc(bk)+" · "+(ch?loc(ch):"")+" · "+loc(l.title);}return (bk?loc(bk):l.book)+" · "+(l.no||"P")+" "+loc(l.title);}
+const lvById=id=>LEVELS.find(l=>l.id===id)||(typeof HS!=="undefined"&&/^hs-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"hs",chap:HS.ch.find(c=>L.no>=c.from&&L.no<=c.to).no,title:{de:"Hashi "+L.w+"×"+L.h,tr:"Hashi "+L.w+"×"+L.h}})(HS.lv.find(l=>l.id===id)):(typeof TT!=="undefined"&&/^tt-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"tt",chap:0,title:{de:"Zelte "+L.w+"×"+L.h,tr:"Çadırlar "+L.w+"×"+L.h}})(TT.lv.find(l=>l.id===id)):(typeof MS!=="undefined"&&/^ms-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"ms",chap:0,title:{de:"Mosaik #"+L.no,tr:"Mozaik #"+L.no}})(MS.lv.find(l=>l.id===id)):(typeof KT!=="undefined"&&/^kt-/.test(id)?(L=>L&&{id:L.id,no:L.no,book:"kt",chap:0,title:(p=>({de:["Leicht","Mittel","Schwer"][L.d]+" #"+p,tr:["Kolay","Orta","Zor"][L.d]+" #"+p}))(KT.lv.filter(l=>l.d===L.d).indexOf(L)+1)})(KT.lv.find(l=>l.id===id)):undefined))));
+function lvName(id){const l=lvById(id);if(!l)return id+" "+A("(entfernt)","(kaldırıldı)");const bk=BOOKS.find(b=>b.id===l.book);if((l.book==="on"||l.book==="en")&&bk&&bk.chapters){const ch=bk.chapters.find(c=>c.no===l.chap);return loc(bk)+" · "+(ch?loc(ch):"")+" · "+loc(l.title);}if(l.book==="kt")return (bk?loc(bk):l.book)+" · "+loc(l.title);return (bk?loc(bk):l.book)+" · "+(l.no||"P")+" "+loc(l.title);}
 function lvCat(id){const l=lvById(id);if(!l)return "?";const bk=BOOKS.find(b=>b.id===l.book);let c=bk?loc(bk):l.book;if(bk&&bk.chapters&&l.chap){const ch=bk.chapters.find(x=>x.no===l.chap);if(ch)c+=" – "+loc(ch);}return c;}
 function perStart(p){const d=new Date();d.setHours(0,0,0,0);if(p==="day")return d.getTime();if(p==="week"){const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getTime();}if(p==="month"){d.setDate(1);return d.getTime();}return 0;}
 const PERS=()=>[["day",A("Heute","Bugün")],["week",A("Diese Woche","Bu hafta")],["month",A("Dieser Monat","Bu ay")],["all",A("Gesamt","Toplam")]];
 function calcStats(pl,per){pl=pl||{};const t0=perStart(per||"all"),N=LEVELS.length,ids=new Set(LEVELS.map(l=>l.id));
+  const XS=[],XO=[];let XN=0;try{[["hs",HS.lv.length],["tt",TT.lv.length],["ms",MS.lv.length],["kt",KT.lv.length]].forEach(([b,n])=>{XN+=n;Object.entries(pl[b]||{}).forEach(([id,o])=>{if(!o||!lvById(id))return;if(o.s!=null)XS.push({id,s:o.s,ts:o.t||0,start:o.st||0,c:o.s===5?"g":"r",sol:o.u?1:0,ev:{open:o.st||0,sol:o.u?1:0}});else XO.push({id,open:o.st||0,sol:o.u?1:0});});});}catch(er){}
   const sv=Object.entries(pl.solved||{}).filter(([id])=>ids.has(id)),ev=Object.entries(pl.ev||{}).filter(([id])=>ids.has(id));
   const inP=x=>(x||0)>=t0, svP=sv.filter(([,v])=>t0===0||inP(v.ts));
   const col=v=>v.c||(v.h?"y":"g");
@@ -49124,9 +49124,12 @@ function calcStats(pl,per){pl=pl||{};const t0=perStart(per||"all"),N=LEVELS.leng
     sols:ev.filter(([,e])=>e.sol&&(t0===0||inP(e.sol))).length,
     hintPz:svP.filter(([,v])=>col(v)==="y").length,solPz:svP.filter(([,v])=>col(v)==="r").length,
     solvedAll,stAll,N,pct:N?Math.round(solvedAll/N*1000)/10:0,maxSt:N*5};
+  {const xp=XS.filter(v=>t0===0||inP(v.ts));r.n+=xp.length;r.g+=xp.filter(v=>v.c==="g").length;r.r+=xp.filter(v=>v.c==="r").length;r.solPz+=xp.filter(v=>v.c==="r").length;r.stars+=xp.reduce((a,v)=>a+v.s,0);r.att+=xp.length;r.sols+=XS.concat(XO).filter(v=>v.sol).length;
+   r.solvedAll+=XS.length;r.stAll+=XS.reduce((a,v)=>a+v.s,0);r.N+=XN;r.maxSt=r.N*5;r.pct=r.N?Math.round(r.solvedAll/r.N*1000)/10:0;}
   r.avgT=r.n?Math.round(r.time/r.n):0;r.avgAtt=r.n?Math.round(r.att/r.n*10)/10:0;r.rate=r.n?Math.round(r.g/r.n*100):0;
   r.list=sv.map(([id,v])=>Object.assign({id},v,{ev:(pl.ev||{})[id]||{}})).sort((a,b)=>(b.ts||0)-(a.ts||0));
   r.open=ev.filter(([id])=>!(pl.solved||{})[id]).map(([id,e])=>Object.assign({id},e));
+  r.list=r.list.concat(XS).sort((a,b)=>(b.ts||0)-(a.ts||0));r.open=r.open.concat(XO);
   return r;}
 const METRICS=()=>[["n",A("Gelöste Rätsel","Çözülen bulmaca"),0],["stars",A("Gesammelte Sterne","Toplanan yıldız"),0],["g",A("Ohne Hilfe gelöst","Yardımsız çözülen"),0],["y",A("Mit Hilfe gelöst","Yardımla çözülen"),0],["r",A("Mit Lösung gelöst","Çözüme bakılarak"),0],
   ["hints",A("Verwendete Hinweise","Kullanılan ipucu"),0],["sols",A("Angesehene Lösungen","Bakılan çözüm"),0],["avgT",A("Ø Zeit pro Rätsel (weniger = besser)","Bulmaca başına ort. süre (az = iyi)"),1],["avgAtt",A("Ø Prüfversuche","Ort. deneme"),1],["rate",A("Erfolgsquote ohne Hilfe (%)","Yardımsız başarı oranı (%)"),0],["solvedAll",A("Gesamt gelöst","Toplam çözülen"),0],["pct",A("Fortschritt (%)","İlerleme (%)"),0]];
