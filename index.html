@@ -625,7 +625,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 18.12.2026 · 00:24</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 18.12.2026 · 00:56</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -9957,8 +9957,9 @@ const LEVELS=[
    c=>`<path d="M${W(-.35)} ${W(-.1)}Q${W(-.35)} ${W(-.4)} 0 ${W(-.4)}Q${W(.35)} ${W(-.4)} ${W(.35)} ${W(-.1)}L${W(.55)} 0H${W(-.55)}Z" fill="${c}" ${O}/><path d="M${W(-.3)} ${W(-.14)}H${W(.3)}" stroke="#00000040" stroke-width="${W(.05)}"/>`,
    c=>`<path d="M${W(-.2)} ${W(-.4)}L${W(-.45)} ${W(-.2)}L${W(-.35)} ${W(-.05)}L${W(-.22)} ${W(-.12)}V${W(.35)}H${W(.22)}V${W(-.12)}L${W(.35)} ${W(-.05)}L${W(.45)} ${W(-.2)}L${W(.2)} ${W(-.4)}Q0 ${W(-.32)} ${W(-.2)} ${W(-.4)}Z" fill="${c}" ${O}/>`,
    c=>`<path d="M${W(-.4)} ${W(-.1)}Q${W(-.4)} ${W(-.25)} ${W(-.25)} ${W(-.25)}H${W(.4)}V${W(-.05)}H${W(-.2)}" fill="${c}" ${O}/><path d="M${W(-.4)} ${W(-.1)}V${W(.4)}H${W(-.15)}V${W(-.05)}" fill="${c}" ${O}/>`];
-  for(let k=0;k<26;k++){const x=X0+3+rnd(k)*(X1-X0-6),d=(6+rnd(k+3)*5).toFixed(1),b=(-rnd(k+6)*11).toFixed(1),dx=(rnd(k+9)-.5)*2.4,sc=(.9+rnd(k+12)*.8).toFixed(2),it=items[k%items.length],c=C[Math.floor(rnd(k+15)*C.length)];
-   s+=`<g><animateMotion path="M${W(x)} ${W(-13.5)}c${W(dx)} ${W(4)} ${W(-dx)} ${W(8)} ${W(dx*.5)} ${W(14)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-25;25;-25" dur="${(2+rnd(k+18)*1.5).toFixed(1)}s" repeatCount="indefinite"/><g transform="scale(${sc})">${it(c)}</g></g></g>`;}
+  s+=`<style>@keyframes cf126{from{transform:translateY(0)}to{transform:translateY(${W(14)}px)}}@keyframes cr126{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}.cf126{animation:cf126 linear infinite;will-change:transform}.cr126{animation:cr126 ease-in-out infinite}</style>`;
+  for(let k=0;k<14;k++){const x=X0+3+rnd(k)*(X1-X0-6),d=(7+rnd(k+3)*5).toFixed(1),b=(-rnd(k+6)*12).toFixed(1),sc=(.9+rnd(k+12)*.8).toFixed(2),it=items[k%items.length],c=C[Math.floor(rnd(k+15)*C.length)];
+   s+=`<g transform="translate(${W(x)} ${W(-13.5)})"><g class="cf126" style="animation-duration:${d}s;animation-delay:${b}s"><g class="cr126" style="animation-duration:${(2.4+rnd(k+18)*1.5).toFixed(1)}s"><g transform="scale(${sc})">${it(c)}</g></g></g></g>`;}
   return `<svg width="${W(NC)}" height="${W(NR)}" style="position:absolute;left:0;top:0;overflow:visible;opacity:.6">${s}</svg>`;},
  roomNames:{
   "1":{de:"Umkleide 1",tr:"Kabin 1",floor:"herring",a:"#d8b08a",b:"#a87a52"},
