@@ -650,7 +650,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="acct" id="acct"></div><span class="sync hidden" id="syncSt"></span>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 18.12.2026 · 12:26</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 18.12.2026 · 12:31</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -860,7 +860,7 @@ function openMosaik(id){
   ov.querySelector(".hs-rs").onclick=async()=>{if(Object.keys(st).length&&!await hsAsk(msL("Rätsel neu starten? Alle Einträge werden gelöscht.","Bulmaca baştan başlasın mı? Tüm girişler silinir."),msL("Neu starten","Baştan başla")))return;hist.length=0;st={};won=false;shown=false;if(used())localStorage.setItem(SK,"u");save();draw();};
   ov.querySelector(".hs-sol").onclick=async()=>{if(shown||won)return;const st5=msDoneMap()[id]&&msDoneMap()[id].s===5;if(!st5&&!used()&&!await hsAsk(msL("Lösung anzeigen?<br><br>⚠️ Dann verlierst du die <b>5 Sterne</b> für dieses Rätsel.","Çözüm gösterilsin mi?<br><br>⚠️ O zaman bu bulmacanın <b>5 yıldızını</b> kaybedersin."),msL("Lösung zeigen","Çözümü göster")))return;
     st={};for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(L.sol[r][c]==="#")st[k(r,c)]=1;shown=true;won=true;if(!st5){localStorage.setItem(SK,"1");msRemote(id,{u:1});}save();draw();flash(msL("💡 Das ist die Lösung.","💡 İşte çözüm."));};
-  draw();if(!localStorage.getItem("ms_seen_rules")){localStorage.setItem("ms_seen_rules","1");setTimeout(msRules,250);}
+  draw();
 }
 
 /* ===== Ketten (Link-a-Pix) ===== */
@@ -1082,7 +1082,7 @@ function openKetten(id){
   ov.querySelector(".hs-rs").onclick=async()=>{if(P.length&&!await hsAsk(ktL("Rätsel neu starten? Alle Ketten werden gelöscht.","Bulmaca baştan başlasın mı? Tüm zincirler silinir."),ktL("Neu starten","Baştan başla")))return;hist.length=0;P=[];won=false;shown=false;if(used())localStorage.setItem(SK,"u");own();save();draw();};
   ov.querySelector(".hs-sol").onclick=async()=>{if(shown||won)return;const st5=ktDoneMap()[id]&&ktDoneMap()[id].s===5;if(!st5&&!used()&&!await hsAsk(ktL("Lösung anzeigen?<br><br>⚠️ Dann verlierst du die <b>5 Sterne</b> für dieses Rätsel.","Çözüm gösterilsin mi?<br><br>⚠️ O zaman bu bulmacanın <b>5 yıldızını</b> kaybedersin."),ktL("Lösung zeigen","Çözümü göster")))return;
     P=SOL.map(c=>({c:c.slice(),d:1}));own();shown=true;won=true;if(!st5){localStorage.setItem(SK,"1");ktRemote(id,{u:1});}save();draw();flash(ktL("💡 Das ist die Lösung.","💡 İşte çözüm."));};
-  draw();if(!localStorage.getItem("kt_seen_rules")){localStorage.setItem("kt_seen_rules","1");setTimeout(ktRules,250);}
+  draw();
 }
 
 /* ===== Tents & Trees (Zelte & Bäume) ===== */
@@ -1324,7 +1324,7 @@ function openTents(id){
   ov.querySelector(".hs-rs").onclick=async()=>{if(Object.keys(st).length&&!await hsAsk(ttL("Rätsel neu starten? Alle Zelte und Markierungen werden gelöscht.","Bulmaca baştan başlasın mı? Tüm çadırlar ve işaretler silinir."),ttL("Neu starten","Baştan başla")))return;hist.length=0;st={};won=false;shown=false;if(used())localStorage.setItem(SK,"u");save();draw();};
   ov.querySelector(".hs-sol").onclick=async()=>{if(shown)return;const st5=ttDoneMap()[id]&&ttDoneMap()[id].s===5;if(!st5&&!used()&&!await hsAsk(ttL("Lösung anzeigen?<br><br>⚠️ Dann verlierst du die <b>5 Sterne</b> für dieses Rätsel.","Çözüm gösterilsin mi?<br><br>⚠️ O zaman bu bulmacanın <b>5 yıldızını</b> kaybedersin."),ttL("Lösung zeigen","Çözümü göster")))return;
     st={};L.sol.forEach(([r,c])=>st[k(r,c)]=1);shown=true;won=true;if(!st5){localStorage.setItem(SK,"1");ttRemote(id,{u:1});}save();draw();flash(ttL("💡 Das ist die Lösung.","💡 İşte çözüm."));};
-  draw();if(!localStorage.getItem("tt_seen_rules")){localStorage.setItem("tt_seen_rules","1");setTimeout(ttRules,250);}
+  draw();
 }
 
 /* ===== Hashi Bridges ===== */
