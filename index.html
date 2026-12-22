@@ -492,7 +492,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
 .ms-rul .hr-sv{background:#f6f2ff}
 .ms-rul .hr-tx>b{background:#b8a0ff}
 .ms-game .hs-wrap{overflow:hidden;touch-action:none}
-.ms-svg{will-change:transform}
+
 
 .pz-cnt{margin:6px auto 0;width:max-content;max-width:92%;padding:5px 16px;border-radius:20px;background:#0008;color:#fff;font:800 14px system-ui,sans-serif;text-align:center;position:relative;z-index:3;box-shadow:0 2px 8px #0004}
 .pz-cnt.ok{background:#3a2a8ae6}.pz-cnt.bad{background:#7a2a2ae6}
@@ -672,7 +672,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="htabs" id="hTabs"></div>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 22.12.2026 · 22:54</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 22.12.2026 · 23:02</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -884,9 +884,14 @@ function openMosaik(id){
   const cellAt=e=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);const c=Math.floor(p.x/10),r=Math.floor(p.y/10);return (r>=0&&c>=0&&r<N&&c<N)?[r,c]:null;};
   let drag=null;const setv=(kk,v)=>{if(v)st[kk]=v;else delete st[kk];};
   const Z={s:1,x:0,y:0},ptrs=new Map();let pinch=null,lock=false;
-  svg.style.transformOrigin="0 0";
-  const applyZ=()=>{svg.style.transform=Z.s>1.001?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:"";ov.classList.toggle("ms-zoomed",Z.s>1.001);};
-  const base=()=>{const b=svg.getBoundingClientRect();return {l:b.left-Z.x,t:b.top-Z.y,w:b.width/Z.s,h:b.height/Z.s};};
+  const VB0=(svg.getAttribute("viewBox")||"0 0 100 100").split(/[\s,]+/).map(Number);let R0=null;
+  const base=()=>{if(Z.s<=1.001||!R0){const b=svg.getBoundingClientRect();R0={l:b.left,t:b.top,w:b.width,h:b.height};}return R0;};
+  const applyZ=()=>{const zw=svg.parentNode;
+    if(Z.s>1.001){if(!R0)base();const W=zw.getBoundingClientRect(),k=VB0[2]/(R0.w||1);
+      svg.style.cssText="position:absolute;left:0;top:0;width:"+W.width+"px;height:"+W.height+"px;max-width:none;max-height:none";
+      svg.setAttribute("viewBox",[VB0[0]+(W.left-R0.l-Z.x)*k/Z.s,VB0[1]+(W.top-R0.t-Z.y)*k/Z.s,W.width*k/Z.s,W.height*k/Z.s].map(v=>v.toFixed(3)).join(" "));}
+    else{svg.style.cssText="";svg.setAttribute("viewBox",VB0.join(" "));}
+    ov.classList.toggle("ms-zoomed",Z.s>1.001);};
   const two=()=>{const [a,b]=[...ptrs.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};};
   svg.addEventListener("pointerdown",e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId);}catch(er){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===2){if(drag){if(drag.fresh&&hist.length)st=JSON.parse(hist.pop());drag=null;draw();}const t=two(),B=base();pinch={d0:t.d,s0:Z.s,px:(t.mx-B.l-Z.x)/Z.s,py:(t.my-B.t-Z.y)/Z.s};lock=true;return;}
@@ -1123,9 +1128,14 @@ function openKetten(id){
       let nx;if(p.c.indexOf(q)>=0||adj(last,q))nx=q;else{const lr=(last/C)|0,lc=last%C,qr=(q/C)|0,qc=q%C;nx=Math.abs(qr-lr)>=Math.abs(qc-lc)?last+(qr>lr?C:-C):last+(qc>lc?1:-1);}
       if(!step(nx))return;drag.moved=true;}}
   const Z={s:1,x:0,y:0},ptrs=new Map();let pinch=null,lock=false;
-  svg.style.transformOrigin="0 0";
-  const applyZ=()=>{svg.style.transform=Z.s>1.001?`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`:"";ov.classList.toggle("ms-zoomed",Z.s>1.001);};
-  const base=()=>{const b=svg.getBoundingClientRect();return {l:b.left-Z.x,t:b.top-Z.y,w:b.width/Z.s,h:b.height/Z.s};};
+  const VB0=(svg.getAttribute("viewBox")||"0 0 100 100").split(/[\s,]+/).map(Number);let R0=null;
+  const base=()=>{if(Z.s<=1.001||!R0){const b=svg.getBoundingClientRect();R0={l:b.left,t:b.top,w:b.width,h:b.height};}return R0;};
+  const applyZ=()=>{const zw=svg.parentNode;
+    if(Z.s>1.001){if(!R0)base();const W=zw.getBoundingClientRect(),k=VB0[2]/(R0.w||1);
+      svg.style.cssText="position:absolute;left:0;top:0;width:"+W.width+"px;height:"+W.height+"px;max-width:none;max-height:none";
+      svg.setAttribute("viewBox",[VB0[0]+(W.left-R0.l-Z.x)*k/Z.s,VB0[1]+(W.top-R0.t-Z.y)*k/Z.s,W.width*k/Z.s,W.height*k/Z.s].map(v=>v.toFixed(3)).join(" "));}
+    else{svg.style.cssText="";svg.setAttribute("viewBox",VB0.join(" "));}
+    ov.classList.toggle("ms-zoomed",Z.s>1.001);};
   const two=()=>{const [a,b]=[...ptrs.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};};
   svg.addEventListener("pointerdown",e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId);}catch(er){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===2){if(drag){if(hist.length&&drag.snap){P=JSON.parse(drag.snap);own();}drag=null;showBadge();draw();}const t=two(),B=base();pinch={d0:t.d,s0:Z.s,px:(t.mx-B.l-Z.x)/Z.s,py:(t.my-B.t-Z.y)/Z.s};lock=true;return;}
