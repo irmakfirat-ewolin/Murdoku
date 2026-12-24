@@ -672,7 +672,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="htabs" id="hTabs"></div>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 24.12.2026 · 06:57</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 24.12.2026 · 07:41</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -1499,7 +1499,7 @@ function genStartedList(){const out=[];
     add(L,"kt",ktPK(L.id),"",dm[L.id],np,tot,()=>mini(L.R,L.C,(r,c)=>on.has(r*L.C+c)?"#8a4e24":""),()=>openKetten(L.id));});}catch(e){}
   try{MD_LV.forEach(L=>{const st=mdSt(L.no);if(!st||st.done)return;const g=st.g||{},vals=Object.values(g).filter(v=>v);if(!vals.length&&!(st.cd||[]).length)return;
     const np=vals.filter(v=>v===2).length,tot=({"1.8":18,"2.8":24,"3.8":24,"4.8":18,"mm-1":9,"mm-2":9,"mm-3":9,"mm-4":9,"mm-5":9,"mm-6":9,"mm-7":9,"mm-8":9,"mm-9":9,"mm-10":24,"mm-11":9,"mm-12":9,"mm-13":9,"mm-14":9,"mm-15":9,"mm-16":9,"mm-17":9,"mm-18":9,"mm-19":9,"mm-20":24,"mm-21":24,"mm-22":24,"mm-23":24,"mm-24":24,"mm-25":24,"mm-26":24,"mm-27":24,"mm-28":24,"mm-29":24,"mm-30":24,"mm-31":9,"mm-32":9,"mm-33":9,"mm-34":9,"mm-35":9,"mm-36":9,"mm-37":9,"mm-38":9,"mm-39":9,"mm-40":24,"mm-41":24,"mm-42":24,"mm-43":24,"mm-44":24,"mm-45":24,"mm-46":24,"mm-47":24,"mm-48":24,"mm-49":24,"mm-50":24,"v1-1":9,"v1-2":9,"v1-3":9,"v1-4":9,"v1-5":9,"v1-6":9,"v1-7":9,"v1-8":9,"v1-9":9,"v1-10":9,"v1-11":9,"v1-12":9,"v1-13":9,"v1-14":9,"v1-15":9,"v1-16":9,"v1-17":9,"v1-18":9,"v1-19":9,"v1-20":9,"v1-21":9,"v1-22":9,"v1-23":9,"v1-24":9,"v1-25":9,"v1-26":9,"v1-27":9,"v1-28":9,"v1-29":9,"v1-30":9,"v1-31":9,"v1-32":9,"v1-33":9,"v1-34":9,"v1-35":9,"v1-36":9,"v1-37":9,"v1-38":9,"v1-39":9,"v1-40":9,"v1-41":9,"v1-42":9,"v1-43":9,"v1-44":9,"v1-45":9,"v1-46":9,"v1-47":9,"v1-48":9,"v1-49":9,"v1-50":9,"v1-51":24,"v1-52":24,"v1-53":24,"v1-54":24,"v1-55":24,"v1-56":24,"v1-57":24,"v1-58":24,"v1-59":24,"v1-60":24,"v1-61":24,"v1-62":24,"v1-63":24,"v1-64":24,"v1-65":24,"v1-66":24,"v1-67":24,"v1-68":24,"v1-69":24,"v1-70":24,"v1-71":24,"v1-72":24,"v1-73":24,"v1-74":24,"v1-75":24,"v1-76":24,"v1-77":24,"v1-78":24,"v1-79":24,"v1-80":24,"v1-81":24,"v1-82":24,"v1-83":24,"v1-84":24,"v1-85":24,"v1-86":24,"v1-87":24,"v1-88":24,"v1-89":24,"v1-90":24,"v1-91":24,"v1-92":24,"v1-93":24,"v1-94":24,"v1-95":24,"v1-96":24,"v1-97":24,"v1-98":24,"v1-99":24,"v1-100":24})[L.no]||(("567".includes(L.no[0])||["8.5","8.6","8.7","8.8"].includes(L.no))?24:L.no[0]==="1"||L.no[0]==="4"||L.no==="8.1"||L.no==="8.4"?9:12),PK=mdPK(L.no);
-    out.push({id:L.id,book:"md",gen:1,chap:0,no:L.no,np,tot,ts:st.ts||0,nm:lvName(L.id),meta:`✏️ ${np}/${tot} ✓`,svg:()=>mini(3,3,(r,c)=>g[Object.keys(g)[r*3+c]]===2?"#c8323c":g[Object.keys(g)[r*3+c]]===1?"#c9b89a":"","#efe4cc"),open:()=>openMurdle(0,L.no),reset:()=>{localStorage.removeItem(PK);}});});}catch(e){}
+    out.push({id:L.id,book:"md",gen:1,chap:0,no:L.no,np,tot,ts:st.ts||0,nm:lvName(L.id),meta:`✏️ ${np}/${tot} ✓`,svg:()=>mini(3,3,(r,c)=>g[Object.keys(g)[r*3+c]]===2?"#c8323c":g[Object.keys(g)[r*3+c]]===1?"#c9b89a":"","#efe4cc"),open:()=>openMurdle(0,L.no),reset:()=>{const o=mdSt(L.no)||{},k={};["u","t","bad"].forEach(f=>{if(o[f])k[f]=o[f];});if(Object.keys(k).length)localStorage.setItem(PK,JSON.stringify(k));else localStorage.removeItem(PK);}});});}catch(e){}
   return out;}
 
 /* ===== Murdle (eingebettet) ===== */
@@ -1525,22 +1525,24 @@ function openMurdle(rules,openNo,adv,learn){let ov=document.getElementById("mdOv
  if(rules)f.onload=()=>{try{f.contentWindow.postMessage("mu-rules","*");}catch(e){}};
  ov.innerHTML="";ov.appendChild(f);ov.style.display="block";document.body.style.overflow="hidden";}
 function closeMurdle(){const ov=document.getElementById("mdOv");if(ov){ov.style.display="none";ov.innerHTML="";}document.body.style.overflow="";try{renderHome();}catch(e){}}
-function renderMurdleShelf(box){const T=(d,t)=>lang==="tr"?t:d,dm=mdDoneMap(),dn=MD_LV.filter(l=>dm[l.id]&&!l.v1).length,tot=MD_LV.filter(l=>!l.v1).length,pc=tot?Math.round(dn/tot*100):0;
+function renderMurdleShelf(box){const T=(d,t)=>lang==="tr"?t:d,dm=mdDoneMap(),dn=MD_LV.filter(l=>dm[l.id]&&!l.v1&&!l.mm).length,tot=MD_LV.filter(l=>!l.v1&&!l.mm).length,pc=tot?Math.round(dn/tot*100):0;
  const eye=(c,bg)=>`<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="14" fill="${bg}"/><rect x="22" y="18" width="56" height="64" rx="6" fill="#f4ecdc"/><path d="M34 40c3-7 9-11 16-11s13 4 16 11l4 2v4H30v-4z" fill="#1d1414"/><path d="M36 40h28v3H36z" fill="#f4ecdc"/><circle cx="50" cy="56" r="11" fill="#9ad0e8" stroke="${c}" stroke-width="4"/><circle cx="50" cy="56" r="5" fill="${c}"/><circle cx="50" cy="56" r="2" fill="#1d1414"/><path d="M50 67v10" stroke="${c}" stroke-width="5"/></svg>`;
  const card=(o)=>{const sec=document.createElement("div");sec.className="bsec nc";const h=document.createElement("div");h.className="book ncw"+(o.op?" op":"")+(o.soon?" soon":"");h.style.cssText=`--c1:${o.c[0]};--bd:${o.c[1]};--gl:${o.c[2]};--ac:${o.c[3]};--tile:${o.c[4]}`;
   h.innerHTML=`<div class="bt ncard"><div class="nic">${o.ic}</div><div class="nbd"><div class="nlr"><span class="nlbl">${o.l}</span></div><div class="nttl">${o.t}</div><div class="nsub">${o.s}</div>${o.soon?`<span class="nsoon">⏳ ${T("Kommt bald","Yakında geliyor")} · ${o.n} ${T("Fälle","vaka")}</span>`:`<div class="nrow"><span class="ncnt">${o.dn!=null?o.dn:dn}<small>/${o.tot||tot} ${T("Fälle","vaka")}</small></span><span class="npct">${o.dn!=null?Math.round(o.dn/o.tot*100):pc}%</span></div><div class="npb"><i style="width:${o.dn!=null?Math.round(o.dn/o.tot*100):pc}%"></i></div>`}</div><div class="nchev">›</div></div>`;
   sec.appendChild(h);box.appendChild(sec);return [sec,h];};
  {const lb=document.createElement("button");lb.className="lnHome";lb.innerHTML=`<span class="ow">${window._OWL||"🦉"}</span><span><b>🦉 ${T("Murdle lernen mit Eule Ella","Baykuş Ella ile Murdle öğren")}</b><span>${T("Noch nie Murdle gespielt? In 2 Minuten erkläre ich dir alles – Schritt für Schritt.","Hiç Murdle oynamadın mı? 2 dakikada her şeyi adım adım anlatıyorum.")}</span></span>`;lb.style.cssText="border-color:#7fd6a0;background:linear-gradient(120deg,#2d5a3e,#1d3b2a)";lb.onclick=()=>openMurdle(0,"","1",1);box.appendChild(lb);}
+ const soonC=([n,c,b,nn,sb])=>{
+  const [,h2]=card({c:[b,c,c+"55",c,c],ic:eye(c,b),l:"MURDLE",t:n,s:sb,soon:1,n:nn||"?"});
+  if(!nn)h2.querySelector(".nsoon").textContent="⏳ "+T("Kommt bald","Yakında geliyor");
+  h2.querySelector(".bt").onclick=()=>{const s2=h2.querySelector(".nsoon");s2.classList.remove("pulse");void s2.offsetWidth;s2.classList.add("pulse");};};
+ {const d1=MD_LV.filter(l=>l.v1&&dm[l.id]).length;const [,hv]=card({c:["#4a1414","#e53935","#e5393555","#ff8a80","linear-gradient(145deg,#c62828,#3a0e0e)"],ic:eye("#e53935","#4a1414"),l:"MURDLE",t:"Murdle Vol. 1",s:T("100 mörderisch gute Rätsel · Wer? Womit? Wo?","100 müthiş cinayet bulmacası · Kim? Ne ile? Nerede?"),dn:d1,tot:100});hv.querySelector(".bt").onclick=()=>openMurdle(0,"","v1");}
+ [["Murdle Vol. 2","#8e3a9e","#3a1440",100,T("100 mörderisch gute Rätsel","100 müthiş cinayet bulmacası")],["Murdle Vol. 3","#2e9e4a","#143a1e",100,T("100 mörderisch gute Rätsel","100 müthiş cinayet bulmacası")]].forEach(soonC);
  const U=BKUI.md,open=localStorage.getItem("mk_md_jw")==="1";
  const [sec,h]=card({c:U.c,ic:BKIC.md,l:"MURDLE",t:T("Jäger des Juwelenschatzes","Mücevher Avcıları"),s:T("8 Abenteuer · Wer? Womit? Wo? Warum?","8 macera · Kim? Ne ile? Nerede? Neden?"),op:open});
  h.querySelector(".bt").onclick=()=>{localStorage.setItem("mk_md_jw",open?"0":"1");renderHome();};
  if(open)renderMurdleBook(sec);
- {const d1=MD_LV.filter(l=>l.v1&&dm[l.id]).length;const [,hv]=card({c:["#4a1414","#e53935","#e5393555","#ff8a80","linear-gradient(145deg,#c62828,#3a0e0e)"],ic:eye("#e53935","#4a1414"),l:"MURDLE",t:"Murdle Vol. 1",s:T("100 mörderisch gute Rätsel · Wer? Womit? Wo?","100 müthiş cinayet bulmacası · Kim? Ne ile? Nerede?"),dn:d1,tot:100});hv.querySelector(".bt").onclick=()=>openMurdle(0,"","v1");}
  {const d2=MD_LV.filter(l=>l.mm&&dm[l.id]).length;const [,hm]=card({c:["#14244a","#ff8a3d","#2a6fd955","#ffb36b","linear-gradient(145deg,#2a6fd9,#0c1330)"],ic:eye("#ff8a3d","#14244a"),l:"MURDLE",t:"Murdle Mystery",s:T("50 unheimlich raffinierte Logikrätsel · Deduction College","50 ürkütücü derecede zekice bulmaca · Deduction College"),dn:d2,tot:50});hm.querySelector(".bt").onclick=()=>openMurdle(0,"","mm");}
- [["Murdle Vol. 2","#8e3a9e","#3a1440",100,T("100 mörderisch gute Rätsel","100 müthiş cinayet bulmacası")],["Murdle Vol. 3","#2e9e4a","#143a1e",100,T("100 mörderisch gute Rätsel","100 müthiş cinayet bulmacası")],["Merry Murdle","#c0392b","#1e3a1e",0,T("Festliche Fälle zum Rätseln","Bayram temalı cinayet vakaları")]].forEach(([n,c,b,nn,sb])=>{
-  const [,h2]=card({c:[b,c,c+"55",c,c],ic:eye(c,b),l:"MURDLE",t:n,s:sb,soon:1,n:nn||"?"});
-  if(!nn)h2.querySelector(".nsoon").textContent="⏳ "+T("Kommt bald","Yakında geliyor");
-  h2.querySelector(".bt").onclick=()=>{const s2=h2.querySelector(".nsoon");s2.classList.remove("pulse");void s2.offsetWidth;s2.classList.add("pulse");};});
+ [["Merry Murdle","#c0392b","#1e3a1e",0,T("Festliche Fälle zum Rätseln","Bayram temalı cinayet vakaları")]].forEach(soonC);
 }
 function renderMurdleBook(sec){const T=(d,t)=>lang==="tr"?t:d,dm=mdDoneMap();
  const AD=[{a:1,de:"Der Fall des Vogelscheuchen-Killers",tr:"Korkuluk Katili Vakası"},{a:2,de:"Das Geheimnis der Villa",tr:"Villanın Sırrı"},{a:3,de:"Der Schrecken der Tiefsee",tr:"Derin Denizin Dehşeti"},{a:4,de:"Das drastisch drakonische Dilemma",tr:"Fazlasıyla Drakonik İkilem"},{a:5,de:"Der Dschungeltempel",tr:"Orman Tapınağı"},{a:6,de:"Der Schrecken von Dr. Frankengreens Monster",tr:"Dr. Frankengreen'in Canavarının Dehşeti"},{a:7,de:"Der Fluch der Hexen",tr:"Cadıların Laneti"},{a:8,de:"Mord im Museum",tr:"Müzede Cinayet"}];
@@ -1727,7 +1729,7 @@ function renderTentsBook(sec){
   const done=ttDoneMap();
   TT.ch.forEach(ch=>{
     const lv=TT.lv.filter(l=>l.no>=ch.from&&l.no<=ch.to),tot=ch.to-ch.from+1,dn=lv.filter(l=>done[l.id]).length,p=Math.round(dn/tot*100);
-    const ck="mk_ch_tt_"+ch.no,op=localStorage.getItem(ck)!=="0";
+    const ck="mk_ch_tt_"+ch.no,op=localStorage.getItem(ck)==="1";
     const t=document.createElement("div");t.className="chrow"+(op?" op":"");
     t.style.setProperty("--ct","linear-gradient(145deg,#c8f0b0,#2e7a3e)");
     t.innerHTML=`<div class="chic">${TT_CHIC(ch.no)}</div><div class="chb"><div class="chn">${ttL(ch.de,ch.tr)}</div><div class="chp"><span>${dn}/${tot}</span><span class="chbar"><i style="width:${p}%"></i></span><span>${p}%</span></div>${lv.length<tot?`<span class="nsoon sm" style="margin-top:5px">⏳ ${ttL(lv.length+" von "+tot+" Rätseln verfügbar · weitere folgen",tot+" bulmacadan "+lv.length+" tanesi hazır · devamı geliyor")}</span>`:""}</div><div class="chv">›</div>`;
@@ -1916,7 +1918,7 @@ function renderHashiBook(sec){
   const done=hsDoneMap();
   HS.ch.forEach(ch=>{
     const lv=HS.lv.filter(l=>l.no>=ch.from&&l.no<=ch.to),tot=ch.to-ch.from+1,dn=lv.filter(l=>done[l.id]).length,p=Math.round(dn/tot*100);
-    const soon=!lv.length,ck="mk_ch_hs_"+ch.no,op=!soon&&localStorage.getItem(ck)!=="0";
+    const soon=!lv.length,ck="mk_ch_hs_"+ch.no,op=!soon&&localStorage.getItem(ck)==="1";
     const t=document.createElement("div");t.className="chrow"+(soon?" chsoon":"")+(op?" op":"");
     t.style.setProperty("--ct","linear-gradient(145deg,#c8d4ff,#3a4a9a)");
     t.innerHTML=`<div class="chic">${HS_CHIC(ch.no)}</div><div class="chb"><div class="chn">${hsL(ch.de,ch.tr)}</div>${soon?`<span class="nsoon sm">⏳ ${hsL("Demnächst","Yakında")} · ${tot} ${hsL("Rätsel","bulmaca")}</span>`:`<div class="chp"><span>${dn}/${tot}</span><span class="chbar"><i style="width:${p}%"></i></span><span>${p}%</span></div>`}</div><div class="chv">›</div>`;
@@ -2084,7 +2086,7 @@ function openHashi(id){
 </script>
 <script>
 // Beim Neuladen der App alle Bücher und Kapitel zuklappen
-try{Object.keys(localStorage).forEach(k=>{if(k.startsWith("mk_open_")||k.startsWith("mk_ch_"))localStorage.removeItem(k);});}catch(e){}
+try{Object.keys(localStorage).forEach(k=>{if(k.startsWith("mk_open_")||k.startsWith("mk_ch_")||k==="mk_md_jw")localStorage.removeItem(k);});}catch(e){}
 if(!window.FIG)window.FIG={MBX:()=>({}),FBX:()=>({}),EXX:()=>({}),MF:()=>({})};
 const _PB1="M14 100 L16 90 C17 85 22 82 30 81 L42 79 L58 79 L70 81 C78 82 83 85 84 90 L86 100Z",_PB2="M20 100 C21 92 24 86.6 30 84.4 C35 82.6 40 81 44 80 L56 80 C60 81 65 82.6 70 84.4 C76 86.6 79 92 80 100Z",_PB3="M50 80 L56 80 C60 81 65 82.6 70 84.4 C76 86.6 79 92 80 100 L50 100Z";
 
@@ -47551,7 +47553,7 @@ function renderHome(){
     sec.classList.add("nc");
     {const rb0=h.querySelector(".rb");if(rb0)rb0.onclick=e=>{e.stopPropagation();showRules(bk);};}
     const r2=h.querySelector(".rb2");if(r2)r2.onclick=e=>{e.stopPropagation();showDetailRules();};const r3=h.querySelector(".rb3");if(r3)r3.onclick=e=>{e.stopPropagation();showDetailRules2();};const r4=h.querySelector(".rb4");if(r4)r4.onclick=e=>{e.stopPropagation();showDetailRules3();};const r5=h.querySelector(".rb5");if(r5)r5.onclick=e=>{e.stopPropagation();showDetailRules4();};const r6=h.querySelector(".rb6");if(r6)r6.onclick=e=>{e.stopPropagation();showDetailRules5();};
-    h.querySelector(".bt").onclick=()=>{if(bk.soon){const s=h.querySelector(".nsoon");if(s){s.classList.remove("pulse");void s.offsetWidth;s.classList.add("pulse");}return;}localStorage.setItem("mk_open_"+bk.id,open?"0":"1");renderHome();};
+    h.querySelector(".bt").onclick=()=>{if(bk.soon){const s=h.querySelector(".nsoon");if(s){s.classList.remove("pulse");void s.offsetWidth;s.classList.add("pulse");}return;}if(!open)try{Object.keys(localStorage).forEach(k=>{if(k.startsWith("mk_ch_"+bk.id+"_"))localStorage.removeItem(k);});}catch(e){}localStorage.setItem("mk_open_"+bk.id,open?"0":"1");renderHome();};
     sec.appendChild(h);
     if(!open)return;
     if(bk.id==="hs"){renderHashiBook(sec);return;}
