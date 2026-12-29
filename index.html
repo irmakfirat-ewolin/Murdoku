@@ -749,7 +749,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="htabs" id="hTabs"></div>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 29.12.2026 · 08:23</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 29.12.2026 · 08:30</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -1475,8 +1475,10 @@ function ktDia(d,col,sz){col=col||"#fff";sz=sz||14;const p="M7 1L13 7L7 13L1 7Z"
 function KT_CHIC(d){const cols=["#c8865a","#5a78d8","#e070c8"];
  return `<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#2a1a10"/>${[0,1,2,3].map(i=>`<rect x="${12+i*10}" y="17" width="9" height="9" rx="2" fill="${cols[d]}"/>`).join("")}<path d="M16.5 21.5h30" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="21.5" r="2.4" fill="#fff"/><circle cx="46.5" cy="21.5" r="2.4" fill="#fff"/><g transform="translate(25 33)">${ktDia(d,"#fff",14).replace('<svg class="kt-dia" width="14" height="14" viewBox="0 0 14 14">','<g>').replace('</svg>','</g>')}</g></svg>`;}
 const ktSz=l=>l.C+"×"+l.R;
-function ktGroups(){const m={};KT.lv.forEach(l=>{(m[ktSz(l)]=m[ktSz(l)]||[]).push(l);});return Object.keys(m).sort((a,b)=>{const A=m[a][0],B=m[b][0];return A.C*A.R-B.C*B.R||A.C-B.C;}).map(k=>({k,lv:m[k]}));}
-function ktPos(L){return KT.lv.filter(l=>ktSz(l)===ktSz(L)).indexOf(L)+1;}
+/* vier Gruppen nach Anzahl der Kaestchen; darin nach Groesse sortiert */
+const KT_GR=[{k:"1",max:650,n:["Klein","Küçük"]},{k:"2",max:900,n:["Mittel","Orta"]},{k:"3",max:1200,n:["Groß","Büyük"]},{k:"4",max:1e9,n:["Sehr groß","Çok büyük"]}];let ktGC=null,ktPC={};
+function ktGroups(){if(!ktGC){ktGC=KT_GR.map(g=>({k:g.k,n:g.n,lv:[]}));KT.lv.forEach(l=>ktGC[KT_GR.findIndex(g=>l.C*l.R<=g.max)].lv.push(l));ktGC.forEach(g=>{g.lv.sort((a,b)=>a.C*a.R-b.C*b.R||a.C-b.C||a.no-b.no);g.lv.forEach((l,i)=>ktPC[l.id]=i+1);});}return ktGC;}
+function ktPos(L){ktGroups();return ktPC[L.id];}
 function ktSzIc(C,R,col){const w=Math.min(34,34*C/Math.max(C,R)),h=Math.min(34,34*R/Math.max(C,R)),x=(40-w)/2,y=(40-h)/2;let g="";for(let k=1;k<4;k++){g+=`<path d="M${(x+w*k/4).toFixed(1)} ${y}v${h.toFixed(1)}M${x} ${(y+h*k/4).toFixed(1)}h${w.toFixed(1)}" stroke="${col}" stroke-width="1" opacity=".55"/>`;}
  return `<svg viewBox="0 0 40 40" width="100%" height="100%"><rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="#ffffff22" stroke="${col}" stroke-width="2"/>${g}<rect x="${(x+w*.25).toFixed(1)}" y="${(y+h*.5).toFixed(1)}" width="${(w*.5).toFixed(1)}" height="${(h*.25).toFixed(1)}" fill="${col}" opacity=".8"/></svg>`;}
 function renderKettenBook(sec){
@@ -1484,16 +1486,16 @@ function renderKettenBook(sec){
   const GR=["linear-gradient(145deg,#ffe0c8,#8a4e24)","linear-gradient(145deg,#d0dcff,#24388e)","linear-gradient(145deg,#ffd0f4,#7a1a6a)","linear-gradient(145deg,#c8f0ff,#0a5a8a)","linear-gradient(145deg,#ffe8b0,#9a5a0a)","linear-gradient(145deg,#ecd0ff,#5a1a74)"];
   ktGroups().forEach((grp,gi)=>{
     const lv=grp.lv,tot=lv.length,dn=lv.filter(l=>done[l.id]).length,p=tot?Math.round(dn/tot*100):0;
-    const ck="mk_ch_kt_s"+grp.k,op=localStorage.getItem(ck)==="1";
+    const ck="mk_ch_kt_g"+grp.k,op=localStorage.getItem(ck)==="1";
     const t=document.createElement("div");t.className="chrow"+(op?" op":"");
     t.style.setProperty("--ct",GR[gi%GR.length]);
-    t.innerHTML=`<div class="chic">${ktSzIc(lv[0].C,lv[0].R,"#fff")}</div><div class="chb"><div class="chn">${grp.k}</div><div class="chp"><span>${dn}/${tot}</span><span class="chbar"><i style="width:${p}%"></i></span><span>${p}%</span></div><span class="nsoon sm" style="margin-top:5px">${ktL(tot+(tot===1?" Rätsel":" Rätsel"),tot+" bulmaca")}</span></div><div class="chv">${op?"▾":"▸"}</div>`;
+    t.innerHTML=`<div class="chic">${ktSzIc(...[[10,10],[14,12],[16,16],[20,17]][gi],"#fff")}</div><div class="chb"><div class="chn">${ktL(...grp.n)}</div><div class="chp"><span>${dn}/${tot}</span><span class="chbar"><i style="width:${p}%"></i></span><span>${p}%</span></div><span class="nsoon sm" style="margin-top:5px">${ktL(tot+" Rätsel",tot+" bulmaca")+" · "+ktSz(lv[0])+" – "+ktSz(lv[tot-1])}</span></div><div class="chv">${op?"▾":"▸"}</div>`;
     sec.appendChild(t);t.style.cursor="pointer";t.onclick=()=>{localStorage.setItem(ck,op?"0":"1");renderHome();};
     if(!op)return;
     const g=document.createElement("div");g.className="cases";
     lv.forEach((l,i)=>{const T=ktTh(l.no),d=done[l.id],us=localStorage.getItem(ktSK(l.id)),s5=d&&d.s===5;
       const b=document.createElement("button");b.className="case"+(s5?" done cg s5":d?" done cr":"");b.style.setProperty("--cc",T.fill);
-      b.innerHTML=`<span class="cn">#${String(i+1).padStart(2,"0")}</span><span class="ct">${ktL("Ketten","Zincir")} · ${ktL(T.n[0],T.n[1])}</span>${s5?`<span class="cst">${stars(5)}</span>`:(d||us)?`<span class="cst" style="opacity:.75">💡 ${ktL("ohne Sterne","yıldızsız")}</span>`:""}`;
+      b.innerHTML=`<span class="cn">#${String(i+1).padStart(2,"0")}</span><span class="ct">${ktSz(l)} · ${ktL(T.n[0],T.n[1])}</span>${s5?`<span class="cst">${stars(5)}</span>`:(d||us)?`<span class="cst" style="opacity:.75">💡 ${ktL("ohne Sterne","yıldızsız")}</span>`:""}`;
       b.onclick=()=>openKetten(l.id);g.appendChild(b);});
     sec.appendChild(g);
   });
