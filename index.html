@@ -587,7 +587,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
 .ac-game .hs-foot{align-self:center;width:max-content;max-width:94%;background:#10142ab8;border-radius:16px;padding:5px 14px;margin:2px 0 calc(env(safe-area-inset-bottom) + 12px);opacity:1}
 .ac-game .hs-msg{align-self:center;width:max-content;max-width:94%;background:#10142ad9;border-radius:16px;padding:4px 14px;margin:2px 0 6px;min-height:28px}.ac-game .hs-msg.bad{background:#c81a34f2;color:#fff}
 .ac-ft{flex:none;display:grid;justify-items:center;align-items:center;margin:2px 0 calc(env(safe-area-inset-bottom) + 10px)}.ac-ft>*{grid-area:1/1}.ac-game .ac-ft .hs-foot{margin:0}
-.ac-del{visibility:hidden;border:1.5px solid #ffffff90;background:#c81a34;color:#fff;border-radius:18px;padding:0 18px;height:40px;font:800 16px system-ui,sans-serif;box-shadow:0 3px 12px #0007;touch-action:manipulation}.ac-del:active{transform:scale(.96)}.ac-ft.dup .ac-del{visibility:visible}.ac-ft.dup .hs-foot{visibility:hidden}
+.ac-bts{display:flex;gap:8px}.ac-pk{fill:none;stroke:#0a5cff;stroke-width:1.3;pointer-events:none}.ac-one,.ac-del{display:none;white-space:nowrap;border:1.5px solid #ffffff90;background:#c81a34;color:#fff;border-radius:18px;padding:0 18px;height:40px;font:800 16px system-ui,sans-serif;box-shadow:0 3px 12px #0007;touch-action:manipulation}.ac-one{background:#1650d0}.ac-one:active,.ac-del:active{transform:scale(.96)}.ac-ft{min-height:40px}.ac-ft.dup .ac-del,.ac-ft.one .ac-one{display:block}.ac-ft.dup .hs-foot,.ac-ft.one .hs-foot{visibility:hidden}
 .ac-fl{will-change:transform;animation:acfl 9s ease-in-out infinite}.ac-fl.b{animation-delay:-4.5s}@keyframes acfl{50%{transform:translateY(-10px)}}
 .ac-rul .hr-sv{background:#fffaf0}.ac-rul .hr-tx>b{background:#ff8a7a}
 .ac-rul .hr-card{padding-top:0}.ac-rul .hr-hd{position:sticky;top:0;z-index:3;margin:0 -22px;padding:14px 22px 6px;background:#22264a}.ac-rul .hr-hd h2{font-size:19px;line-height:38px;margin:0}
@@ -751,7 +751,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="htabs" id="hTabs"></div>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 30.12.2026 · 15:49</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 30.12.2026 · 15:59</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -3209,7 +3209,7 @@ function acRules(){
    <h3>${acL("Bedienung","Kullanım")}</h3>
    ${it(uA,"A","<b>Zahl wählen:</b> Tippe oben auf eine Zahl, sie wird gelb. <b>Unter jeder Zahl steht immer klein</b>, wie oft sie noch fehlt – auch ohne sie auszuwählen. Beispiel: Unter der 4 steht 6, also fehlen sechs Vierer. Trägst du eine ein, steht dort 5. Ist eine Zahl fertig, erscheint <b>✓</b> und du kannst sie <b>nicht mehr auswählen</b>.","<b>Sayı seç:</b> Yukarıda bir sayıya dokun, sarı olur. <b>Her sayının altında</b>, seçmeden de, o sayıdan kaç tane eksik olduğu <b>küçük yazar</b>. Örnek: 4'ün altında 6 yazıyorsa altı tane 4 eksik demektir. Bir tane yazınca 5 olur. Bir sayı bitince <b>✓</b> çıkar ve o sayı <b>artık seçilemez</b>.")}
    ${it(uB,"B","<b>Kurz tippen</b> schreibt die Zahl klein als Vermutung ins Feld. Nochmal kurz tippen, und sie ist weg.","Alana <b>kısa dokun</b>: sayı küçük tahmin olarak yazılır. Tekrar kısa dokun: tahmin silinir.")}
-   ${it(uC,"C","<b>Lange drücken</b> trägt die Zahl fest ein. Nochmal lange drücken nimmt sie wieder heraus.","Alana <b>uzun bas</b>: sayı kesin olarak yazılır. Tekrar uzun basarsan silinir.")}
+   ${it(uC,"C","<b>Lange drücken</b> trägt die Zahl fest ein. <b>Wieder löschen:</b> Tippe die Zahl kurz an, dann erscheint unten <b>✕ löschen</b>. Oder drück nochmal lange darauf.","Alana <b>uzun bas</b>: sayı kesin olarak yazılır. <b>Silmek için:</b> Yazdığın sayıya kısa dokun, altta <b>✕ Sil</b> düğmesi çıkar. Ya da sayıya tekrar uzun bas.")}
    ${it(uD,"D","<b>Zwei Finger:</b> vergrößern. Danach kannst du das Bild mit einem Finger verschieben.","<b>İki parmak:</b> yakınlaştır. Sonra tek parmakla resmi kaydırabilirsin.")}
    <h3>${acL("Die Knöpfe","Düğmeler")}</h3>
    ${tb("↶","Rückgängig","Geri al","Macht den letzten Schritt rückgängig.","Son adımı geri alır.")}
@@ -3229,7 +3229,7 @@ function openAlb(id){
   const good=()=>Object.keys(st.v).length===FREE&&!acBad(L,acGrid(L,st.v)).size;
   let shown=localStorage.getItem(SKk)==="1",won=good();if(!won)shown=false;
   const ov=document.createElement("div");ov.className="hs-ov tt-game ac-game";ov.style.background=Art.scene[0];
-  ov.innerHTML=`${acScene(L)}<div class="hs-top"><button class="hs-pill hs-back">‹ ${acL("Menü","Menü")}</button><div class="hs-tt"><b>Albcell #${L.no}</b><small>${acL(...L.t)}</small></div><span class="hs-pill hs-ghost">‹ ${acL("Menü","Menü")}</span></div><div class="hs-tools"><button class="hs-tb hs-undo"><i>↶</i><span>${acL("Rückgängig","Geri al")}</span></button><button class="hs-tb hs-rs"><i>⟲</i><span>${acL("Neustart","Baştan")}</span></button><button class="hs-tb hs-sol"><i>💡</i><span>${acL("Lösung","Çözüm")}</span></button><button class="hs-tb hs-q"><i>?</i><span>${acL("Regeln","Kurallar")}</span></button></div><div class="ac-bar">${[...Array(10)].map((_,v)=>`<button class="ac-d" data-v="${v}">${acDig(v)}<span class="ct"></span></button>`).join("")}</div><div class="hs-wrap"><svg class="tt-svg ac-svg" viewBox="${Art.vb.join(" ")}"></svg></div><div class="hs-msg"></div><div class="ac-ft"><div class="hs-foot">${acL("kurz: Vermutung · lang: eintragen · 2 Finger: Zoom","kısa: tahmin · uzun: sayıyı yaz · 2 parmak: zoom")}</div><button class="ac-del"></button></div>`;
+  ov.innerHTML=`${acScene(L)}<div class="hs-top"><button class="hs-pill hs-back">‹ ${acL("Menü","Menü")}</button><div class="hs-tt"><b>Albcell #${L.no}</b><small>${acL(...L.t)}</small></div><span class="hs-pill hs-ghost">‹ ${acL("Menü","Menü")}</span></div><div class="hs-tools"><button class="hs-tb hs-undo"><i>↶</i><span>${acL("Rückgängig","Geri al")}</span></button><button class="hs-tb hs-rs"><i>⟲</i><span>${acL("Neustart","Baştan")}</span></button><button class="hs-tb hs-sol"><i>💡</i><span>${acL("Lösung","Çözüm")}</span></button><button class="hs-tb hs-q"><i>?</i><span>${acL("Regeln","Kurallar")}</span></button></div><div class="ac-bar">${[...Array(10)].map((_,v)=>`<button class="ac-d" data-v="${v}">${acDig(v)}<span class="ct"></span></button>`).join("")}</div><div class="hs-wrap"><svg class="tt-svg ac-svg" viewBox="${Art.vb.join(" ")}"></svg></div><div class="hs-msg"></div><div class="ac-ft"><div class="hs-foot">${acL("kurz: Vermutung · lang: eintragen · 2 Finger: Zoom","kısa: tahmin · uzun: sayıyı yaz · 2 parmak: zoom")}</div><div class="ac-bts"><button class="ac-one"></button><button class="ac-del"></button></div></div>`;
   document.body.appendChild(ov);
   const svg=ov.querySelector(".ac-svg"),msg=ov.querySelector(".hs-msg"),bar=[...ov.querySelectorAll(".ac-d")];let ft=0;
   svg.innerHTML=`<g class="ac-b">${acBoard(L,"g"+L.no)}</g><g class="ac-ms"></g><g class="ac-pv" style="pointer-events:none"></g>`;const gM=svg.querySelector(".ac-ms"),gP=svg.querySelector(".ac-pv");
@@ -3237,8 +3237,9 @@ function openAlb(id){
   const n0=()=>Object.keys(st.v).length+Object.keys(st.n).length;
   function save(){const k0=acPK(id),first=!localStorage.getItem(k0);if(n0())localStorage.setItem(k0,JSON.stringify(st));else localStorage.removeItem(k0);if(first&&n0())acRemote(id,{st:Date.now()});}
   /* eigene Zahlen, die rot sind (vorgegebene bleiben immer stehen) */
-  const del=ov.querySelector(".ac-del"),dbl=bad=>[...bad].filter(q=>st.v[q]!=null);
-  function draw(pop){const cnt=Array(10).fill(0);acGrid(L,st.v).forEach(z=>z.forEach(v=>{if(v!=null)cnt[v]++;}));if(sel!=null&&cnt[sel]>=10)sel=null;const d=acMarks(L,st,{sel,pop});gM.innerHTML=d.s;const dd=dbl(d.bad).length;ov.querySelector(".ac-ft").classList.toggle("dup",dd>0);if(dd)del.textContent="🧹 "+acL(`Doppelte löschen (${dd})`,`Tekrar edenleri sil (${dd})`);
+  let pk=null; /* angetippte eigene Zahl */
+  const one=ov.querySelector(".ac-one"),del=ov.querySelector(".ac-del"),dbl=bad=>[...bad].filter(q=>st.v[q]!=null);
+  function draw(pop){const cnt=Array(10).fill(0);acGrid(L,st.v).forEach(z=>z.forEach(v=>{if(v!=null)cnt[v]++;}));if(sel!=null&&cnt[sel]>=10)sel=null;const d=acMarks(L,st,{sel,pop});gM.innerHTML=d.s;const dd=dbl(d.bad).length;if(won||(pk&&st.v[pk]==null))pk=null;const F=ov.querySelector(".ac-ft").classList;F.toggle("dup",dd>0);F.toggle("one",!!pk);if(pk){one.textContent="✕ "+acL(`${st.v[pk]} löschen`,`Sil: ${st.v[pk]}`);const [r,c]=pk.split(",");gM.insertAdjacentHTML("beforeend",`<rect class="ac-pk" x="${c*10-.1}" y="${r*10-.1}" width="10.2" height="10.2" rx="2.4"/>`);}if(dd)del.textContent="🧹 "+acL(`Doppelte löschen (${dd})`,`Tekrar edenleri sil (${dd})`);
     bar.forEach((b,v)=>{const f=10-cnt[v];b.className="ac-d"+(v===sel?" on":"")+(f===0?" full":f<0?" over":"");b.setAttribute("aria-disabled",f<=0);b.lastElementChild.textContent=f===0?"✓":f<0?"+"+(-f):f;});
     pzCnt(ov,FREE-Object.keys(st.v).length,["Zahl","Zahlen","sayı",...(d.bad.size?["Alles voll – aber etwas ist doppelt","Hepsi dolu – ama tekrar eden var"]:["✓ Alle Zahlen richtig","✓ Tüm sayılar doğru"])]);
     const all=FREE-Object.keys(st.v).length,pc=ov.querySelector(".pz-cnt"),f=sel==null?0:10-cnt[sel];if(pc&&sel!=null&&all>0)pc.textContent=(f>0?acL(`Noch ${f}× die ${sel}`,`${f} tane ${sel} eksik`):f===0?acL(`${sel} ist komplett ✓`,`${sel} tamam ✓`):acL(`${sel} ist ${-f}× zu viel`,`${-f} tane ${sel} fazla`))+acL(` · gesamt ${all}`,` · toplam ${all}`);return d;}
@@ -3249,13 +3250,13 @@ function openAlb(id){
   const push=()=>{hist.push(JSON.stringify(st));if(hist.length>400)hist.shift();};
   const fits=(r,c)=>{if(sel==null){flash(acL("Wähle zuerst oben eine Zahl.","Önce yukarıdan bir sayı seç."));return false;}if((r+c)%2!==sel%2){flash((r+c)%2?acL("In die Raute kommen nur 1, 3, 5, 7, 9.","Baklavaya sadece 1, 3, 5, 7, 9 gelir."):acL("In den Kreis kommen nur 0, 2, 4, 6, 8.","Daireye sadece 0, 2, 4, 6, 8 gelir."),1);shake();return false;}return true;};
   const giv=(r,c)=>L.g[r][c]!==".";
-  function tap(r,c){const q=k(r,c);if(giv(r,c)){flash(acL("Diese Zahl ist vorgegeben.","Bu sayı hazır verilmiş."));return;}if(st.v[q]!=null){flash(acL("Zum Entfernen lange drücken.","Silmek için uzun bas."));return;}if(!fits(r,c))return;
+  function tap(r,c){const q=k(r,c);if(pk&&pk!==q){pk=null;draw();}if(giv(r,c)){flash(acL("Diese Zahl ist vorgegeben.","Bu sayı hazır verilmiş."));return;}if(st.v[q]!=null){pk=pk===q?null:q;draw();return;}if(!fits(r,c))return;
     push();const a=st.n[q]||[];st.n[q]=a.includes(sel)?a.filter(x=>x!==sel):[...a,sel].sort();if(!st.n[q].length)delete st.n[q];save();draw();}
   function hold(r,c){const q=k(r,c);if(giv(r,c)){flash(acL("Diese Zahl ist vorgegeben.","Bu sayı hazır verilmiş."));return;}
     if(st.v[q]!=null){push();delete st.v[q];save();draw();try{navigator.vibrate&&navigator.vibrate(15);}catch(er){}return;}
     if(!fits(r,c))return;push();st.v[q]=sel;delete st.n[q];save();const d=draw(q);if(d.bad.has(q)){const v=st.v[q],w=[];for(let i=0;i<10;i++){if(i!==c&&d.G[r][i]===v)w[0]=1;if(i!==r&&d.G[i][c]===v)w[1]=1;}flash("✕ "+(w[0]?acL(`${v} steht schon in dieser Zeile!`,`Bu satırda zaten ${v} var!`):w[1]?acL(`${v} steht schon in dieser Spalte!`,`Bu sütunda zaten ${v} var!`):acL(`${v} steht schon in dieser Gruppe!`,`Bu grupta zaten ${v} var!`)),1);try{navigator.vibrate&&navigator.vibrate(60);}catch(er){}}
     else try{navigator.vibrate&&navigator.vibrate(20);}catch(er){}check();}
-  bar.forEach((b,v)=>b.onclick=()=>{if(won)return;if(b.getAttribute("aria-disabled")==="true"){flash(acL(`Die ${v} ist komplett.`,`${v} tamamlandı, hepsi yazıldı.`));return;}sel=sel===v?null:v;draw();});
+  bar.forEach((b,v)=>b.onclick=()=>{if(won)return;if(b.getAttribute("aria-disabled")==="true"){flash(acL(`Die ${v} ist komplett.`,`${v} tamamlandı, hepsi yazıldı.`));return;}sel=sel===v?null:v;pk=null;draw();});
   const cellAt=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),c=Math.floor(p.x/10),r=Math.floor(p.y/10);return (r>=0&&c>=0&&r<10&&c<10)?[r,c]:null;};
   /* Zwei-Finger-Zoom ueber die viewBox (scharf), danach mit einem Finger schieben */
   const Z={s:1,x:0,y:0},ptrs=new Map();let pinch=null,lock=false,dn=null,lp=0;const LONG=380;
@@ -3279,6 +3280,7 @@ function openAlb(id){
   const end=(e,cancel)=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)lock=false;const d=dn;dn=null;stop();if(!d||cancel||won||d.mv||d.lg||!d.p)return;tap(...d.p);};
   svg.addEventListener("pointerup",e=>end(e));svg.addEventListener("pointercancel",e=>end(e,1));svg.addEventListener("contextmenu",e=>e.preventDefault());
   ov.querySelector(".hs-back").onclick=()=>{stop();ov.remove();renderHome();};
+  one.onclick=()=>{if(won||!pk)return;push();delete st.v[pk];pk=null;save();draw();check();};
   del.onclick=()=>{if(won)return;const a=dbl(acBad(L,acGrid(L,st.v)));if(!a.length)return;push();a.forEach(q=>delete st.v[q]);save();draw();flash(acL(a.length===1?"1 doppelte Zahl gelöscht.":`${a.length} doppelte Zahlen gelöscht.`,`Tekrar eden ${a.length} sayı silindi.`));};
   ov.querySelector(".hs-q").onclick=acRules;
   ov.querySelector(".hs-undo").onclick=()=>{if(won||!hist.length)return;st=JSON.parse(hist.pop());save();draw();};
