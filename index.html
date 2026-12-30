@@ -578,7 +578,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
 .ac-d.full svg{opacity:.55}.ac-d.full .ct{background:#1c8a44;color:#fff}.ac-d.over .ct{background:#d0203a;color:#fff}
 .ac-m .sh{fill:#fffdf8;stroke:#1d1a24;stroke-width:.42}
 .ac-m text{font:700 6.1px system-ui,sans-serif;text-anchor:middle;fill:#15131c}
-.ac-m.own text{fill:#1650d0}.ac-m.same .sh{fill:#ffe075;stroke-width:.7}
+.ac-m.own text{fill:#1650d0}.ac-m.same .sh{fill:#ffc400;stroke:#8a2c00;stroke-width:1.15}.ac-m.same text{fill:#15131c}.ac-m.own.same text{fill:#0a2f9c}
 .ac-m.bad .sh{fill:#ffccd3;stroke:#e0243c;stroke-width:.85}.ac-m.bad text{fill:#c01028}
 .ac-m .nt text{font:800 2.7px system-ui,sans-serif;fill:#5a5668}.ac-m .nt text.s{fill:#c25a00}
 .ac-pop{transform-box:fill-box;transform-origin:center;animation:acpop .3s ease-out}@keyframes acpop{0%{transform:scale(.6)}65%{transform:scale(1.12)}100%{transform:none}}
@@ -586,6 +586,8 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
 .ac-svg.shk{animation:hsshk .35s}
 .ac-game .hs-foot{align-self:center;width:max-content;max-width:94%;background:#10142ab8;border-radius:16px;padding:5px 14px;margin:2px 0 calc(env(safe-area-inset-bottom) + 12px);opacity:1}
 .ac-game .hs-msg{align-self:center;width:max-content;max-width:94%;background:#10142ad9;border-radius:16px;padding:4px 14px;margin:2px 0 6px;min-height:28px}.ac-game .hs-msg.bad{background:#c81a34f2;color:#fff}
+.ac-ft{flex:none;display:grid;justify-items:center;align-items:center;margin:2px 0 calc(env(safe-area-inset-bottom) + 10px)}.ac-ft>*{grid-area:1/1}.ac-game .ac-ft .hs-foot{margin:0}
+.ac-del{visibility:hidden;border:1.5px solid #ffffff90;background:#c81a34;color:#fff;border-radius:18px;padding:0 18px;height:40px;font:800 16px system-ui,sans-serif;box-shadow:0 3px 12px #0007;touch-action:manipulation}.ac-del:active{transform:scale(.96)}.ac-ft.dup .ac-del{visibility:visible}.ac-ft.dup .hs-foot{visibility:hidden}
 .ac-fl{will-change:transform;animation:acfl 9s ease-in-out infinite}.ac-fl.b{animation-delay:-4.5s}@keyframes acfl{50%{transform:translateY(-10px)}}
 .ac-rul .hr-sv{background:#fffaf0}.ac-rul .hr-tx>b{background:#ff8a7a}
 .ac-rul .hr-card{padding-top:0}.ac-rul .hr-hd{position:sticky;top:0;z-index:3;margin:0 -22px;padding:14px 22px 6px;background:#22264a}.ac-rul .hr-hd h2{font-size:19px;line-height:38px;margin:0}
@@ -749,7 +751,7 @@ html[data-th=gloom] #lvlBg{background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="htabs" id="hTabs"></div>
   <div class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><input id="searchIn" type="search" autocomplete="off"><button id="searchX" class="hidden">✕</button></div><div class="stRow"><button id="startedBtn" class="stBtn hidden"></button></div>
   <div id="bookList"></div>
-  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 29.12.2026 · 08:52</div></div>
+  <div class="adminF"><button id="adminBtn">🔒 Admin</button><div class="appVer">Version 30.12.2026 · 15:49</div></div>
 </div>
 <div id="gate" class="gate hidden"><div class="gbox"><h1>Murdoku</h1><p id="gateT"></p><input id="gatePw" type="password" inputmode="numeric" autocomplete="off"><button class="btn" id="gateOk">OK</button><div id="gateErr" class="aerr"></div></div></div>
 
@@ -3212,6 +3214,7 @@ function acRules(){
    <h3>${acL("Die Knöpfe","Düğmeler")}</h3>
    ${tb("↶","Rückgängig","Geri al","Macht den letzten Schritt rückgängig.","Son adımı geri alır.")}
    ${tb("⟲","Neustart","Baştan","Löscht deine Zahlen und Vermutungen.","Yazdığın sayıları ve tahminleri siler.")}
+   ${tb("🧹","Doppelte löschen","Tekrarları sil","Erscheint unten, sobald etwas rot ist. Löscht alle roten Zahlen, die du eingetragen hast. Vorgegebene Zahlen bleiben. Mit „Rückgängig“ kommen sie zurück.","Kırmızı sayı olunca altta çıkar. Senin yazdığın bütün kırmızı sayıları siler, hazır verilen sayılar kalır. “Geri al” ile geri gelirler.")}
    ${tb("💡","Lösung","Çözüm","Zeigt die Lösung. Danach sind die 5 Sterne für dieses Rätsel weg.","Çözümü gösterir. Sonra bu bulmacanın 5 yıldızı gider.")}
    ${tb("?","Regeln","Kurallar","Öffnet diese Erklärung.","Bu açıklamayı açar.")}${tb("‹","Menü","Menü","Zurück zur Übersicht – dein Fortschritt bleibt gespeichert.","Ana sayfaya döner – ilerlemen kaydedilir.")}
    <p class="hr-st">★★★★★ ${acL("Selbst gelöst = 5 Sterne.","Kendin çözersen = 5 yıldız.")}</p>
@@ -3226,14 +3229,16 @@ function openAlb(id){
   const good=()=>Object.keys(st.v).length===FREE&&!acBad(L,acGrid(L,st.v)).size;
   let shown=localStorage.getItem(SKk)==="1",won=good();if(!won)shown=false;
   const ov=document.createElement("div");ov.className="hs-ov tt-game ac-game";ov.style.background=Art.scene[0];
-  ov.innerHTML=`${acScene(L)}<div class="hs-top"><button class="hs-pill hs-back">‹ ${acL("Menü","Menü")}</button><div class="hs-tt"><b>Albcell #${L.no}</b><small>${acL(...L.t)}</small></div><span class="hs-pill hs-ghost">‹ ${acL("Menü","Menü")}</span></div><div class="hs-tools"><button class="hs-tb hs-undo"><i>↶</i><span>${acL("Rückgängig","Geri al")}</span></button><button class="hs-tb hs-rs"><i>⟲</i><span>${acL("Neustart","Baştan")}</span></button><button class="hs-tb hs-sol"><i>💡</i><span>${acL("Lösung","Çözüm")}</span></button><button class="hs-tb hs-q"><i>?</i><span>${acL("Regeln","Kurallar")}</span></button></div><div class="ac-bar">${[...Array(10)].map((_,v)=>`<button class="ac-d" data-v="${v}">${acDig(v)}<span class="ct"></span></button>`).join("")}</div><div class="hs-wrap"><svg class="tt-svg ac-svg" viewBox="${Art.vb.join(" ")}"></svg></div><div class="hs-msg"></div><div class="hs-foot">${acL("kurz: Vermutung · lang: eintragen · 2 Finger: Zoom","kısa: tahmin · uzun: sayıyı yaz · 2 parmak: zoom")}</div>`;
+  ov.innerHTML=`${acScene(L)}<div class="hs-top"><button class="hs-pill hs-back">‹ ${acL("Menü","Menü")}</button><div class="hs-tt"><b>Albcell #${L.no}</b><small>${acL(...L.t)}</small></div><span class="hs-pill hs-ghost">‹ ${acL("Menü","Menü")}</span></div><div class="hs-tools"><button class="hs-tb hs-undo"><i>↶</i><span>${acL("Rückgängig","Geri al")}</span></button><button class="hs-tb hs-rs"><i>⟲</i><span>${acL("Neustart","Baştan")}</span></button><button class="hs-tb hs-sol"><i>💡</i><span>${acL("Lösung","Çözüm")}</span></button><button class="hs-tb hs-q"><i>?</i><span>${acL("Regeln","Kurallar")}</span></button></div><div class="ac-bar">${[...Array(10)].map((_,v)=>`<button class="ac-d" data-v="${v}">${acDig(v)}<span class="ct"></span></button>`).join("")}</div><div class="hs-wrap"><svg class="tt-svg ac-svg" viewBox="${Art.vb.join(" ")}"></svg></div><div class="hs-msg"></div><div class="ac-ft"><div class="hs-foot">${acL("kurz: Vermutung · lang: eintragen · 2 Finger: Zoom","kısa: tahmin · uzun: sayıyı yaz · 2 parmak: zoom")}</div><button class="ac-del"></button></div>`;
   document.body.appendChild(ov);
   const svg=ov.querySelector(".ac-svg"),msg=ov.querySelector(".hs-msg"),bar=[...ov.querySelectorAll(".ac-d")];let ft=0;
   svg.innerHTML=`<g class="ac-b">${acBoard(L,"g"+L.no)}</g><g class="ac-ms"></g><g class="ac-pv" style="pointer-events:none"></g>`;const gM=svg.querySelector(".ac-ms"),gP=svg.querySelector(".ac-pv");
   function flash(t,bad){msg.textContent=t;msg.className="hs-msg on"+(bad?" bad":"");clearTimeout(ft);ft=setTimeout(()=>msg.className="hs-msg",2400);}
   const n0=()=>Object.keys(st.v).length+Object.keys(st.n).length;
   function save(){const k0=acPK(id),first=!localStorage.getItem(k0);if(n0())localStorage.setItem(k0,JSON.stringify(st));else localStorage.removeItem(k0);if(first&&n0())acRemote(id,{st:Date.now()});}
-  function draw(pop){const cnt=Array(10).fill(0);acGrid(L,st.v).forEach(z=>z.forEach(v=>{if(v!=null)cnt[v]++;}));if(sel!=null&&cnt[sel]>=10)sel=null;const d=acMarks(L,st,{sel,pop});gM.innerHTML=d.s;
+  /* eigene Zahlen, die rot sind (vorgegebene bleiben immer stehen) */
+  const del=ov.querySelector(".ac-del"),dbl=bad=>[...bad].filter(q=>st.v[q]!=null);
+  function draw(pop){const cnt=Array(10).fill(0);acGrid(L,st.v).forEach(z=>z.forEach(v=>{if(v!=null)cnt[v]++;}));if(sel!=null&&cnt[sel]>=10)sel=null;const d=acMarks(L,st,{sel,pop});gM.innerHTML=d.s;const dd=dbl(d.bad).length;ov.querySelector(".ac-ft").classList.toggle("dup",dd>0);if(dd)del.textContent="🧹 "+acL(`Doppelte löschen (${dd})`,`Tekrar edenleri sil (${dd})`);
     bar.forEach((b,v)=>{const f=10-cnt[v];b.className="ac-d"+(v===sel?" on":"")+(f===0?" full":f<0?" over":"");b.setAttribute("aria-disabled",f<=0);b.lastElementChild.textContent=f===0?"✓":f<0?"+"+(-f):f;});
     pzCnt(ov,FREE-Object.keys(st.v).length,["Zahl","Zahlen","sayı",...(d.bad.size?["Alles voll – aber etwas ist doppelt","Hepsi dolu – ama tekrar eden var"]:["✓ Alle Zahlen richtig","✓ Tüm sayılar doğru"])]);
     const all=FREE-Object.keys(st.v).length,pc=ov.querySelector(".pz-cnt"),f=sel==null?0:10-cnt[sel];if(pc&&sel!=null&&all>0)pc.textContent=(f>0?acL(`Noch ${f}× die ${sel}`,`${f} tane ${sel} eksik`):f===0?acL(`${sel} ist komplett ✓`,`${sel} tamam ✓`):acL(`${sel} ist ${-f}× zu viel`,`${-f} tane ${sel} fazla`))+acL(` · gesamt ${all}`,` · toplam ${all}`);return d;}
@@ -3274,6 +3279,7 @@ function openAlb(id){
   const end=(e,cancel)=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)lock=false;const d=dn;dn=null;stop();if(!d||cancel||won||d.mv||d.lg||!d.p)return;tap(...d.p);};
   svg.addEventListener("pointerup",e=>end(e));svg.addEventListener("pointercancel",e=>end(e,1));svg.addEventListener("contextmenu",e=>e.preventDefault());
   ov.querySelector(".hs-back").onclick=()=>{stop();ov.remove();renderHome();};
+  del.onclick=()=>{if(won)return;const a=dbl(acBad(L,acGrid(L,st.v)));if(!a.length)return;push();a.forEach(q=>delete st.v[q]);save();draw();flash(acL(a.length===1?"1 doppelte Zahl gelöscht.":`${a.length} doppelte Zahlen gelöscht.`,`Tekrar eden ${a.length} sayı silindi.`));};
   ov.querySelector(".hs-q").onclick=acRules;
   ov.querySelector(".hs-undo").onclick=()=>{if(won||!hist.length)return;st=JSON.parse(hist.pop());save();draw();};
   ov.querySelector(".hs-rs").onclick=async()=>{if(n0()&&!await hsAsk(acL("Rätsel neu starten? Alle Zahlen und Vermutungen werden gelöscht.","Bulmaca baştan başlasın mı? Tüm sayılar ve tahminler silinir."),acL("Neu starten","Baştan başla")))return;hist.length=0;st={v:{},n:{}};won=false;shown=false;if(used())localStorage.setItem(SKk,"u");save();draw();};
